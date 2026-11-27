@@ -115,6 +115,13 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .altticks{position:relative;height:16px;font-size:11px;color:var(--mute)}
 .altticks span{position:absolute;transform:translateX(-50%)}
 .altticks span:nth-child(1){left:2%;transform:none}.altticks span:nth-child(2){left:25%}.altticks span:nth-child(3){left:62.5%}.altticks span:nth-child(4){right:0;transform:none}
+.golden{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.gh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;background:linear-gradient(135deg,light-dark(#fff7e6,#2a1f0b),var(--card));border-radius:12px;padding:12px;border-left:5px solid #f59e0b}
+.gh svg{grid-row:1/span 3;width:56px;height:56px}
+.gh span{font-size:13px;color:var(--mute)}
+.gh b{font:600 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.gh i{font-style:normal;font-size:14px}
+.gh.now{border-left-color:#ea580c;box-shadow:0 0 0 2px #f59e0b inset}
 .welcome{background:var(--hdr);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.welcome h3{margin:0 0 4px;color:#fff}.welcome p{margin:0;font-size:15px;opacity:.9}
 #v-mapa h2{margin-bottom:8px}
 .seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
@@ -199,12 +206,14 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
   <div id="err" class="err"></div>
 
   <div class="grid" id="metrics"></div>
+  <h3>Hora dourada</h3>
+  <div class="golden" id="golden"></div>
   <p class="note" id="limNote"></p>
 
   <h3>Melhores horários (48 h)</h3>
   <div class="wins" id="wins"></div>
   <div class="fig" id="fig"><svg id="chart"></svg></div>
-  <div class="legend"><span><i style="background:var(--blue)"></i><span id="lgAlt">Vento a 120 m</span></span><span><i style="background:var(--warn)"></i>Rajada no solo</span><span><i style="background:var(--no)"></i>Limite do drone</span><span>Faixa cinza = noite</span></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i><span id="lgAlt">Vento a 120 m</span></span><span><i style="background:var(--warn)"></i>Rajada no solo</span><span><i style="background:var(--no)"></i>Limite do drone</span><span>Faixa cinza = noite</span><span><i style="background:#f59e0b;height:8px;opacity:.5"></i>Hora dourada</span></div>
   <div class="readout" id="readout">Toque no gráfico para ver cada hora.</div>
   <div class="hours" id="hours"></div>
   <p class="note"><span id="hrNote">Cada bloco: vento na sua altura / rajada no solo e chance de chuva.</span></p>
@@ -493,7 +502,9 @@ function drawChart(){
  const x=i=>p.l+(W-p.l-p.r)*i/(n-1),y=v=>p.t+(Ht-p.t-p.b)*(1-v/max),bw=(W-p.l-p.r)/(n-1);
  const col={go:"#16a34a",warn:"#d97706",no:"#dc2626"};
  let g="";
- H.forEach((h,i)=>{if(!h.day)g+=`<rect x="${x(i)-bw/2}" y="${p.t}" width="${bw+.5}" height="${Ht-p.t-p.b}" fill="currentColor" opacity=".08"/>`;
+ const gl=lastWx&&typeof ASTRO!=="undefined"?H.map(h=>{const t=new Date(h.t);return[0,20,40].some(m=>{const a=ASTRO.sun(new Date(t.getTime()+m*6e4),lastWx.lat,lastWx.lon).alt;return a>-4&&a<6})}):[];
+ H.forEach((h,i)=>{if(gl[i])g+=`<rect x="${x(i)-bw/2}" y="${p.t}" width="${bw+.5}" height="${Ht-p.t-p.b}" fill="#f59e0b" opacity=".22"/>`;
+  if(!h.day)g+=`<rect x="${x(i)-bw/2}" y="${p.t}" width="${bw+.5}" height="${Ht-p.t-p.b}" fill="currentColor" opacity=".08"/>`;
   g+=`<rect x="${x(i)-bw/2}" y="${Ht-p.b+2}" width="${bw+.5}" height="5" fill="${col[h.lvl]}"/>`});
  const step=max>60?20:max>20?10:5;for(let v=0;v<=max;v+=step)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${p.l-4}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${v}</text>`;
  H.forEach((h,i)=>{if(h.t.slice(11,13)==="00"&&i>0)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${p.t}" y2="${Ht-p.b}" stroke="currentColor" opacity=".35" stroke-dasharray="2 3"/>`;
@@ -581,8 +592,31 @@ function render(wx,kpRaw,place,lat,lon,at){
  const W=windows();
  $("wins").innerHTML=W.length?W.map(w=>`<div class="win"><b>${esc(dayLabel(H[w.a].t))} ${hm(H[w.a].t)}–${hm(H[w.b].t)}</b><span>${w.b-w.a+1} h boas${cfg.night?" de dia":""} · vento até ${fw(w.mx)}</span></div>`).join("")
   :`<div class="empty">Nenhuma janela boa${cfg.night?" de dia":""} nas próximas 48 h para o ${esc(droneName())}.</div>`;
+ drawGolden(lat,lon);
  drawChart();
  $("hours").innerHTML=H.slice(0,25).map(x=>`<div class="h ${x.lvl}" title="${esc(x.r.join("; "))}"><small>${esc(dayLabel(x.t).slice(0,6))}</small><b>${hm(x.t)}</b>${cfg.unit==="kmh"?Math.round(cv(x.wa))+" / "+Math.round(cv(x.gust)):f1(x.wa)+" / "+f1(x.gust)}<br>☔ ${x.rp}%</div>`).join("");
+}
+
+/* ---------- hora dourada (aba Clima) ---------- */
+function goldenPeriods(lat,lon){
+ const now=new Date(),out=[];
+ for(let d=0;d<3&&out.length<2;d++){const day=new Date(now);day.setDate(now.getDate()+d);const sd=sunDay(day,lat,lon);
+  for(const [k,pr] of [["manhã",sd.gm],["tarde",sd.ge]]){const [a,b]=pr;if(!a||!b||b<=now)continue;
+   const mid=new Date((a.getTime()+b.getTime())/2),az=ASTRO.sun(mid,lat,lon).az;
+   out.push({k,a,b,az,d});if(out.length>=2)break}}
+ return out;
+}
+function compassSVG(az){return `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+ <text x="28" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" opacity=".6">N</text>
+ <g transform="rotate(${az} 28 28)"><line x1="28" y1="28" x2="28" y2="9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="9" r="5" fill="#f59e0b"/></g><circle cx="28" cy="28" r="3" fill="currentColor"/></svg>`}
+function drawGolden(lat,lon){
+ if(typeof ASTRO==="undefined")return;
+ const P=goldenPeriods(lat,lon),now=new Date();
+ $("golden").innerHTML=P.length?P.map(g=>{const live=now>=g.a&&now<=g.b,mins=Math.round((g.a-now)/6e4);
+  const when=live?"acontecendo agora":mins<60?`começa em ${mins} min`:mins<24*60?`começa em ${Math.floor(mins/60)} h ${String(mins%60).padStart(2,"0")}`:"";
+  const dl=g.d===0?"Hoje":g.d===1?"Amanhã":g.a.toLocaleDateString("pt-BR",{weekday:"short"});
+  return `<div class="gh ${live?"now":""}">${compassSVG(g.az)}<span>${dl}, ${g.k}${when?" · "+esc(when):""}</span><b>${tfmt(g.a)}–${tfmt(g.b)}</b><i>Sol a ${card(g.az)} (${Math.round(g.az)}°)</i></div>`}).join("")
+  :`<div class="empty">Sem hora dourada nas próximas horas.</div>`;
 }
 
 /* ---------- localização ---------- */
@@ -886,7 +920,7 @@ function drawSunOnly(at){
  M.sunL=g.addTo(M.map);
  const golden=p.alt>-4&&p.alt<6,where=p.alt>-0.833?`${Math.round(p.alt)}° acima do horizonte, a ${card(p.az)} (${Math.round(p.az)}°)`:"abaixo do horizonte";
  $("sunInfo").innerHTML=`<b>Sol ${at?"às "+tfmt(dt):M.t===0?"agora":"às "+esc(hm(M.grid?M.grid.times[M.t]:""))}:</b> ${esc(where)}${golden?" · <b>hora dourada</b>":""}
-  <small>Hora dourada: ${tfmt(day.gm[0])}–${tfmt(day.gm[1])} e ${tfmt(day.ge[0])}–${tfmt(day.ge[1])} · nascer ${tfmt(day.rise)}, pôr ${tfmt(day.set)}. Linhas tracejadas: direção do nascer e do pôr. Quanto mais alto o sol, mais curta a linha (perto do meio-dia ele fica quase a pino).</small>`;
+  <small>Hora dourada: ${tfmt(day.gm[0])}–${tfmt(day.gm[1])}${day.gm[0]&&day.gm[1]?` (sol a ${card(ASTRO.sun(new Date((day.gm[0].getTime()+day.gm[1].getTime())/2),lat,lon).az)})`:""} e ${tfmt(day.ge[0])}–${tfmt(day.ge[1])}${day.ge[0]&&day.ge[1]?` (sol a ${card(ASTRO.sun(new Date((day.ge[0].getTime()+day.ge[1].getTime())/2),lat,lon).az)})`:""} · nascer ${tfmt(day.rise)}, pôr ${tfmt(day.set)}. Linhas tracejadas: direção do nascer e do pôr. Quanto mais alto o sol, mais curta a linha (perto do meio-dia ele fica quase a pino).</small>`;
  $("sunInfo").hidden=false;
 }
 

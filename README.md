@@ -39,7 +39,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | 🟢 **Veredito na hora** | *Bom para voar*, *Voe com cautela* ou *Não voe agora*, com os motivos (vento, chuva, temperatura, visibilidade, noite, atividade geomagnética). |
 | 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
 | 🗺️ **Mapa** | Correntes de vento animadas (na sua altura ou rajadas) coloridas pelo limite do drone, camadas de chuva e nuvens, linha do tempo de 48 h com play e fundo normal, topográfico ou satélite. Tudo num painel **Camadas**; a animação pode ser desligada. Toque num ponto para ver vento, chuva, nuvens e distância. |
-| ☀️ **Sol e hora dourada** | Direção do sol no mapa (a linha encurta conforme o sol sobe), linhas do nascer e do pôr e os horários da hora dourada para fotos. |
+| ☀️ **Sol e hora dourada** | Na aba Clima, as próximas horas douradas com horário, contagem regressiva e a direção do sol (bússola e graus) para o seu local; no gráfico de 48 h, faixas douradas marcam esses períodos. No mapa, a direção do sol (a linha encurta conforme ele sobe) e as linhas do nascer e do pôr. |
 | 🌙 **Lua** | Posição da Lua no mapa quando está no céu, fase (nova, crescente, quarto, gibosa, cheia, minguante) com o desenho como se vê do hemisfério sul, porcentagem iluminada, horários de nascer e pôr e datas da próxima cheia e da próxima nova. Também aparece num cartão da aba Clima. |
 | 🛬 **Aeródromos e helipontos** | Aeroportos, pistas e helipontos do Brasil (cerca de 7.800, carregam na hora) com a distância até você — referência para conferir no SARPAS/DECEA. |
 | ⭐ **Locais favoritos** | Salve pontos de voo no mapa e veja na hora se cada um está bom para voar; abra qualquer um direto na aba Clima. |
@@ -143,6 +143,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 27/11/2026 | Hora dourada na aba Clima com horário e direção do sol; faixas douradas no gráfico de 48 h. |
 | 27/11/2026 | Helipontos só no zoom de bairro e com ícone menor; capturas reais da tela do Mapa no README. |
 | 27/11/2026 | Lua no mapa e no Clima: posição, fase, % iluminada, nascer/pôr e próximas cheia e nova. |
 | 27/11/2026 | Altura de voo de 10 a 120 m com controle rápido no Clima e no Mapa. |
