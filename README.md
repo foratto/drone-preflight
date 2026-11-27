@@ -1,0 +1,162 @@
+<div align="center">
+
+<img src="icon-192.png" width="96" alt="Ícone do Pré-voo">
+
+# Pré-voo
+
+**Clima no local, mapa de vento, melhores horários e checklist para voar de drone com segurança.**
+
+[![Abrir o app](https://img.shields.io/badge/abrir%20o%20app-foratto.github.io%2Fdrone--preflight-0b3d91?style=for-the-badge)](https://foratto.github.io/drone-preflight)
+
+![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-16a34a)
+![Sem cadastro](https://img.shields.io/badge/sem%20cadastro-dados%20no%20aparelho-475569)
+![Sem build](https://img.shields.io/badge/sem%20build-HTML%20%2B%20JS%20puro-d97706)
+
+</div>
+
+---
+
+O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair de casa: **dá para voar agora?** Ele lê a previsão do tempo no ponto onde você está, compara com os limites do **seu** drone e mostra um veredito claro, as melhores janelas das próximas 48 horas, um mapa com o vento da região e um checklist para não esquecer nada.
+
+<p align="center">
+  <img src="docs/clima.png" width="23%" alt="Tela de clima com veredito">
+  <img src="docs/janelas.png" width="23%" alt="Melhores horários e gráfico de vento 48 h">
+  <img src="docs/checklist.png" width="23%" alt="Checklist de voo">
+  <img src="docs/caderneta.png" width="23%" alt="Caderneta de voos">
+</p>
+<p align="center"><sub>Capturas com dados de exemplo.</sub></p>
+
+<p align="center">
+  <img src="docs/mapa.jpg" width="31%" alt="Mapa com correntes de vento sobre satélite, sol e aeródromos">
+  <img src="docs/camadas.jpg" width="31%" alt="Painel Camadas do mapa">
+</p>
+<p align="center"><sub>Mapa de vento na Ilha de Santa Catarina (Florianópolis), com previsão e imagens de satélite reais.</sub></p>
+
+## Funcionalidades
+
+| Recurso | O que faz |
+|---|---|
+| 🟢 **Veredito na hora** | *Bom para voar*, *Voe com cautela* ou *Não voe agora*, com os motivos (vento, chuva, temperatura, visibilidade, noite, atividade geomagnética). |
+| 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
+| 🗺️ **Mapa** | Correntes de vento animadas (na sua altura ou rajadas) coloridas pelo limite do drone, camadas de chuva e nuvens, linha do tempo de 48 h com play e fundo normal, topográfico ou satélite. Tudo num painel **Camadas**; a animação pode ser desligada. Toque num ponto para ver vento, chuva, nuvens e distância. |
+| ☀️ **Sol e hora dourada** | Direção do sol no mapa (a linha encurta conforme o sol sobe), linhas do nascer e do pôr e os horários da hora dourada para fotos. |
+| 🌙 **Lua** | Posição da Lua no mapa quando está no céu, fase (nova, crescente, quarto, gibosa, cheia, minguante) com o desenho como se vê do hemisfério sul, porcentagem iluminada, horários de nascer e pôr e datas da próxima cheia e da próxima nova. Também aparece num cartão da aba Clima. |
+| 🛬 **Aeródromos e helipontos** | Aeroportos, pistas e helipontos do Brasil (cerca de 7.800, carregam na hora) com a distância até você — referência para conferir no SARPAS/DECEA. |
+| ⭐ **Locais favoritos** | Salve pontos de voo no mapa e veja na hora se cada um está bom para voar; abra qualquer um direto na aba Clima. |
+| 📈 **Melhores horários (48 h)** | Gráfico de vento por hora com a linha de limite do drone, faixas de noite e as janelas boas destacadas. |
+| ✅ **Checklist editável** | Antes de sair, no local, pré-decolagem e pós-voo. Adicione ou remova itens; o progresso fica salvo. |
+| 🔋 **Controle de baterias** | Marque as baterias usadas no dia; a quantidade e o tempo por bateria são configuráveis. |
+| 📒 **Caderneta de voos** | Registre data, local, baterias, tempo e observações. Totais automáticos e exportação em CSV. |
+| ⚙️ **Ajustes** | Modelo do drone, altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno e backup. |
+| 💾 **Backup** | Exporte e importe tudo (inclusive favoritos) em um arquivo `.json` para trocar de celular sem perder nada. |
+| 📱 **Instalável e offline** | Funciona como app na tela inicial; sem internet mostra os últimos dados salvos e o checklist continua disponível. |
+
+## Drones suportados
+
+Os limites vêm das especificações publicadas pela DJI. A cautela começa, por padrão, em 75% do vento máximo (ajustável).
+
+| Drone | Vento máximo | Temperatura |
+|---|---:|---:|
+| DJI Lito X1 | 10,7 m/s | −10 a 40 °C |
+| DJI Neo | 8 m/s | −10 a 40 °C |
+| DJI Neo 2 | 10,7 m/s | −10 a 40 °C |
+| DJI Flip | 10,7 m/s | −10 a 40 °C |
+| DJI Mini 3 / Mini 3 Pro | 10,7 m/s | −10 a 40 °C |
+| DJI Mini 4 Pro | 10,7 m/s | −10 a 40 °C |
+| DJI Mini 5 Pro | 12 m/s | −10 a 40 °C |
+| DJI Avata 2 | 10,7 m/s | −10 a 40 °C |
+| DJI Air 3 / Air 3S | 12 m/s | −10 a 40 °C |
+| **Personalizado** | você define | você define |
+
+Seu drone não está na lista? Escolha **Personalizado** e informe os limites, ou abra uma *issue*.
+
+## Como instalar
+
+Abra **[foratto.github.io/drone-preflight](https://foratto.github.io/drone-preflight)** no celular e permita o acesso à localização. No primeiro acesso o app pede o modelo do seu drone.
+
+- **iPhone (Safari):** Compartilhar → *Adicionar à Tela de Início*.
+- **Android (Chrome):** menu ⋮ → *Instalar app* (ou o botão *Instalar app* em Ajustes).
+
+As atualizações chegam sozinhas: feche o app e abra de novo com internet.
+
+## Como o veredito é calculado
+
+| Critério | Cautela | Não voar |
+|---|---|---|
+| Vento na sua altura ou rajada | acima de 75% do limite* | acima do limite do drone |
+| Chuva | probabilidade ≥ 40% | chuva ou garoa acontecendo, ou trovoada |
+| Temperatura | abaixo de 5 °C (baterias) | fora da faixa do drone |
+| Visibilidade | abaixo de 3 km | abaixo de 1 km |
+| Índice Kp | ≥ 5 (GPS pode oscilar) | — |
+| Noite | sim (desativável) | — |
+
+<sub>* 60%, 75% ou 90%, conforme o rigor escolhido em Ajustes. A previsão traz vento a 10, 80 e 120 m; nas demais alturas o app interpola entre esses níveis (o cartão mostra “estimado”).</sub>
+
+## Como usar o mapa
+
+- **Camadas** (canto superior direito): fundo do mapa, altura de voo, cor do mapa (vento, rajadas, chuva ou nuvens) e o que mostrar (animação, sol, lua, aeródromos, favoritos).
+- **Linha do tempo**: arraste para ver as próximas 48 h ou toque em ▶ para animar hora a hora.
+- **Toque no mapa**: vento, chuva, nuvens e distância daquele ponto, com o botão *Salvar como favorito*.
+- A grade de previsão acompanha o zoom e o arraste; aeródromos aparecem a partir do nível de região e helipontos só bem de perto (nível de bairro), para não poluir o mapa.
+
+## Privacidade
+
+- Não há cadastro, conta ou servidor próprio.
+- A localização é usada só para consultar a previsão e o nome da cidade. Os serviços de mapa e previsão recebem as coordenadas da área exibida.
+- Ajustes, checklist, baterias, caderneta e locais favoritos ficam salvos **apenas no seu aparelho** (localStorage). Use o backup para levar para outro celular.
+
+## Fontes de dados
+
+- [Open-Meteo](https://open-meteo.com/): previsão do tempo e busca de cidades.
+- [NOAA SWPC](https://www.swpc.noaa.gov/): índice planetário Kp.
+- [BigDataCloud](https://www.bigdatacloud.com/): nome do local a partir das coordenadas.
+- Aeródromos e helipontos do Brasil: [OurAirports](https://ourairports.com/data/) (domínio público), embutidos no app em `aerodromos-br.json`; fora do Brasil, [OpenStreetMap](https://www.openstreetmap.org/copyright) via [Overpass API](https://overpass-api.de).
+- Mapas: [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenTopoMap](https://opentopomap.org) e imagens de satélite [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), exibidos com [Leaflet](https://leafletjs.com).
+
+## Por dentro
+
+Tudo cabe em um único `index.html` (HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build; o Leaflet é carregado só quando a aba Mapa é aberta), mais o `manifest.webmanifest`, o `sw.js` (service worker) e os ícones.
+
+```
+index.html             app completo
+aerodromos-br.json     aeródromos e helipontos do Brasil (OurAirports)
+manifest.webmanifest   nome, cores e ícones do app instalado
+sw.js                  cache para uso offline e atualização automática
+icon-*.png             ícones
+docs/                  capturas de tela deste README (as do mapa são do app publicado)
+```
+
+Para rodar localmente (a localização exige `https` ou `localhost`):
+
+```bash
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+Ao publicar mudanças que precisam chegar a quem já instalou, aumente a versão de `CACHE` em `sw.js` e registre a mudança no histórico de versões abaixo.
+
+## Aviso
+
+O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: confira os alertas do DJI Fly, as áreas restritas no SARPAS/DECEA e as regras da ANAC antes de decolar, e mantenha o drone sempre à vista. Desde 01/07/2026, com a nova ICA 100-40, a solicitação de voo no SARPAS vale também para drones abaixo de 250 g.
+
+## Histórico de versões
+
+| Data | O que mudou |
+|---|---|
+| 27/11/2026 | Capturas e exemplos trocados para Florianópolis; mapa tenta de novo sozinho se a previsão da região falhar. |
+| 27/11/2026 | Helipontos só no zoom de bairro e com ícone menor; capturas reais da tela do Mapa no README. |
+| 27/11/2026 | Lua no mapa e no Clima: posição, fase, % iluminada, nascer/pôr e próximas cheia e nova. |
+| 27/11/2026 | Altura de voo de 10 a 120 m com controle rápido no Clima e no Mapa. |
+| 27/11/2026 | Aeródromos do Brasil embutidos (OurAirports), carregam na hora; sol se move suave no play e a linha encurta com a altura. |
+| 27/11/2026 | Mapa reorganizado: painel Camadas, animação mais calma e desligável, chuva e nuvens sem animação. |
+| 27/11/2026 | Mapa: camadas de chuva e nuvens, sol e hora dourada, aeródromos e helipontos, locais favoritos; item do SARPAS no checklist padrão. |
+| 27/11/2026 | Aba Mapa com correntes de vento animadas e fundos normal, topográfico e satélite; grade acompanha zoom e arraste. |
+| 27/11/2026 | Ajustes de altura, unidade, rigor da cautela, alerta noturno e backup; primeiro acesso pede o drone. |
+| 27/11/2026 | Escolha do drone, previsão de 48 h e melhores janelas, caderneta, checklist editável e app instalável. |
+| 26/11/2026 | Primeira versão: veredito, clima no local e checklist do DJI Lito X1. |
+
+Para manter este README em dia: toda mudança no app entra também aqui (funcionalidades, uso e histórico).
+
+---
+
+<div align="center"><sub>Feito por <a href="https://github.com/foratto">Foratto</a> · <a href="https://foratto.com.br">foratto.com.br</a></sub></div>

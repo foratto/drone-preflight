@@ -1,0 +1,17 @@
+{
+  "name": "Pré-voo — clima e checklist para drones",
+  "short_name": "Pré-voo",
+  "description": "Clima no local, melhores horários, checklist e caderneta de voos para drones DJI.",
+  "lang": "pt-BR",
+  "start_url": "./#clima",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3d91",
+  "theme_color": "#0b3d91",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
