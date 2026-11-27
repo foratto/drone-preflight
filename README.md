@@ -143,7 +143,6 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
-| 27/11/2026 | Capturas e exemplos trocados para Florianópolis; mapa tenta de novo sozinho se a previsão da região falhar. |
 | 27/11/2026 | Helipontos só no zoom de bairro e com ícone menor; capturas reais da tela do Mapa no README. |
 | 27/11/2026 | Lua no mapa e no Clima: posição, fase, % iluminada, nascer/pôr e próximas cheia e nova. |
 | 27/11/2026 | Altura de voo de 10 a 120 m com controle rápido no Clima e no Mapa. |
