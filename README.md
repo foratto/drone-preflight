@@ -46,10 +46,13 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | ⭐ **Locais favoritos** | Salve pontos de voo no mapa e veja na hora se cada um está bom para voar; abra qualquer um direto na aba Clima. |
 | 📈 **Melhores horários (48 h)** | Gráfico de vento por hora com a linha de limite do drone, faixas de noite e as janelas boas destacadas. |
 | ✅ **Checklist editável** | Antes de sair, no local, pré-decolagem e pós-voo. Adicione ou remova itens; o progresso fica salvo. |
+| 🛠️ **Manutenção** | Na aba Checklist → *Manutenção*: revisões com frequência (a cada voo, mensal, a cada 3 meses…) e status *em dia*, *vence em breve* ou *atrasado*; itens editáveis. Os itens “a cada voo” ficam pendentes quando há voo na caderneta depois da última vez. O número de pendências aparece na aba. |
+| 🔋 **Saúde das baterias** | Ciclos de cada bateria (somados ao registrar um voo com as baterias marcadas, com ajuste − / +), vida útil configurável (200 ciclos no Lito X1) e alerta de carga completa a cada 3 meses, como pede a DJI. |
+| 🛩️ **Vários drones** | Cadastre quantos drones quiser (seus ou de outras pessoas), com apelido, limites, baterias e manutenção próprios. Troque o drone em uso em Ajustes ou direto no Clima e na Manutenção; a caderneta filtra por drone. |
 | 🔋 **Controle de baterias** | Marque as baterias usadas no dia; a quantidade e o tempo por bateria são configuráveis. |
 | 📒 **Caderneta de voos** | Registre data, local, baterias, tempo e observações. Totais automáticos e exportação em CSV. |
-| ⚙️ **Ajustes** | Modelo do drone, altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno e backup. |
-| 💾 **Backup** | Exporte e importe tudo (inclusive favoritos) em um arquivo `.json` para trocar de celular sem perder nada. |
+| ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno e backup. |
+| 💾 **Backup completo** | Um único arquivo `.json` com tudo: drones, ajustes, checklist, manutenção e baterias, caderneta e favoritos. Backups antigos continuam sendo aceitos. |
 | 📱 **Instalável e offline** | Funciona como app na tela inicial; sem internet mostra os últimos dados salvos e o checklist continua disponível. |
 
 ## Drones suportados
@@ -80,6 +83,19 @@ Abra **[foratto.github.io/drone-preflight](https://foratto.github.io/drone-prefl
 
 As atualizações chegam sozinhas: feche o app e abra de novo com internet.
 
+## Manutenção
+
+Na aba **Checklist**, toque em **Manutenção**. As revisões padrão seguem o manual do DJI Lito X1:
+
+| Revisão | Frequência |
+|---|---|
+| Limpar lente e sensores de visão/LiDAR (pano macio, sem álcool) | a cada voo |
+| Tirar areia e poeira do gimbal, motores e carcaça | a cada voo |
+| Inspecionar hélices, girar motores, limpar contatos das baterias, conferir atualizações | mensal |
+| Carga completa do controle, revisão geral (braços, carcaça, gimbal, cabos) | a cada 3 meses |
+
+Toque em **Feito** ao concluir. Em **Editar itens** dá para remover, criar revisões com outra frequência ou restaurar as padrão. Em **Baterias**, registre cada carga completa; a bateria fica em alerta se passar de 3 meses sem carga completa ou se chegar perto da vida útil. Cada drone cadastrado tem a sua própria manutenção.
+
 ## Como o veredito é calculado
 
 | Critério | Cautela | Não voar |
@@ -104,7 +120,7 @@ As atualizações chegam sozinhas: feche o app e abra de novo com internet.
 
 - Não há cadastro, conta ou servidor próprio.
 - A localização é usada só para consultar a previsão e o nome da cidade. Os serviços de mapa e previsão recebem as coordenadas da área exibida.
-- Ajustes, checklist, baterias, caderneta e locais favoritos ficam salvos **apenas no seu aparelho** (localStorage). Use o backup para levar para outro celular.
+- Drones, ajustes, checklist, manutenção, baterias, caderneta e locais favoritos ficam salvos **apenas no seu aparelho** (localStorage). Use o backup para levar para outro celular.
 
 ## Fontes de dados
 
@@ -146,6 +162,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 29/11/2026 | Manutenção (revisões e saúde das baterias), cadastro de vários drones e backup completo em um só arquivo. |
 | 29/11/2026 | Bússola funcional na aba Clima: gira com o celular, mostra de onde vem o vento em relação a você e corrige o norte magnético. |
 | 27/11/2026 | Hora dourada na aba Clima com horário e direção do sol; faixas douradas no gráfico de 48 h. |
 | 27/11/2026 | Helipontos só no zoom de bairro e com ícone menor; capturas reais da tela do Mapa no README. |

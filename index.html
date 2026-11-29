@@ -186,6 +186,48 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .leaflet-popup-content b{font-size:16px}
 #map .leaflet-control-attribution{background:rgba(255,255,255,.85);color:#333;font-size:11px}
 #map .leaflet-control-attribution a{color:#0b3d91}
+.drones{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dri{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;background:var(--card);border:2px solid transparent;border-radius:12px;padding:10px 14px;color:var(--ink);cursor:pointer;font:inherit}
+.dri.on{border-color:var(--blue)}
+.dri svg{grid-row:1/span 2;width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dri b{font-weight:600}.dri small{grid-column:2;color:var(--mute);font-size:13px}
+.dri .tag{grid-row:1/span 2;grid-column:3;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.qsel{font-size:13px;background:rgba(0,0,0,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:2px 6px;max-width:100%}
+.qsel option{color:#0e1420}
+.dline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 0 0}
+.dline b{color:var(--ink);font-weight:600}
+.dline select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px}
+#ckSeg{margin-bottom:12px}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--no);color:#fff;font-size:12px;margin-left:4px}
+nav.tabs a{position:relative}
+.badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--no);color:#fff;font:700 11px/18px Barlow,sans-serif;text-align:center}
+.mnt{list-style:none;margin:0;padding:0}
+.mnt li{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mnt .st{grid-row:1/span 2;align-self:stretch;border-radius:3px;background:var(--go)}
+.mnt li.warn .st{background:var(--warn)}.mnt li.no .st{background:var(--no)}
+.mnt b{font-weight:500}.mnt small{grid-column:2;font-size:13px;color:var(--mute)}
+.mnt li.no small{color:var(--no)}.mnt li.warn small{color:var(--warn)}
+.mnt .acts{grid-row:1/span 2;grid-column:3;display:flex;gap:6px}
+.mnt .x{display:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--no);font-size:18px;cursor:pointer}
+.medit .mnt .x{display:block}.medit .mnt .done{display:none}
+.madd{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.medit .madd{display:flex}
+.madd input{flex:1 1 200px}.madd input,.madd select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bc{background:var(--card);border-radius:12px;padding:12px;border-left:5px solid var(--go)}
+.bc.warn{border-left-color:var(--warn)}.bc.no{border-left-color:var(--no)}
+.bc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.bc .hd b{font:600 20px "Barlow Condensed",sans-serif}
+.bc .hd span{font-size:14px;color:var(--mute)}
+.bc .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.bc .bar i{display:block;height:100%;background:var(--blue)}
+.bc.no .bar i{background:var(--no)}.bc.warn .bar i{background:var(--warn)}
+.bc p{margin:0;font-size:14px}.bc p.al{font-weight:600;margin-top:2px}
+.bc.no p.al{color:var(--no)}.bc.warn p.al{color:var(--warn)}
+.bc .row{margin-top:8px}
+.tips{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:18px}
+.tips summary{font-weight:600;cursor:pointer;min-height:28px}
+.tips ul{margin:8px 0 2px;padding-left:20px;font-size:14px}
+.tips li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:480px){.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
@@ -231,7 +273,9 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 
 <!-- CHECKLIST -->
 <section class="view" id="v-checklist">
-  <h2 class="pg">Checklist de voo</h2>
+  <h2 class="pg">Checklist</h2>
+  <div class="seg" id="ckSeg" role="group" aria-label="Tipo de checklist"><button data-m="voo">Voo</button><button data-m="mnt">Manutenção<span class="cnt" id="mntCnt" hidden></span></button></div>
+  <div id="ckVoo">
   <div class="prog"><div id="pbar"></div></div>
   <div id="pcount" class="note" style="margin-top:-6px;margin-bottom:10px"></div>
   <div id="check"></div>
@@ -240,6 +284,29 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
     <button class="btn" id="newFlight">Novo voo (limpar marcações)</button>
   </div>
   <div class="row" id="ckRestoreRow" hidden><button class="btn dang" id="ckRestore">Restaurar checklist padrão</button></div>
+  </div>
+  <div id="ckMnt" hidden>
+    <div class="dline" id="mntDrone" style="margin-top:0"></div>
+    <h3>Revisões</h3>
+    <ul class="mnt" id="mntList"></ul>
+    <form class="madd" id="mntAdd"><input id="mntT" maxlength="120" placeholder="Nova revisão (ex.: trocar hélices)" aria-label="Nova revisão"><select id="mntE" aria-label="Frequência"><option value="0">A cada voo</option><option value="7">Semanal</option><option value="30" selected>Mensal</option><option value="90">A cada 3 meses</option><option value="180">A cada 6 meses</option><option value="365">Anual</option></select><button class="btn">Adicionar</button></form>
+    <div class="row"><button class="btn" id="mntEdit">Editar itens</button></div>
+    <div class="row" id="mntRestoreRow" hidden><button class="btn dang" id="mntRestore">Restaurar revisões padrão</button></div>
+    <p class="note">Toque em <b>Feito</b> ao concluir. Itens “a cada voo” ficam pendentes quando há voo na caderneta depois da última vez.</p>
+    <h3>Baterias</h3>
+    <div class="bcards" id="bcards"></div>
+    <div class="form" style="margin-top:10px"><label class="field"><span>Vida útil da bateria (ciclos)</span><input type="number" id="mLife" min="50" max="1000" inputmode="numeric"></label></div>
+    <p class="note">Ao registrar um voo na caderneta, as baterias marcadas como usadas na aba Clima ganham 1 ciclo. Ajuste com − e + se precisar. A DJI pede carga completa pelo menos a cada 3 meses: bateria parada por mais tempo perde a garantia.</p>
+    <details class="tips"><summary>Cuidados de limpeza e armazenamento</summary><ul>
+      <li>Tire a bateria antes de limpar o drone ou trocar hélices.</li>
+      <li>Lente: limpador próprio para lentes. Sensores de visão/LiDAR: pano macio, <b>sem álcool</b>.</li>
+      <li>Mantenha areia e poeira longe do gimbal e dos motores; recoloque o protetor do gimbal ao guardar.</li>
+      <li>Perto do mar, a maresia corrói: passe um pano levemente úmido (água doce) e seque bem.</li>
+      <li>Não carregue a bateria quente logo após o voo; a carga acontece entre 5 e 40 °C.</li>
+      <li>Para guardar por mais de 3 meses: 22 a 28 °C, nunca fora de −10 a 45 °C. Para transporte, até 30% de carga.</li>
+      <li>Atualize o firmware quando o DJI Fly pedir e use só hélices originais, sem misturar tipos.</li>
+    </ul><p class="note">Fonte: manual do usuário DJI Lito X1. Confira o manual do seu modelo.</p></details>
+  </div>
 </section>
 
 <!-- CADERNETA -->
@@ -253,10 +320,11 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
     <label class="field full"><span>Observações</span><textarea id="lNotes" rows="2" maxlength="400" placeholder="Condições, imagens feitas, incidentes…"></textarea></label>
     <div class="field full"><button class="btn solid">Registrar voo</button></div>
   </form>
+  <div class="dline" id="logFilter" hidden></div>
   <div class="stats" id="stats"></div>
   <ul class="log" id="log"></ul>
   <div class="row"><button class="btn" id="exportCsv">Exportar CSV</button><button class="btn" id="copyCsv">Copiar CSV</button></div>
-  <p class="note">Os registros ficam salvos só neste aparelho. Exporte de vez em quando para não perder.</p>
+  <p class="note">Os registros ficam salvos só neste aparelho. O CSV serve para abrir numa planilha; para guardar tudo (caderneta, drones, manutenção e ajustes) use o <a href="#ajustes" id="toBk">Backup completo</a> em Ajustes.</p>
 </section>
 
 <!-- MAPA -->
@@ -308,8 +376,16 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 <section class="view" id="v-ajustes">
   <h2 class="pg">Ajustes</h2>
   <div class="welcome" id="welcome" hidden><h3>Bem-vindo!</h3><p>Escolha o seu drone para o app usar os limites certos de vento e temperatura. Dá para mudar depois aqui em Ajustes.</p></div>
+  <div id="dronesBlock" hidden>
+    <h3 style="margin-top:4px">Meus drones</h3>
+    <ul class="drones" id="drList"></ul>
+    <div class="row"><button class="btn" id="drAdd">+ Adicionar drone</button></div>
+    <p class="note">Cada drone tem os próprios limites, baterias e manutenção. Toque em um para usar; a caderneta guarda de qual drone foi cada voo.</p>
+    <h3 id="drEditH">Drone em uso</h3>
+  </div>
   <div class="form">
-    <label class="field full"><span>Seu drone</span><select id="sDrone"></select></label>
+    <label class="field full"><span id="sDroneLbl">Seu drone</span><select id="sDrone"></select></label>
+    <label class="field full" id="nickRow" hidden><span>Apelido (opcional)</span><input id="sNick" maxlength="30" placeholder="Ex.: Lito do João"></label>
     <label class="field"><span id="sWindLbl">Vento máximo (m/s)</span><input type="number" id="sWind" step="0.1" min="3" max="25" inputmode="decimal"></label>
     <label class="field"><span>Temperatura mín./máx. (°C)</span><span style="display:flex;gap:6px"><input type="number" id="sTmin" min="-30" max="20" inputmode="numeric" aria-label="Temperatura mínima"><input type="number" id="sTmax" min="20" max="60" inputmode="numeric" aria-label="Temperatura máxima"></span></label>
     <label class="field"><span>Quantidade de baterias</span><input type="number" id="sBats" min="1" max="8" inputmode="numeric"></label>
@@ -318,6 +394,7 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
   </div>
   <div class="spec" id="specNote"></div>
   <p class="note">Os limites de vento e temperatura vêm das especificações publicadas pela DJI. Ao alterar os números, o drone passa para “Personalizado”.</p>
+  <div class="row" id="drDelRow" hidden><button class="btn dang" id="drDel">Excluir este drone</button></div>
 
   <div id="prefsBlock">
   <h3>Preferências de voo</h3>
@@ -332,8 +409,8 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
   </div>
   <p class="note">A previsão tem vento a 10, 80 e 120 m; nas outras alturas o app estima entre esses níveis. Voando mais baixo, a avaliação fica menos pessimista. A altura também pode ser trocada direto nas abas Clima e Mapa.</p>
 
-  <h3>Backup</h3>
-  <p class="note" style="margin-top:0">Salva ajustes, checklist, baterias, caderneta e locais favoritos num arquivo. Use para trocar de celular ou se for limpar o navegador.</p>
+  <h3 id="bkH">Backup completo</h3>
+  <p class="note" style="margin-top:0">Um único arquivo com tudo: drones e seus limites, preferências, checklist, manutenção e baterias, caderneta de voos e locais favoritos. Use para trocar de celular ou se for limpar o navegador.</p>
   <div class="row">
     <button class="btn solid" id="bkExport">Exportar backup</button>
     <button class="btn" id="bkCopy">Copiar backup</button>
@@ -351,7 +428,7 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 <nav class="tabs" aria-label="Seções">
   <a href="#clima" data-v="clima"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.5"/><path d="M3 20h10M5 16h12"/></svg>Clima</a>
   <a href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
-  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>Checklist</a>
+  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>Checklist<i class="badge" id="ckBadge" hidden></i></a>
   <a href="#caderneta" data-v="caderneta"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Caderneta</a>
   <a href="#ajustes" data-v="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</a>
 </nav>
@@ -398,12 +475,23 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add(
 let setupDone=store.get("pv_setup",false)||store.get("pv_cfg",null)!=null;let picked=setupDone;
 let cfg=Object.assign({drone:"lito-x1",w:10.7,tmin:-10,tmax:40,bats:3,min:36,alt:120,unit:"ms",warn:75,night:true},store.get("pv_cfg",{}));
 if(![10,20,30,40,50,60,80,100,120].includes(cfg.alt))cfg.alt=[10,20,30,40,50,60,80,100,120].reduce((a,b)=>Math.abs(b-cfg.alt)<Math.abs(a-cfg.alt)?b:a);
+/* perfis de drone: cada um guarda modelo, apelido, limites e baterias; cfg guarda o perfil em uso + preferências */
+const DKEYS=["drone","w","tmin","tmax","bats","min"];
+const pickD=o=>{const r={};for(const k of DKEYS)r[k]=o[k];return r};
+let DR=store.get("pv_drones",null),drNew=false;
+if(!Array.isArray(DR)||!DR.length){DR=[Object.assign({id:uid(),nick:""},pickD(cfg))];drNew=true;if(setupDone)store.set("pv_drones",DR)}
+let activeId=store.get("pv_active",null);if(!DR.some(d=>d.id===activeId))activeId=DR[0].id;
+const curD=()=>DR.find(d=>d.id===activeId)||DR[0];
+Object.assign(cfg,pickD(curD()));
+function saveDrones(){Object.assign(curD(),pickD(cfg));store.set("pv_drones",DR);store.set("pv_active",activeId)}
+const modelOf=d=>(DRONES.find(x=>x.id===d.drone)||DRONES[DRONES.length-1]).n;
+const nameOf=d=>d?(d.nick||modelOf(d)):"—";
 const UK=()=>cfg.unit==="kmh"?3.6:1,US=()=>cfg.unit==="kmh"?"km/h":"m/s";
 const cv=v=>v==null||isNaN(v)?null:v*UK();
 const fw=v=>{const x=cv(v);return x==null?"—":(cfg.unit==="kmh"?Math.round(x).toLocaleString("pt-BR"):f1(x))+" "+US()};
 const fwo=v=>v==null||isNaN(v)?"":cfg.unit==="kmh"?f1(v)+" m/s":Math.round(v*3.6)+" km/h";
 const atAlt=(w10,w80,w120)=>{const a=cfg.alt;w10=w10??0;w80=w80??w10;w120=w120??w80;return a<=10?w10:a<=80?w10+(w80-w10)*(a-10)/70:w80+(w120-w80)*(a-80)/40};
-const droneName=()=>(DRONES.find(d=>d.id===cfg.drone)||DRONES[DRONES.length-1]).n;
+const droneName=()=>nameOf(Object.assign({},curD(),pickD(cfg)));
 const LIM=()=>({wind:cfg.w,windWarn:Math.round(cfg.w*cfg.warn/100*10)/10,tmin:cfg.tmin,tmax:cfg.tmax,cold:5,vis:1000,visWarn:3000,rain:40,kp:5});
 function drawCfg(){
  $("sDrone").innerHTML=(picked?"":'<option value="" selected disabled>Selecione o seu drone…</option>')+DRONES.map(d=>`<option value="${d.id}" ${picked&&d.id===cfg.drone?"selected":""}>${d.n}</option>`).join("");
@@ -414,6 +502,7 @@ function drawCfg(){
  $("specNote").innerHTML=`<b>${esc(droneName())}</b>: ${esc(d?d.src:"")}. Não voar acima de <b>${fw(cfg.w)}</b> (${fwo(cfg.w)}); cautela a partir de ${fw(LIM().windWarn)}. Temperatura de ${cfg.tmin} °C a ${cfg.tmax} °C.`;
  $("hdrTitle").textContent=picked?"Pré-voo · "+droneName().replace(/^DJI /,""):"Pré-voo";if(!setupDone)$("upd").textContent="Configuração inicial";
  $("limNote").textContent=`Limites do ${droneName()}: vento ou rajada acima de ${fw(cfg.w)} = não voar; temperatura entre ${cfg.tmin} °C e ${cfg.tmax} °C. Avaliando o vento na sua altura de voo (${cfg.alt} m), que costuma ser bem mais forte que no solo.`;
+ drawDrones();
  $("batNote").textContent=`Toque para marcar como usada. Planejamento: ~${cfg.min} min por bateria; pouse com 25–30% de carga.`;
 }
 $("sDrone").addEventListener("change",e=>{const d=DRONES.find(x=>x.id===e.target.value);if(!d)return;picked=true;cfg.drone=d.id;if(d.id!=="custom"){cfg.w=d.w;cfg.tmin=d.tmin;cfg.tmax=d.tmax;cfg.min=d.min}saveCfg()});
@@ -431,7 +520,26 @@ function syncAlt(){const i=Math.max(0,ALTS.indexOf(cfg.alt));for(const r of docu
 for(const r of document.querySelectorAll(".altr")){
  r.addEventListener("input",e=>{const a=ALTS[+e.target.value];for(const v of document.querySelectorAll(".altv"))v.textContent=a+" m"});
  r.addEventListener("change",e=>{cfg.alt=ALTS[+e.target.value];saveCfg()})}
-function saveCfg(){store.set("pv_cfg",cfg);if(typeof M!=="undefined"&&M.map){segs();rebuild()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
+const DSVG='<svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>';
+function droneSel(cls){return DR.length<2?`<b>${esc(droneName())}</b>`:`<select class="${cls}" data-dsel aria-label="Drone">${DR.map(d=>`<option value="${d.id}" ${d.id===activeId?"selected":""}>${esc(d.id===activeId?droneName():nameOf(d))}</option>`).join("")}</select>`}
+function drawDrones(){
+ $("dronesBlock").hidden=!setupDone;$("nickRow").hidden=!setupDone;$("drDelRow").hidden=!setupDone||DR.length<2;
+ $("sNick").value=curD().nick||"";$("sDroneLbl").textContent=setupDone?"Modelo":"Seu drone";
+ $("drEditH").textContent=DR.length>1?"Editar: "+droneName():"Seu drone";
+ $("drList").innerHTML=DR.map(d=>{const x=d.id===activeId?Object.assign({},d,pickD(cfg)):d;return `<li><button class="dri ${d.id===activeId?"on":""}" data-act="${d.id}" aria-pressed="${d.id===activeId}">${DSVG}<b>${esc(nameOf(x))}</b><small>${x.nick?esc(modelOf(x))+" · ":""}${x.bats} bateria${x.bats>1?"s":""}</small>${d.id===activeId?'<span class="tag">Em uso</span>':""}</button></li>`}).join("");
+ const v=$("vdrone");if(v){v.innerHTML="Avaliado para: "+(DR.length<2?esc(droneName()):droneSel("qsel"))}
+ drawMnt();drawLog();
+}
+function setActive(id){if(id===activeId||!DR.some(d=>d.id===id))return;saveDrones();activeId=id;Object.assign(cfg,pickD(curD()));bats=BATS[activeId]||[];saveCfg();toast("Usando: "+droneName())}
+document.addEventListener("change",e=>{if(e.target.matches("[data-dsel]"))setActive(e.target.value)});
+$("drList").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)setActive(b.dataset.act)});
+$("drAdd").addEventListener("click",()=>{saveDrones();const m=DRONES[0];const d={id:uid(),nick:"",drone:m.id,w:m.w,tmin:m.tmin,tmax:m.tmax,bats:cfg.bats,min:m.min};DR.push(d);activeId=d.id;Object.assign(cfg,pickD(d));bats=[];saveCfg();
+ toast("Novo drone: escolha o modelo e os dados");$("sDrone").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("sDrone").focus(),350)});
+$("sNick").addEventListener("change",e=>{curD().nick=e.target.value.trim().slice(0,30);saveCfg()});
+$("drDel").addEventListener("click",e=>{if(DR.length<2)return;if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para excluir "+droneName();return}
+ e.target.dataset.c="";e.target.textContent="Excluir este drone";const gone=activeId,nm=droneName();DR=DR.filter(d=>d.id!==gone);delete BATS[gone];delete MNT[gone];store.set("pv_bat",BATS);store.set("pv_mnt",MNT);
+ activeId=DR[0].id;Object.assign(cfg,pickD(curD()));bats=BATS[activeId]||[];saveCfg();toast(nm+" excluído (voos na caderneta foram mantidos)")});
+function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){segs();rebuild()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
 
 /* ---------- checklist ---------- */
 const mkDefault=()=>DEFAULT_CK.map(([s,items])=>({id:uid(),s,items:items.map(t=>({id:uid(),t}))}));
@@ -452,33 +560,109 @@ $("check").addEventListener("submit",e=>{e.preventDefault();const f=e.target,v=f
 $("editCk").addEventListener("click",()=>{editing=!editing;drawCheck()});
 $("ckRestore").addEventListener("click",e=>{if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para confirmar";return}
  CL=mkDefault();ck={};store.set("pv_cl",CL);store.set("pv_ck",ck);e.target.dataset.c="";e.target.textContent="Restaurar checklist padrão";editing=false;drawCheck();toast("Checklist restaurado")});
-$("newFlight").addEventListener("click",()=>{ck={};bats=[];store.set("pv_ck",ck);store.set("pv_bat",bats);drawCheck();drawBats();toast("Pronto para um novo voo")});
+$("newFlight").addEventListener("click",()=>{ck={};bats=[];store.set("pv_ck",ck);saveBats();drawCheck();drawBats();toast("Pronto para um novo voo")});
 
 /* ---------- baterias ---------- */
-let bats=store.get("pv_bat",[]);
+let BATS=store.get("pv_bat",{});if(Array.isArray(BATS))BATS={[activeId]:BATS};if(!BATS||typeof BATS!=="object")BATS={};
+let bats=BATS[activeId]||[];
+function saveBats(){BATS[activeId]=bats;store.set("pv_bat",BATS)}
 function drawBats(){$("bats").innerHTML=Array.from({length:cfg.bats},(_,i)=>`<button class="bat ${bats[i]?"used":""}" data-i="${i}" aria-pressed="${!!bats[i]}">Bateria ${i+1}</button>`).join("")}
-$("bats").addEventListener("click",e=>{const b=e.target.closest(".bat");if(!b)return;const i=+b.dataset.i;bats[i]=!bats[i];store.set("pv_bat",bats);drawBats()});
+$("bats").addEventListener("click",e=>{const b=e.target.closest(".bat");if(!b)return;const i=+b.dataset.i;bats[i]=!bats[i];saveBats();drawBats()});
 
 /* ---------- caderneta ---------- */
 let LOG=store.get("pv_log",[]);
+if(LOG.some(x=>!x.droneId)){for(const x of LOG)if(!x.droneId){const m=DR.find(d=>nameOf(d)===x.drone||modelOf(d)===x.drone);x.droneId=(m||DR[0]).id}if(setupDone)store.set("pv_log",LOG)}
+let logF="all";
 const nowLocal=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 function prefillLog(){$("lDate").value=nowLocal();if(!$("lPlace").value&&lastWx)$("lPlace").value=lastWx.place;const u=bats.filter(Boolean).length;$("lBats").value=u||"";if(u&&!$("lMin").value)$("lMin").value=Math.round(u*cfg.min*0.75);}
 function drawLog(){
- const tot=LOG.reduce((a,x)=>a+(+x.min||0),0),bt=LOG.reduce((a,x)=>a+(+x.bats||0),0);
- $("stats").innerHTML=`<div><b>${LOG.length}</b><span>voos</span></div><div><b>${tot>=60?Math.floor(tot/60)+"h"+String(tot%60).padStart(2,"0"):tot+" min"}</b><span>tempo total</span></div><div><b>${bt}</b><span>baterias</span></div>`;
- $("log").innerHTML=LOG.length?LOG.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<li><b>${esc(new Date(x.date).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}))} · ${esc(x.place||"Sem local")}</b>
+ if(logF!=="all"&&!DR.some(d=>d.id===logF))logF="all";
+ $("logFilter").hidden=DR.length<2;$("logFilter").innerHTML=DR.length<2?"":`Mostrar: <select id="logSel" aria-label="Filtrar por drone"><option value="all">Todos os drones</option>${DR.map(d=>`<option value="${d.id}" ${d.id===logF?"selected":""}>${esc(d.id===activeId?droneName():nameOf(d))}</option>`).join("")}</select>`;
+ const LG=logF==="all"?LOG:LOG.filter(x=>x.droneId===logF);
+ const tot=LG.reduce((a,x)=>a+(+x.min||0),0),bt=LG.reduce((a,x)=>a+(+x.bats||0),0);
+ $("stats").innerHTML=`<div><b>${LG.length}</b><span>voos</span></div><div><b>${tot>=60?Math.floor(tot/60)+"h"+String(tot%60).padStart(2,"0"):tot+" min"}</b><span>tempo total</span></div><div><b>${bt}</b><span>baterias</span></div>`;
+ $("log").innerHTML=LG.length?LG.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<li><b>${esc(new Date(x.date).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}))} · ${esc(x.place||"Sem local")}</b>
   <small>${esc(x.drone)} · ${esc(x.bats||0)} bateria(s) · ${esc(x.min||0)} min${x.wind!=null?` · vento ${esc(fw(x.wind))}`:""}</small>${x.notes?`<p>${esc(x.notes)}</p>`:""}
   <button class="btn sm dang" data-del="${esc(x.id)}">Excluir</button></li>`).join(""):`<li class="empty">Nenhum voo registrado ainda.</li>`;
 }
 $("logForm").addEventListener("submit",e=>{e.preventDefault();
- LOG.push({id:uid(),date:$("lDate").value||nowLocal(),place:$("lPlace").value.trim(),drone:droneName(),bats:parseInt($("lBats").value)||0,min:parseInt($("lMin").value)||0,notes:$("lNotes").value.trim(),wind:lastWx?lastWx.wx.current.wind_speed_10m:null});
- store.set("pv_log",LOG);$("lNotes").value="";$("lMin").value="";drawLog();toast("Voo registrado")});
+ LOG.push({id:uid(),date:$("lDate").value||nowLocal(),place:$("lPlace").value.trim(),drone:droneName(),droneId:activeId,bats:parseInt($("lBats").value)||0,min:parseInt($("lMin").value)||0,notes:$("lNotes").value.trim(),wind:lastWx?lastWx.wx.current.wind_speed_10m:null});
+ store.set("pv_log",LOG);$("lNotes").value="";$("lMin").value="";
+ const cy=addCycles();drawLog();drawMnt();toast(cy?`Voo registrado · +1 ciclo em ${cy} bateria${cy>1?"s":""}`:"Voo registrado")});
+$("logFilter").addEventListener("change",e=>{if(e.target.id==="logSel"){logF=e.target.value;drawLog()}});
+$("toBk").addEventListener("click",()=>setTimeout(()=>$("bkH").scrollIntoView({behavior:"smooth"}),80));
 $("log").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Confirmar";return}
  LOG=LOG.filter(x=>x.id!==id);store.set("pv_log",LOG);drawLog()});
 const csv=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;return["data;local;drone;baterias;minutos;vento_m_s;observacoes",...LOG.map(x=>[x.date,x.place,x.drone,x.bats,x.min,x.wind==null?"":String(x.wind).replace(".",","),x.notes].map(q).join(";"))].join("\n")};
 $("exportCsv").addEventListener("click",()=>{if(!LOG.length)return toast("Nada para exportar");
  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv()],{type:"text/csv"}));a.download="caderneta-voos.csv";document.body.appendChild(a);a.click();a.remove()}catch(err){toast("Não deu para baixar; use Copiar")}});
 $("copyCsv").addEventListener("click",async()=>{if(!LOG.length)return toast("Nada para copiar");try{await navigator.clipboard.writeText(csv());toast("CSV copiado")}catch(err){toast("Não consegui copiar")}});
+
+/* ---------- manutenção ---------- */
+const DEFAULT_MNT=[
+ ["Limpar lente da câmera e sensores de visão/LiDAR (pano macio, sem álcool)",0],
+ ["Tirar areia e poeira do gimbal, dos motores e da carcaça",0],
+ ["Inspecionar hélices de perto: lascas, trincas ou desgaste (trocar se preciso)",30],
+ ["Girar os motores com a mão: livres e sem ruído",30],
+ ["Limpar contatos das baterias com pano seco",30],
+ ["Conferir atualizações do drone, do controle e do DJI Fly",30],
+ ["Carga completa do controle",90],
+ ["Revisão geral: braços, carcaça, gimbal e cabos",90]
+];
+let MNT=store.get("pv_mnt",{});if(!MNT||typeof MNT!=="object"||Array.isArray(MNT))MNT={};
+let mEdit=false,ckMode="voo";
+const mkMnt=()=>DEFAULT_MNT.map(([t,e])=>({id:uid(),t,e,last:null}));
+function mData(){let m=MNT[activeId];if(!m){m=MNT[activeId]={tasks:mkMnt(),bats:[],life:200}}
+ while(m.bats.length<cfg.bats)m.bats.push({cyc:0,full:null});return m}
+const saveMnt=()=>{store.set("pv_mnt",MNT)};
+const DAY=864e5,today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const daysSince=iso=>Math.floor((today0()-new Date(new Date(iso).setHours(0,0,0,0)).getTime())/DAY);
+const fdate=iso=>new Date(iso).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
+const everyLbl=e=>e===0?"a cada voo":({7:"semanal",30:"mensal",90:"a cada 3 meses",180:"a cada 6 meses",365:"anual"})[e]||`a cada ${e} dias`;
+const flightsSince=iso=>LOG.filter(x=>x.droneId===activeId&&(!iso||new Date(x.date)>new Date(iso))).length;
+function taskSt(t){
+ if(t.e===0){const n=flightsSince(t.last);if(!t.last&&!n)return{l:"warn",s:"Ainda não registrado"};
+  return n?{l:n>=3?"no":"warn",s:`${n} voo${n>1?"s":""} desde a última vez`+(t.last?` (${fdate(t.last)})`:"")}:{l:"go",s:"Em dia · feito em "+fdate(t.last)}}
+ if(!t.last)return{l:"warn",s:"Nunca registrado"};
+ const left=t.e-daysSince(t.last);
+ if(left<0)return{l:"no",s:`Atrasado há ${-left} dia${left<-1?"s":""} · feito em ${fdate(t.last)}`};
+ if(left<=Math.max(3,Math.round(t.e*.2)))return{l:"warn",s:left?`Vence em ${left} dia${left>1?"s":""}`:"Vence hoje"};
+ return{l:"go",s:`Em dia · feito em ${fdate(t.last)} · próxima em ${left} dias`};
+}
+function batSt(b,life){const r=[];let l="go";
+ if(b.cyc>=life){l="no";r.push("Fim da vida útil: troque a bateria")}else if(b.cyc>=life*.9){l="warn";r.push("Perto do fim da vida útil")}
+ if(!b.full){if(l==="go")l="warn";r.push("Registre a próxima carga completa")}
+ else{const d=daysSince(b.full);if(d>90){l="no";r.push(`Sem carga completa há ${d} dias: carregue (garantia)`)}else if(d>75){if(l==="go")l="warn";r.push(`Faça carga completa até ${fdate(new Date(new Date(b.full).getTime()+90*DAY))}`)}}
+ return{l,r}}
+function mntDue(){const m=mData();let n=0;for(const t of m.tasks)if(taskSt(t).l==="no")n++;for(let i=0;i<cfg.bats;i++)if(batSt(m.bats[i],m.life).l==="no")n++;return n}
+function drawMnt(){
+ const m=mData();
+ $("mntDrone").innerHTML="Drone: "+droneSel("");
+ $("ckMnt").className=mEdit?"medit":"";
+ $("mntList").innerHTML=m.tasks.map(t=>{const st=taskSt(t);return `<li class="${st.l}"><span class="st"></span><b>${esc(t.t)}</b><small>${esc(everyLbl(t.e))} · ${esc(st.s)}</small><span class="acts"><button class="btn sm done" data-done="${t.id}">${t.last&&daysSince(t.last)===0?"✓ Hoje":"Feito"}</button><button class="x" data-rm="${t.id}" aria-label="Remover revisão">×</button></span></li>`}).join("")||`<li class="empty" style="display:block">Nenhuma revisão. Toque em Editar itens para adicionar.</li>`;
+ $("mntEdit").textContent=mEdit?"Concluir edição":"Editar itens";$("mntRestoreRow").hidden=!mEdit;
+ $("mLife").value=m.life;
+ $("bcards").innerHTML=Array.from({length:cfg.bats},(_,i)=>{const b=m.bats[i],st=batSt(b,m.life);return `<div class="bc ${st.l}"><div class="hd"><b>Bateria ${i+1}</b><span>${b.cyc} / ${m.life} ciclos</span></div>
+  <div class="bar"><i style="width:${Math.min(100,b.cyc/m.life*100)}%"></i></div>
+  <p>Última carga completa: ${b.full?`${fdate(b.full)} (${daysSince(b.full)?"há "+daysSince(b.full)+" dia"+(daysSince(b.full)>1?"s":""):"hoje"})`:"—"}</p>${st.r.map(x=>`<p class="al">${esc(x)}</p>`).join("")}
+  <div class="row"><button class="btn sm solid" data-full="${i}">Carreguei 100% hoje</button><button class="btn sm" data-cy="${i}" data-d="-1" aria-label="Menos um ciclo">−</button><button class="btn sm" data-cy="${i}" data-d="1" aria-label="Mais um ciclo">+</button></div></div>`}).join("");
+ const n=mntDue();$("ckBadge").hidden=!n;$("ckBadge").textContent=n;$("mntCnt").hidden=!n;$("mntCnt").textContent=n;
+}
+function addCycles(){const m=mData();let n=0;bats.forEach((u,i)=>{if(u&&i<cfg.bats){m.bats[i].cyc++;n++}});if(n)saveMnt();return n}
+function setCk(mode){ckMode=mode;$("ckVoo").hidden=mode!=="voo";$("ckMnt").hidden=mode!=="mnt";for(const b of $("ckSeg").children)b.setAttribute("aria-pressed",b.dataset.m===mode)}
+$("ckSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setCk(b.dataset.m);history.replaceState(null,"",b.dataset.m==="mnt"?"#manutencao":"#checklist")});
+$("mntList").addEventListener("click",e=>{const m=mData(),b=e.target.closest("button");if(!b)return;
+ if(b.dataset.done){const t=m.tasks.find(x=>x.id===b.dataset.done);if(!t)return;t.last=new Date().toISOString();saveMnt();drawMnt();toast("Revisão registrada")}
+ else if(b.dataset.rm){m.tasks=m.tasks.filter(x=>x.id!==b.dataset.rm);saveMnt();drawMnt()}});
+$("mntAdd").addEventListener("submit",e=>{e.preventDefault();const v=$("mntT").value.trim();if(!v)return;mData().tasks.push({id:uid(),t:v,e:+$("mntE").value,last:null});saveMnt();$("mntT").value="";drawMnt();$("mntT").focus()});
+$("mntEdit").addEventListener("click",()=>{mEdit=!mEdit;drawMnt()});
+$("mntRestore").addEventListener("click",e=>{if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para confirmar";return}
+ e.target.dataset.c="";e.target.textContent="Restaurar revisões padrão";mData().tasks=mkMnt();saveMnt();mEdit=false;drawMnt();toast("Revisões restauradas")});
+$("bcards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=mData();
+ if(b.dataset.full!=null){m.bats[+b.dataset.full].full=new Date().toISOString();toast("Carga completa registrada")}
+ else if(b.dataset.cy!=null){const x=m.bats[+b.dataset.cy];x.cyc=Math.max(0,x.cyc+ +b.dataset.d)}
+ saveMnt();drawMnt()});
+$("mLife").addEventListener("change",e=>{const v=parseInt(e.target.value);if(isNaN(v)||v<50||v>1000){toast("Use de 50 a 1000 ciclos");drawMnt();return}mData().life=v;saveMnt();drawMnt()});
 
 /* ---------- avaliação ---------- */
 function evalHour(wa,gust,rainP,precip,temp,vis,code){
@@ -575,7 +759,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  $("verdict").className="verdict "+V;
  $("vt").textContent={go:"Bom para voar",warn:"Voe com cautela",no:"Não voe agora"}[V];
  $("vr").innerHTML=(reasons.length?reasons:["Vento, chuva, temperatura e visibilidade dentro dos limites"]).map(x=>`<li>${esc(x)}</li>`).join("");
- $("vdrone").textContent="Avaliado para: "+droneName();
+ $("vdrone").innerHTML="Avaliado para: "+(DR.length<2?esc(droneName()):droneSel("qsel"));
  drawDial(c.wind_direction_10m,c.wind_speed_10m);
  const lw=v=>v>L.wind?"no":v>L.windWarn?"warn":"go";
  const sr=new Date(d.sunrise[0]),ss=new Date(d.sunset[0]),nowD=new Date();
@@ -685,16 +869,16 @@ $("sform").addEventListener("submit",async e=>{e.preventDefault();const q=$("q")
  }catch(err){$("err").textContent="Falha na busca de local."}});
 
 /* ---------- backup ---------- */
-const BK_KEYS=["pv_cfg","pv_cl","pv_ck","pv_bat","pv_log","pv_fav","pv_map"];
-const bkData=()=>{const data={};for(const k of BK_KEYS)data[k]=store.get(k,null);return {app:"pre-voo",v:1,exported:new Date().toISOString(),data}};
+const BK_KEYS=["pv_cfg","pv_drones","pv_active","pv_cl","pv_ck","pv_bat","pv_mnt","pv_log","pv_fav","pv_map"];
+const bkData=()=>{saveDrones();const data={};for(const k of BK_KEYS)data[k]=store.get(k,null);return {app:"pre-voo",v:2,exported:new Date().toISOString(),data}};
 $("bkExport").addEventListener("click",()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(bkData(),null,1)],{type:"application/json"}));
  a.download="pre-voo-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup exportado")}catch(e){toast("Não deu para baixar; use Copiar")}});
 $("bkCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(JSON.stringify(bkData()));toast("Backup copiado — cole num arquivo .json")}catch(e){toast("Não consegui copiar")}});
 let pendingBk=null;
 $("bkFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{const j=JSON.parse(await f.text());if(!j||j.app!=="pre-voo"||typeof j.data!=="object")throw 0;
-  const d=j.data,nl=Array.isArray(d.pv_log)?d.pv_log.length:0,nf=Array.isArray(d.pv_fav)?d.pv_fav.length:0,dn=d.pv_cfg&&DRONES.find(x=>x.id===d.pv_cfg.drone);
-  pendingBk=d;$("bkInfo").textContent=`Backup de ${j.exported?new Date(j.exported).toLocaleDateString("pt-BR"):"data desconhecida"}: ${dn?dn.n:"drone não definido"}, ${nl} voo(s) na caderneta, ${nf} local(is) favorito(s). Isso substitui os dados atuais deste aparelho.`;$("bkConfirm").hidden=false;
+  const d=j.data,nl=Array.isArray(d.pv_log)?d.pv_log.length:0,nf=Array.isArray(d.pv_fav)?d.pv_fav.length:0,dn=d.pv_cfg&&DRONES.find(x=>x.id===d.pv_cfg.drone),nd=Array.isArray(d.pv_drones)?d.pv_drones.length:1,dl=Array.isArray(d.pv_drones)&&d.pv_drones.length?d.pv_drones.map(x=>x.nick||(DRONES.find(y=>y.id===x.drone)||{n:"Personalizado"}).n).join(", "):dn?dn.n:"drone não definido";
+  pendingBk=d;$("bkInfo").textContent=`Backup de ${j.exported?new Date(j.exported).toLocaleDateString("pt-BR"):"data desconhecida"}: ${nd} drone(s) (${dl}), ${nl} voo(s) na caderneta, ${nf} local(is) favorito(s). Isso substitui os dados atuais deste aparelho.`;$("bkConfirm").hidden=false;
  }catch(err){toast("Arquivo de backup inválido")}});
 $("bkCancel").addEventListener("click",()=>{pendingBk=null;$("bkConfirm").hidden=true});
 $("bkApply").addEventListener("click",()=>{if(!pendingBk)return;
@@ -702,7 +886,7 @@ $("bkApply").addEventListener("click",()=>{if(!pendingBk)return;
  store.set("pv_setup",true);toast("Backup restaurado");setTimeout(()=>location.reload(),600)});
 
 /* ---------- primeiro acesso ---------- */
-function finishSetup(){if(setupDone)return;setupDone=true;picked=true;store.set("pv_setup",true);store.set("pv_cfg",cfg);
+function finishSetup(){if(setupDone)return;setupDone=true;picked=true;store.set("pv_setup",true);store.set("pv_cfg",cfg);saveDrones();
  $("welcome").hidden=true;$("contRow").hidden=true;drawCfg();drawBats();locate()}
 $("contBtn").addEventListener("click",()=>{finishSetup();location.hash="#clima"});
 
@@ -1067,11 +1251,11 @@ $("favList").addEventListener("click",e=>{const b=e.target.closest("button");if(
 
 /* ---------- navegação ---------- */
 const VIEWS=["clima","mapa","checklist","caderneta","ajustes"];
-function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"clima";
+function route(){let h=location.hash.slice(1);if(h==="manutencao"){h="checklist";setCk("mnt")}else if(h==="checklist")setCk(ckMode);let v=VIEWS.includes(h)?h:"clima";
  if(!setupDone&&v!=="ajustes"){if(picked)finishSetup();else{v="ajustes";history.replaceState(null,"","#ajustes")}}
  for(const x of VIEWS)$("v-"+x).classList.toggle("on",x===v);
  for(const a of document.querySelectorAll("nav.tabs a"))a.classList.toggle("on",a.dataset.v===v),a.setAttribute("aria-current",a.dataset.v===v?"page":"false");
- $("refresh").hidden=v!=="clima";if(v==="caderneta")prefillLog();if(v==="clima")requestAnimationFrame(drawChart);if(v==="mapa")openMap();else{stopPlay();if(M.raf){cancelAnimationFrame(M.raf);M.raf=0}}window.scrollTo(0,0)}
+ $("refresh").hidden=v!=="clima";if(v==="caderneta")prefillLog();if(v==="checklist")drawMnt();if(v==="clima")requestAnimationFrame(drawChart);if(v==="mapa")openMap();else{stopPlay();if(M.raf){cancelAnimationFrame(M.raf);M.raf=0}}window.scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 /* ---------- PWA ---------- */
@@ -1081,7 +1265,7 @@ $("installBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.
 if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 if(!setupDone){$("welcome").hidden=false;$("contRow").hidden=false}
-drawCfg();drawCheck();drawBats();drawLog();drawDial(null,0);route();
+setCk("voo");drawCfg();drawCheck();drawBats();drawLog();drawDial(null,0);route();
 if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at);
 if(setupDone)locate();
 }
