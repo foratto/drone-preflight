@@ -12,6 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Pré-voo</title>
+<script src="wmm.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +123,11 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .gh b{font:600 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .gh i{font-style:normal;font-size:14px}
 .gh.now{border-left-color:#ea580c;box-shadow:0 0 0 2px #f59e0b inset}
+.cbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;font-weight:600;cursor:pointer}
+.cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.cbtn[aria-pressed=true]{background:#fff;color:#0e1420;border-color:#fff}
+.rel{margin-top:8px;font-size:15px;font-weight:600;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px}
+.rel small{display:block;font-weight:400;opacity:.85;font-size:13px}
 .welcome{background:var(--hdr);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.welcome h3{margin:0 0 4px;color:#fff}.welcome p{margin:0;font-size:15px;opacity:.9}
 #v-mapa h2{margin-bottom:8px}
 .seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
@@ -196,7 +202,7 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 <!-- CLIMA -->
 <section class="view" id="v-clima">
   <section class="verdict idle" id="verdict">
-    <div><h2 id="vt">Obtendo dados…</h2><ul id="vr"><li>Permita o acesso à localização</li></ul><div class="dr" id="vdrone"></div></div>
+    <div><h2 id="vt">Obtendo dados…</h2><ul id="vr"><li>Permita o acesso à localização</li></ul><div class="dr" id="vdrone"></div><div class="rel" id="relWind" hidden></div><button class="cbtn" id="compassBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Ativar bússola</span></button></div>
     <svg class="dial" id="dial" viewBox="0 0 132 132" aria-label="Direção do vento"></svg>
   </section>
 <div class="altctl"><label for="altClima">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altClima" class="altr" min="0" max="8" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>30</span><span>60</span><span>120 m</span></div></div>
@@ -486,11 +492,13 @@ function evalHour(wa,gust,rainP,precip,temp,vis,code){
 }
 
 /* ---------- dial ---------- */
-function drawDial(deg,spd){
+let HEAD=null,lastDial=[null,0];
+function drawDial(deg,spd){lastDial=[deg,spd];const H=HEAD??0;
  const ticks=Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%9?58:52;return `<line x1="${66+Math.sin(a)*r1}" y1="${66-Math.cos(a)*r1}" x2="${66+Math.sin(a)*62}" y2="${66-Math.cos(a)*62}" stroke="#fff" stroke-opacity=".6" stroke-width="${i%9?1:2}"/>`}).join("");
- const lab=["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;return `<text x="${66+Math.sin(a)*42}" y="${66-Math.cos(a)*42+5}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">${t}</text>`}).join("");
+ const lab=["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;const x=66+Math.sin(a)*42,y=66-Math.cos(a)*42;return `<text x="${x}" y="${y+5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="13" font-weight="${t==="N"?800:600}" fill="${t==="N"&&HEAD!=null?"#fde047":"#fff"}">${t}</text>`}).join("");
  const arrow=deg==null?"":`<g transform="rotate(${deg+180} 66 66)"><path d="M66 22 L74 40 L68 38 L68 96 L64 96 L64 38 L58 40 Z" fill="#fff"/></g>`;
- $("dial").innerHTML=`<circle cx="66" cy="66" r="63" fill="rgba(0,0,0,.15)"/>${ticks}${lab}${arrow}<circle cx="66" cy="66" r="20" fill="rgba(0,0,0,.35)"/><text x="66" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Barlow Condensed">${deg==null?"":cfg.unit==="kmh"?Math.round(cv(spd)):f1(spd)}</text>`;
+ const fwd=HEAD!=null?`<path d="M66 1 L60 -6 L72 -6 Z" transform="translate(0 6)" fill="#fde047"/>`:"";
+ $("dial").innerHTML=`<circle cx="66" cy="66" r="63" fill="rgba(0,0,0,.15)"/><g transform="rotate(${-H} 66 66)">${ticks}${lab}${arrow}</g>${fwd}<circle cx="66" cy="66" r="20" fill="rgba(0,0,0,.35)"/><text x="66" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Barlow Condensed">${deg==null?"":cfg.unit==="kmh"?Math.round(cv(spd)):f1(spd)}</text>`;
 }
 
 /* ---------- gráfico 48 h ---------- */
@@ -606,9 +614,9 @@ function goldenPeriods(lat,lon){
    out.push({k,a,b,az,d});if(out.length>=2)break}}
  return out;
 }
-function compassSVG(az){return `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+function compassSVG(az){return `<svg viewBox="0 0 56 56" aria-hidden="true"><g class="cmp" transform="rotate(${-(HEAD??0)} 28 28)"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
  <text x="28" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" opacity=".6">N</text>
- <g transform="rotate(${az} 28 28)"><line x1="28" y1="28" x2="28" y2="9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="9" r="5" fill="#f59e0b"/></g><circle cx="28" cy="28" r="3" fill="currentColor"/></svg>`}
+ <g transform="rotate(${az} 28 28)"><line x1="28" y1="28" x2="28" y2="9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="9" r="5" fill="#f59e0b"/></g><circle cx="28" cy="28" r="3" fill="currentColor"/></g></svg>`}
 function drawGolden(lat,lon){
  if(typeof ASTRO==="undefined")return;
  const P=goldenPeriods(lat,lon),now=new Date();
@@ -618,6 +626,44 @@ function drawGolden(lat,lon){
   return `<div class="gh ${live?"now":""}">${compassSVG(g.az)}<span>${dl}, ${g.k}${when?" · "+esc(when):""}</span><b>${tfmt(g.a)}–${tfmt(g.b)}</b><i>Sol a ${card(g.az)} (${Math.round(g.az)}°)</i></div>`}).join("")
   :`<div class="empty">Sem hora dourada nas próximas horas.</div>`;
 }
+
+/* ---------- bússola do aparelho ---------- */
+const CMP={on:false,raw:null,sm:null,decl:0,ev:null,seen:false,acc:null,t:0};
+const REL=[[30,"de frente"],[75,"pela frente, à direita"],[105,"pela direita"],[150,"por trás, à direita"],[210,"pelas costas"],[255,"por trás, à esquerda"],[285,"pela esquerda"],[330,"pela frente, à esquerda"],[361,"de frente"]];
+function relText(from,h){const r=((from-h)%360+360)%360;return REL.find(x=>r<x[0])[1]}
+function onOrient(e){
+ let h=null;
+ if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading)){h=e.webkitCompassHeading;CMP.acc=e.webkitCompassAccuracy}
+ else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+ if(h==null)return;
+ CMP.seen=true;
+ const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+ h=((h+so+CMP.decl)%360+360)%360;
+ if(CMP.sm==null)CMP.sm=h;else{let d=((h-CMP.sm+540)%360)-180;CMP.sm=(CMP.sm+d*0.2+360)%360}
+ const now=performance.now();if(now-CMP.t<80)return;CMP.t=now;
+ HEAD=CMP.sm;applyHeading();
+}
+function applyHeading(){
+ drawDial(lastDial[0],lastDial[1]);
+ for(const g of document.querySelectorAll(".gh .cmp"))g.setAttribute("transform",`rotate(${-(HEAD??0)} 28 28)`);
+ const r=$("relWind");
+ if(HEAD==null){r.hidden=true;return}
+ const w=lastWx&&lastWx.wx.current,face=`Você está virado para ${card(HEAD)} (${Math.round(HEAD)}°)`;
+ r.innerHTML=w?`Vento vindo ${esc(relText(w.wind_direction_10m,HEAD))}<small>${esc(face)}${CMP.acc>25?" · precisão baixa, mova o celular em forma de 8":""}</small>`:esc(face);
+ r.hidden=false;
+}
+async function startCompass(){
+ try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const st=await DeviceOrientationEvent.requestPermission();if(st!=="granted"){toast("Permissão de movimento negada");return}}}catch(e){toast("Não consegui acessar a bússola");return}
+ CMP.decl=0;try{if(window.WMM&&lastWx)CMP.decl=window.WMM.decl(lastWx.lat,lastWx.lon,new Date())}catch(e){}
+ CMP.ev="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
+ addEventListener(CMP.ev,onOrient);CMP.on=true;CMP.seen=false;CMP.sm=null;
+ $("compassBtn").setAttribute("aria-pressed",true);$("compassBtn").querySelector("span").textContent="Bússola ligada";
+ setTimeout(()=>{if(CMP.on&&!CMP.seen){stopCompass();toast("Este aparelho não forneceu a direção da bússola")}},2500);
+}
+function stopCompass(){if(CMP.ev)removeEventListener(CMP.ev,onOrient);CMP.on=false;HEAD=null;CMP.sm=null;
+ $("compassBtn").setAttribute("aria-pressed",false);$("compassBtn").querySelector("span").textContent="Ativar bússola";applyHeading()}
+$("compassBtn").addEventListener("click",()=>CMP.on?stopCompass():startCompass());
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&CMP.on)stopCompass()});
 
 /* ---------- localização ---------- */
 function locate(){
