@@ -40,14 +40,14 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-temp
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
 nav.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--blue)}
-.verdict{border-radius:16px;padding:18px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:center}
+.verdict{border-radius:16px;padding:18px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 .verdict.go{background:var(--go)}.verdict.warn{background:var(--warn)}.verdict.no{background:var(--no)}.verdict.idle{background:#475569}
 .verdict h2{font:700 clamp(34px,8vw,48px)/1.02 "Barlow Condensed",sans-serif;margin:0 0 6px}
 .verdict ul{margin:0;padding-left:18px;font-size:15px}
 .verdict .dr{font-size:13px;opacity:.85;margin-top:8px}
 .dial{width:132px;height:132px}
 .dialwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-.dialcap{text-align:center;font-size:13px;line-height:1.3;opacity:.95}.dialcap b{display:block;font:600 17px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}
+.dialcap{text-align:center;font-size:13px;line-height:1.25;opacity:.95;max-width:170px}.dialcap b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}.dialcap .dl{display:block}
 .loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;color:var(--mute);font-size:14px}
 .loc b{color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
@@ -679,10 +679,11 @@ function evalHour(wa,gust,rainP,precip,temp,vis,code){
 
 /* ---------- dial ---------- */
 let HEAD=null,lastDial=[null,0];
+const DIRN={N:"Norte",NE:"Nordeste",L:"Leste",SE:"Sudeste",S:"Sul",SO:"Sudoeste",O:"Oeste",NO:"Noroeste"};
 function drawDial(deg,spd){lastDial=[deg,spd];const H=HEAD??0;
- if(deg==null)$("dialCap").innerHTML="";else{const to=(deg+180)%360;$("dialCap").innerHTML=`<b>Soprando para ${card(to)} ${Math.round(to)}°</b>vindo de ${card(deg)} ${Math.round(deg)}°`}
+ if(deg==null)$("dialCap").innerHTML="";else{const to=(deg+180)%360;$("dialCap").innerHTML=`<span class="dl">Soprando para</span><b>${DIRN[card(to)]} · ${Math.round(to)}°</b><span class="dl">vindo do ${DIRN[card(deg)]} (${card(deg)} ${Math.round(deg)}°)</span>`}
  const ticks=Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%9?58:52;return `<line x1="${66+Math.sin(a)*r1}" y1="${66-Math.cos(a)*r1}" x2="${66+Math.sin(a)*62}" y2="${66-Math.cos(a)*62}" stroke="#fff" stroke-opacity=".6" stroke-width="${i%9?1:2}"/>`}).join("");
- const lab=["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;const x=66+Math.sin(a)*42,y=66-Math.cos(a)*42;return `<text x="${x}" y="${y+5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="13" font-weight="${t==="N"?800:600}" fill="${t==="N"&&HEAD!=null?"#fde047":"#fff"}">${t}</text>`}).join("");
+ const lab=["NE","SE","SO","NO"].map((t,i)=>{const a=(i*90+45)*Math.PI/180,x=66+Math.sin(a)*40,y=66-Math.cos(a)*40;return `<text x="${x}" y="${y+3.5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff" fill-opacity=".75">${t}</text>`}).join("")+["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;const x=66+Math.sin(a)*42,y=66-Math.cos(a)*42;return `<text x="${x}" y="${y+5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="13" font-weight="${t==="N"?800:600}" fill="${t==="N"&&HEAD!=null?"#fde047":"#fff"}">${t}</text>`}).join("");
  const arrow=deg==null?"":`<g transform="rotate(${deg+180} 66 66)"><path d="M66 22 L74 40 L68 38 L68 96 L64 96 L64 38 L58 40 Z" fill="#fff"/></g>`;
  const fwd=HEAD!=null?`<path d="M66 1 L60 -6 L72 -6 Z" transform="translate(0 6)" fill="#fde047"/>`:"";
  $("dial").innerHTML=`<circle cx="66" cy="66" r="63" fill="rgba(0,0,0,.15)"/><g transform="rotate(${-H} 66 66)">${ticks}${lab}${arrow}</g>${fwd}<circle cx="66" cy="66" r="20" fill="rgba(0,0,0,.35)"/><text x="66" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Barlow Condensed">${deg==null?"":cfg.unit==="kmh"?Math.round(cv(spd)):f1(spd)}</text>`;
@@ -835,7 +836,7 @@ function applyHeading(){
  for(const g of document.querySelectorAll(".gh .cmp"))g.setAttribute("transform",`rotate(${-(HEAD??0)} 28 28)`);
  const r=$("relWind");
  if(HEAD==null){r.hidden=true;return}
- const w=lastWx&&lastWx.wx.current,face=`Você está virado para ${card(HEAD)} (${Math.round(HEAD)}°)`;
+ const w=lastWx&&lastWx.wx.current,face=`Você está virado para ${DIRN[card(HEAD)]} (${card(HEAD)} ${Math.round(HEAD)}°)`;
  r.innerHTML=w?`Vento vindo ${esc(relText(w.wind_direction_10m,HEAD))}<small>${esc(face)}${CMP.acc>25?" · precisão baixa, mova o celular em forma de 8":""}</small>`:esc(face);
  r.hidden=false;
 }

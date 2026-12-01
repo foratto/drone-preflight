@@ -162,7 +162,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
-| 01/12/2026 | Direção do vento em graus na bússola do Clima (para onde sopra e de onde vem). |
+| 01/12/2026 | Bússola do Clima com as 8 direções e nomes por extenso; direção do vento em graus (para onde sopra e de onde vem). |
 | 29/11/2026 | Manutenção (revisões e saúde das baterias), cadastro de vários drones e backup completo em um só arquivo. |
 | 29/11/2026 | Bússola funcional na aba Clima: gira com o celular, mostra de onde vem o vento em relação a você e corrige o norte magnético. |
 | 27/11/2026 | Hora dourada na aba Clima com horário e direção do sol; faixas douradas no gráfico de 48 h. |
