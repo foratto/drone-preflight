@@ -47,7 +47,7 @@ nav.tabs a.on{color:var(--blue)}
 .verdict .dr{font-size:13px;opacity:.85;margin-top:8px}
 .dial{width:132px;height:132px}
 .dialwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-.dialcap{text-align:center;font-size:13px;line-height:1.25;opacity:.95;max-width:170px}.dialcap b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}.dialcap .dl{display:block}
+.dialcap{text-align:center;font-size:13px;line-height:1.25;opacity:.95;max-width:170px}.dialcap b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}.dialcap .dl{display:block}.dialcap .gnd{margin-top:3px;opacity:.75;font-size:12px}
 .loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;color:var(--mute);font-size:14px}
 .loc b{color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
@@ -491,6 +491,10 @@ const nameOf=d=>d?(d.nick||modelOf(d)):"—";
 const UK=()=>cfg.unit==="kmh"?3.6:1,US=()=>cfg.unit==="kmh"?"km/h":"m/s";
 const cv=v=>v==null||isNaN(v)?null:v*UK();
 const fw=v=>{const x=cv(v);return x==null?"—":(cfg.unit==="kmh"?Math.round(x).toLocaleString("pt-BR"):f1(x))+" "+US()};
+const vecAlt=(s10,d10,s80,d80,s120,d120)=>{const uv=(s,d)=>{const a=(d??0)*Math.PI/180;s=s??0;return[-s*Math.sin(a),-s*Math.cos(a)]};
+ const A=uv(s10,d10),B=d80==null?A:uv(s80,d80),C=d120==null?B:uv(s120,d120),a=cfg.alt,mix=(P,Q,f)=>[P[0]+(Q[0]-P[0])*f,P[1]+(Q[1]-P[1])*f];
+ const v=a<=10?A:a<=80?mix(A,B,(a-10)/70):mix(B,C,(a-80)/40);return{dir:(Math.atan2(-v[0],-v[1])*180/Math.PI+360)%360}};
+let DIRALT=null;
 const fwo=v=>v==null||isNaN(v)?"":cfg.unit==="kmh"?f1(v)+" m/s":Math.round(v*3.6)+" km/h";
 const atAlt=(w10,w80,w120)=>{const a=cfg.alt;w10=w10??0;w80=w80??w10;w120=w120??w80;return a<=10?w10:a<=80?w10+(w80-w10)*(a-10)/70:w80+(w120-w80)*(a-80)/40};
 const droneName=()=>nameOf(Object.assign({},curD(),pickD(cfg)));
@@ -681,7 +685,9 @@ function evalHour(wa,gust,rainP,precip,temp,vis,code){
 let HEAD=null,lastDial=[null,0];
 const DIRN={N:"Norte",NE:"Nordeste",L:"Leste",SE:"Sudeste",S:"Sul",SO:"Sudoeste",O:"Oeste",NO:"Noroeste"};
 function drawDial(deg,spd){lastDial=[deg,spd];const H=HEAD??0;
- if(deg==null)$("dialCap").innerHTML="";else{const to=(deg+180)%360;$("dialCap").innerHTML=`<span class="dl">Soprando para</span><b>${DIRN[card(to)]} · ${Math.round(to)}°</b><span class="dl">vindo do ${DIRN[card(deg)]} (${card(deg)} ${Math.round(deg)}°)</span>`}
+ if(deg==null)$("dialCap").innerHTML="";else{const to=(deg+180)%360;const D=DIRALT,lbl=D&&D.alt>10?`A ${D.alt} m, soprando para`:"No solo, soprando para";
+  const gr=D&&D.alt>10&&D.has?`<span class="dl gnd">No solo: para ${card((D.g10+180)%360)} ${Math.round((D.g10+180)%360)}°</span>`:"";
+  $("dialCap").innerHTML=`<span class="dl">${lbl}</span><b>${DIRN[card(to)]} · ${Math.round(to)}°</b><span class="dl">vindo do ${DIRN[card(deg)]} (${card(deg)} ${Math.round(deg)}°)</span>${gr}`}
  const ticks=Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%9?58:52;return `<line x1="${66+Math.sin(a)*r1}" y1="${66-Math.cos(a)*r1}" x2="${66+Math.sin(a)*62}" y2="${66-Math.cos(a)*62}" stroke="#fff" stroke-opacity=".6" stroke-width="${i%9?1:2}"/>`}).join("");
  const lab=["NE","SE","SO","NO"].map((t,i)=>{const a=(i*90+45)*Math.PI/180,x=66+Math.sin(a)*40,y=66-Math.cos(a)*40;return `<text x="${x}" y="${y+3.5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff" fill-opacity=".75">${t}</text>`}).join("")+["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;const x=66+Math.sin(a)*42,y=66-Math.cos(a)*42;return `<text x="${x}" y="${y+5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="13" font-weight="${t==="N"?800:600}" fill="${t==="N"&&HEAD!=null?"#fde047":"#fff"}">${t}</text>`}).join("");
  const arrow=deg==null?"":`<g transform="rotate(${deg+180} 66 66)"><path d="M66 22 L74 40 L68 38 L68 96 L64 96 L64 38 L58 40 Z" fill="#fff"/></g>`;
@@ -729,7 +735,7 @@ async function load(lat,lon,name){
  $("err").textContent="";$("vt").textContent="Carregando…";
  const p=new URLSearchParams({latitude:lat,longitude:lon,timezone:"auto",wind_speed_unit:"ms",forecast_hours:"49",forecast_days:"3",
   current:"temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day",
-  hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,visibility,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_gusts_10m,is_day",
+  hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,visibility,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_direction_10m,wind_direction_80m,wind_direction_120m,wind_gusts_10m,is_day",
   daily:"sunrise,sunset"});
  try{
   const [wx,kp,geo]=await Promise.all([
@@ -764,13 +770,15 @@ function render(wx,kpRaw,place,lat,lon,at){
  $("vt").textContent={go:"Bom para voar",warn:"Voe com cautela",no:"Não voe agora"}[V];
  $("vr").innerHTML=(reasons.length?reasons:["Vento, chuva, temperatura e visibilidade dentro dos limites"]).map(x=>`<li>${esc(x)}</li>`).join("");
  $("vdrone").innerHTML="Avaliado para: "+(DR.length<2?esc(droneName()):droneSel("qsel"));
- drawDial(c.wind_direction_10m,c.wind_speed_10m);
+ const da=vecAlt(c.wind_speed_10m,c.wind_direction_10m,w80,h.wind_direction_80m?.[0],w120,h.wind_direction_120m?.[0]).dir;
+ DIRALT={dir:da,spd:wa,g10:c.wind_direction_10m,alt:cfg.alt,has:!!h.wind_direction_80m};
+ drawDial(da,wa);
  const lw=v=>v>L.wind?"no":v>L.windWarn?"warn":"go";
  const sr=new Date(d.sunrise[0]),ss=new Date(d.sunset[0]),nowD=new Date();
  const M=[
   ["Vento solo (10 m)",fw(c.wind_speed_10m),"para "+card((c.wind_direction_10m+180)%360)+" "+Math.round((c.wind_direction_10m+180)%360)+"° · "+fwo(c.wind_speed_10m),lw(c.wind_speed_10m)],
   ["Rajadas",fw(c.wind_gusts_10m),fwo(c.wind_gusts_10m),lw(c.wind_gusts_10m)],
-  [`Vento a ${cfg.alt} m`,fw(wa),"sua altura de voo"+([10,80,120].includes(cfg.alt)?"":" (estimado)"),lw(wa)],
+  [`Vento a ${cfg.alt} m`,fw(wa),"para "+card((da+180)%360)+" "+Math.round((da+180)%360)+"°"+([10,80,120].includes(cfg.alt)?"":" (estimado)"),lw(wa)],
   [cfg.alt===120?"Vento a 80 m":"Vento a 120 m",fw(cfg.alt===120?w80:w120),cfg.alt===120?"referência":"teto legal",cfg.alt===120?"":lw(w120)],
   ["Temperatura",f1(c.temperature_2m)+" °C","sensação "+f1(c.apparent_temperature)+" °C",c.temperature_2m<L.tmin||c.temperature_2m>L.tmax?"no":c.temperature_2m<L.cold?"warn":"go"],
   ["Tempo",WC[c.weather_code]||"Código "+c.weather_code,"nuvens "+c.cloud_cover+"%",c.weather_code>=51?"no":"go"],
@@ -837,7 +845,7 @@ function applyHeading(){
  const r=$("relWind");
  if(HEAD==null){r.hidden=true;return}
  const w=lastWx&&lastWx.wx.current,face=`Você está virado para ${DIRN[card(HEAD)]} (${card(HEAD)} ${Math.round(HEAD)}°)`;
- r.innerHTML=w?`Vento vindo ${esc(relText(w.wind_direction_10m,HEAD))}<small>${esc(face)}${CMP.acc>25?" · precisão baixa, mova o celular em forma de 8":""}</small>`:esc(face);
+ r.innerHTML=w?`Vento vindo ${esc(relText(DIRALT?DIRALT.dir:w.wind_direction_10m,HEAD))}<small>${esc(face)}${CMP.acc>25?" · precisão baixa, mova o celular em forma de 8":""}</small>`:esc(face);
  r.hidden=false;
 }
 async function startCompass(){
