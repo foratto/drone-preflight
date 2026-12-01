@@ -46,6 +46,8 @@ nav.tabs a.on{color:var(--blue)}
 .verdict ul{margin:0;padding-left:18px;font-size:15px}
 .verdict .dr{font-size:13px;opacity:.85;margin-top:8px}
 .dial{width:132px;height:132px}
+.dialwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dialcap{text-align:center;font-size:13px;line-height:1.3;opacity:.95}.dialcap b{display:block;font:600 17px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}
 .loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;color:var(--mute);font-size:14px}
 .loc b{color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
@@ -230,7 +232,7 @@ nav.tabs a{position:relative}
 .tips li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:480px){.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
+@media(max-width:480px){.dialwrap{justify-self:center}.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.prog div,.toast{transition:none}}
 </style>
 </head>
@@ -245,7 +247,7 @@ nav.tabs a{position:relative}
 <section class="view" id="v-clima">
   <section class="verdict idle" id="verdict">
     <div><h2 id="vt">Obtendo dados…</h2><ul id="vr"><li>Permita o acesso à localização</li></ul><div class="dr" id="vdrone"></div><div class="rel" id="relWind" hidden></div><button class="cbtn" id="compassBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Ativar bússola</span></button></div>
-    <svg class="dial" id="dial" viewBox="0 0 132 132" aria-label="Direção do vento"></svg>
+    <div class="dialwrap"><svg class="dial" id="dial" viewBox="0 0 132 132" aria-label="Direção do vento"></svg><div class="dialcap" id="dialCap"></div></div>
   </section>
 <div class="altctl"><label for="altClima">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altClima" class="altr" min="0" max="8" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>30</span><span>60</span><span>120 m</span></div></div>
   <div class="loc"><b id="place">—</b><span id="coords"></span>
@@ -678,6 +680,7 @@ function evalHour(wa,gust,rainP,precip,temp,vis,code){
 /* ---------- dial ---------- */
 let HEAD=null,lastDial=[null,0];
 function drawDial(deg,spd){lastDial=[deg,spd];const H=HEAD??0;
+ if(deg==null)$("dialCap").innerHTML="";else{const to=(deg+180)%360;$("dialCap").innerHTML=`<b>Soprando para ${card(to)} ${Math.round(to)}°</b>vindo de ${card(deg)} ${Math.round(deg)}°`}
  const ticks=Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%9?58:52;return `<line x1="${66+Math.sin(a)*r1}" y1="${66-Math.cos(a)*r1}" x2="${66+Math.sin(a)*62}" y2="${66-Math.cos(a)*62}" stroke="#fff" stroke-opacity=".6" stroke-width="${i%9?1:2}"/>`}).join("");
  const lab=["N","L","S","O"].map((t,i)=>{const a=i*Math.PI/2;const x=66+Math.sin(a)*42,y=66-Math.cos(a)*42;return `<text x="${x}" y="${y+5}" transform="rotate(${H} ${x} ${y})" text-anchor="middle" font-size="13" font-weight="${t==="N"?800:600}" fill="${t==="N"&&HEAD!=null?"#fde047":"#fff"}">${t}</text>`}).join("");
  const arrow=deg==null?"":`<g transform="rotate(${deg+180} 66 66)"><path d="M66 22 L74 40 L68 38 L68 96 L64 96 L64 38 L58 40 Z" fill="#fff"/></g>`;
@@ -764,7 +767,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  const lw=v=>v>L.wind?"no":v>L.windWarn?"warn":"go";
  const sr=new Date(d.sunrise[0]),ss=new Date(d.sunset[0]),nowD=new Date();
  const M=[
-  ["Vento solo (10 m)",fw(c.wind_speed_10m),card(c.wind_direction_10m)+" · "+fwo(c.wind_speed_10m),lw(c.wind_speed_10m)],
+  ["Vento solo (10 m)",fw(c.wind_speed_10m),"para "+card((c.wind_direction_10m+180)%360)+" "+Math.round((c.wind_direction_10m+180)%360)+"° · "+fwo(c.wind_speed_10m),lw(c.wind_speed_10m)],
   ["Rajadas",fw(c.wind_gusts_10m),fwo(c.wind_gusts_10m),lw(c.wind_gusts_10m)],
   [`Vento a ${cfg.alt} m`,fw(wa),"sua altura de voo"+([10,80,120].includes(cfg.alt)?"":" (estimado)"),lw(wa)],
   [cfg.alt===120?"Vento a 80 m":"Vento a 120 m",fw(cfg.alt===120?w80:w120),cfg.alt===120?"referência":"teto legal",cfg.alt===120?"":lw(w120)],

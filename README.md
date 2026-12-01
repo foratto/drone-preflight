@@ -38,7 +38,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 |---|---|
 | 🟢 **Veredito na hora** | *Bom para voar*, *Voe com cautela* ou *Não voe agora*, com os motivos (vento, chuva, temperatura, visibilidade, noite, atividade geomagnética). |
 | 🧭 **Bússola de verdade** | Toque em *Ativar bússola* na aba Clima: a rosa dos ventos gira com o celular e o app diz de onde o vento vem em relação a você (de frente, pela direita, pelas costas…). As bússolas da hora dourada também giram. O norte magnético é corrigido para o geográfico com o World Magnetic Model 2025. |
-| 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
+| 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar, com a direção em graus na bússola (para onde sopra e de onde vem) (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
 | 🗺️ **Mapa** | Correntes de vento animadas (na sua altura ou rajadas) coloridas pelo limite do drone, camadas de chuva e nuvens, linha do tempo de 48 h com play e fundo normal, topográfico ou satélite. Tudo num painel **Camadas**; a animação pode ser desligada. Toque num ponto para ver vento, chuva, nuvens e distância. |
 | ☀️ **Sol e hora dourada** | Na aba Clima, as próximas horas douradas com horário, contagem regressiva e a direção do sol (bússola e graus) para o seu local; no gráfico de 48 h, faixas douradas marcam esses períodos. No mapa, a direção do sol (a linha encurta conforme ele sobe) e as linhas do nascer e do pôr. |
 | 🌙 **Lua** | Posição da Lua no mapa quando está no céu, fase (nova, crescente, quarto, gibosa, cheia, minguante) com o desenho como se vê do hemisfério sul, porcentagem iluminada, horários de nascer e pôr e datas da próxima cheia e da próxima nova. Também aparece num cartão da aba Clima. |
@@ -162,6 +162,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 01/12/2026 | Direção do vento em graus na bússola do Clima (para onde sopra e de onde vem). |
 | 29/11/2026 | Manutenção (revisões e saúde das baterias), cadastro de vários drones e backup completo em um só arquivo. |
 | 29/11/2026 | Bússola funcional na aba Clima: gira com o celular, mostra de onde vem o vento em relação a você e corrige o norte magnético. |
 | 27/11/2026 | Hora dourada na aba Clima com horário e direção do sol; faixas douradas no gráfico de 48 h. |
