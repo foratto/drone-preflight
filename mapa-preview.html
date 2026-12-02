@@ -263,6 +263,10 @@ nav.tabs a{position:relative}
 .hourrow .play{width:40px;height:40px}
 .hourstrip{flex:1;padding-left:4px}
 .msel select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.locbtn{position:absolute;right:10px;top:64px;z-index:1100;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0b3d91;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}
+.locbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.locbtn.away{background:#0b3d91;color:#fff}
+.locbtn.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:480px){.dialwrap{justify-self:center}.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
@@ -369,6 +373,7 @@ nav.tabs a{position:relative}
     <div id="map"><div class="mapmsg" id="mapMsg">Carregando mapa…</div></div>
     <div class="mapbadge" id="mapBadge" hidden></div>
     <div class="pickpill" id="pickPill"><div><b id="pickCoord">—</b><span id="pickVal"></span></div><button id="pickFav" aria-label="Salvar este ponto como favorito"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
+    <button class="locbtn" id="locBtn" aria-label="Centralizar na minha posição (GPS)"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3 3 7.5z"/></svg></button>
     <div class="picker" id="picker" aria-hidden="true"><svg id="pickGauge" viewBox="0 0 140 140" width="104" height="104"></svg><div class="pickbig" id="pickBig"></div></div>
 
     <button class="mapcmp" id="mapCompass" aria-pressed="false" aria-label="Bússola no mapa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Bússola</span></button>
@@ -1004,7 +1009,7 @@ async function openMap(){
   M.map.on("moveend zoomend resize",()=>{M.pane.style.opacity=1;rebuild();clearTimeout(M.ensT);M.ensT=setTimeout(()=>{ensureGrid();loadAero()},350)});
   M.map.on("zoomend",()=>drawSun());
   M.map.on("click",e=>M.map.panTo(e.latlng));
-  M.map.on("move",()=>{if(!M.pkRaf)M.pkRaf=requestAnimationFrame(()=>{M.pkRaf=0;updatePicker()})});
+  M.map.on("move",()=>{if(!M.pkRaf)M.pkRaf=requestAnimationFrame(()=>{M.pkRaf=0;updatePicker();checkAway()})});
   M.map.on("popupopen",e=>{const b=e.popup.getElement()?.querySelector("[data-act=fav]");if(b)b.addEventListener("click",askFav)});
   M.marker=L.circleMarker([lat,lon],{pane:"markerPane",radius:8,color:"#fff",weight:3,fillColor:"#0b3d91",fillOpacity:1}).addTo(M.map).bindTooltip("Você está aqui");
   setBase();
@@ -1136,6 +1141,16 @@ function updatePicker(){
  const u=mp.layer==="rain"||mp.layer==="cloud"?"":US();
  $("pickBig").innerHTML=lv?`${esc(mp.layer==="rain"||mp.layer==="cloud"?lv.t:(cfg.unit==="kmh"?Math.round(lv.v*3.6):f1(lv.v)))}<small>${u}</small>`:"—";
 }
+function checkAway(){if(!M.map||!lastWx)return;const c=M.map.getCenter(),far=distKm(c.lat,c.lng,lastWx.lat,lastWx.lon)>0.3;$("locBtn").classList.toggle("away",far)}
+$("locBtn").addEventListener("click",()=>{
+ if(!M.map)return;const go=(la,lo)=>{M.map.setView([la,lo],Math.max(M.map.getZoom(),11));if(M.marker)M.marker.setLatLng([la,lo]);checkAway()};
+ if(!navigator.geolocation||!window.isSecureContext){if(lastWx)go(lastWx.lat,lastWx.lon);return}
+ $("locBtn").classList.add("busy");
+ navigator.geolocation.getCurrentPosition(p=>{$("locBtn").classList.remove("busy");const la=p.coords.latitude,lo=p.coords.longitude;
+   if(lastWx){lastWx.lat=la;lastWx.lon=lo}go(la,lo);drawSun();drawCone();toast("Centralizado na sua posição")},
+  ()=>{$("locBtn").classList.remove("busy");if(lastWx)go(lastWx.lat,lastWx.lon);toast("GPS indisponível — voltei ao último local")},
+  {enableHighAccuracy:true,timeout:12000,maximumAge:15000});
+});
 $("pickFav").addEventListener("click",()=>{if(!M.map)return;M.lastLL=M.map.getCenter();askFav()});
 function rebuild(){
  if(!M.map||!M.grid||!$("v-mapa").classList.contains("on"))return;
