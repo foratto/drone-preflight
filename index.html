@@ -271,6 +271,35 @@ nav.tabs a{position:relative}
 .toast.on{opacity:1}
 @media(max-width:480px){.dialwrap{justify-self:center}.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.prog div,.toast{transition:none}}
+
+/* ---------- paisagem: celular deitado ---------- */
+@media (orientation:landscape) and (max-height:560px){
+ body{padding-bottom:0;padding-left:calc(76px + env(safe-area-inset-left))}
+ nav.tabs{top:0;right:auto;width:calc(76px + env(safe-area-inset-left));grid-template-columns:1fr;grid-auto-rows:1fr;border-top:0;border-right:1px solid var(--line);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ nav.tabs a{min-height:0;font-size:12px;padding:4px 0}
+ header{padding:6px max(3vw,14px)}
+ header h1{font-size:17px}header small{font-size:12px}
+ header .btn{min-height:36px}
+ main{max-width:none;padding:12px max(3vw,16px) 24px}
+ .verdict{grid-template-columns:minmax(0,1fr) auto}
+ .verdict h2{font-size:34px}
+ body[data-view=mapa] header{display:none}
+ body[data-view=mapa] main{padding-top:0}
+ body[data-view=mapa] .mapwrap{margin:0 calc(-1*max(3vw,16px))}
+ body[data-view=mapa] #map{height:calc(100svh - 92px);min-height:230px;border-radius:0}
+ body[data-view=mapa] .timedock{margin:0 calc(-1*max(3vw,16px));padding:4px 0 4px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ body[data-view=mapa] .timedock .daystrip{padding-right:4px}
+ body[data-view=mapa] .hourrow{margin-top:0}
+ body[data-view=mapa] .daystrip button,body[data-view=mapa] .hourstrip button{min-height:36px;font-size:16px}
+ body[data-view=mapa] .hourrow .play{width:36px;height:36px}
+ .sheet{max-height:calc(100% - 20px);top:10px;right:62px}
+ .toast{bottom:16px}
+}
+/* ---------- paisagem: tablet ---------- */
+@media (min-width:900px) and (min-height:561px){
+ body[data-view=mapa] main{max-width:1280px}
+ body[data-view=mapa] #map{height:calc(100svh - 270px);min-height:420px}
+}
 </style>
 </head>
 <body>
@@ -1408,7 +1437,7 @@ $("favList").addEventListener("click",e=>{const b=e.target.closest("button");if(
 const VIEWS=["clima","mapa","checklist","caderneta","ajustes"];
 function route(){let h=location.hash.slice(1);if(h==="manutencao"){h="checklist";setCk("mnt")}else if(h==="checklist")setCk(ckMode);let v=VIEWS.includes(h)?h:"clima";
  if(!setupDone&&v!=="ajustes"){if(picked)finishSetup();else{v="ajustes";history.replaceState(null,"","#ajustes")}}
- for(const x of VIEWS)$("v-"+x).classList.toggle("on",x===v);
+ for(const x of VIEWS)$("v-"+x).classList.toggle("on",x===v);document.body.dataset.view=v;
  for(const a of document.querySelectorAll("nav.tabs a"))a.classList.toggle("on",a.dataset.v===v),a.setAttribute("aria-current",a.dataset.v===v?"page":"false");
  $("refresh").hidden=v!=="clima";if(v==="caderneta")prefillLog();if(v==="checklist")drawMnt();if(v==="clima")requestAnimationFrame(drawChart);if(v==="mapa")openMap();else{stopPlay();if(M.raf){cancelAnimationFrame(M.raf);M.raf=0}}window.scrollTo(0,0)}
 addEventListener("hashchange",route);

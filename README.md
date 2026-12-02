@@ -53,7 +53,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | 📒 **Caderneta de voos** | Registre data, local, baterias, tempo e observações. Totais automáticos e exportação em CSV. |
 | ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno, atualização automática da previsão (5, 10, 15 ou 30 min) e backup. |
 | 💾 **Backup completo** | Um único arquivo `.json` com tudo: drones, ajustes, checklist, manutenção e baterias, caderneta e favoritos. Backups antigos continuam sendo aceitos. |
-| 📱 **Instalável e offline** | Funciona como app na tela inicial; sem internet mostra os últimos dados salvos e o checklist continua disponível. |
+| 📱 **Instalável e offline** | Funciona como app na tela inicial, em pé ou deitado (no modo paisagem o mapa ocupa a tela toda); sem internet mostra os últimos dados salvos e o checklist continua disponível. |
 
 ## Drones suportados
 
@@ -164,6 +164,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 02/12/2026 | Modo paisagem: no celular deitado as abas vão para a lateral e o mapa ocupa a tela; no tablet o mapa fica mais largo. |
 | 02/12/2026 | Atualização automática da previsão (padrão a cada 10 min, configurável em Ajustes) e ao voltar para o app. |
 | 02/12/2026 | Mapa no estilo Windy: mira com medidor, números no mapa, modelos de previsão, faixas de dia e hora e botão para centralizar no GPS. |
 | 02/12/2026 | Bússola também no Mapa: cone mostra para onde o celular aponta em relação às camadas. |
