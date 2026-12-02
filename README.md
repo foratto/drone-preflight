@@ -39,7 +39,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | 🟢 **Veredito na hora** | *Bom para voar*, *Voe com cautela* ou *Não voe agora*, com os motivos (vento, chuva, temperatura, visibilidade, noite, atividade geomagnética). |
 | 🧭 **Bússola de verdade** | Toque em *Ativar bússola* na aba Clima: a rosa dos ventos gira com o celular e o app diz de onde o vento vem em relação a você (de frente, pela direita, pelas costas…). As bússolas da hora dourada também giram, e no Mapa um cone mostra para onde você aponta em relação às camadas. O norte magnético é corrigido para o geográfico com o World Magnetic Model 2025. |
 | 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar, com a direção em graus na bússola na altura escolhida (para onde sopra e de onde vem) e a direção no solo para comparar (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
-| 🗺️ **Mapa** | Correntes de vento animadas (na sua altura ou rajadas) coloridas pelo limite do drone, camadas de chuva e nuvens, linha do tempo de 48 h com play e fundo normal, topográfico ou satélite. Tudo num painel **Camadas**; a animação pode ser desligada. Toque num ponto para ver vento, chuva, nuvens e distância. |
+| 🗺️ **Mapa** | No estilo do Windy: mira no centro com medidor e valor do ponto, números de velocidade espalhados, correntes de vento animadas coloridas pelo limite do drone (azul → verde → amarelo → vermelho → roxo), camadas de rajadas, chuva e nuvens, escolha do modelo de previsão (ICON, GFS, ECMWF, GEM ou automático), faixas de dia e hora com play, fundo normal, topográfico ou satélite e botão para voltar à sua posição. |
 | ☀️ **Sol e hora dourada** | Na aba Clima, as próximas horas douradas com horário, contagem regressiva e a direção do sol (bússola e graus) para o seu local; no gráfico de 48 h, faixas douradas marcam esses períodos. No mapa, a direção do sol (a linha encurta conforme ele sobe) e as linhas do nascer e do pôr. |
 | 🌙 **Lua** | Posição da Lua no mapa quando está no céu, fase (nova, crescente, quarto, gibosa, cheia, minguante) com o desenho como se vê do hemisfério sul, porcentagem iluminada, horários de nascer e pôr e datas da próxima cheia e da próxima nova. Também aparece num cartão da aba Clima. |
 | 🛬 **Aeródromos e helipontos** | Aeroportos, pistas e helipontos do Brasil (cerca de 7.800, carregam na hora) com a distância até você — referência para conferir no SARPAS/DECEA. |
@@ -111,10 +111,11 @@ Toque em **Feito** ao concluir. Em **Editar itens** dá para remover, criar revi
 
 ## Como usar o mapa
 
-- **Camadas** (canto superior direito): fundo do mapa, altura de voo, cor do mapa (vento, rajadas, chuva ou nuvens) e o que mostrar (animação, sol, lua, aeródromos, favoritos).
-- **Linha do tempo**: arraste para ver as próximas 48 h ou toque em ▶ para animar hora a hora.
+- **Mira no centro**: arraste o mapa (ou toque num ponto para levá-lo ao centro) e a mira mostra o valor ali, com um medidor colorido pelo limite do seu drone. A caixa no topo traz as coordenadas, o vento do ponto e a estrela para *salvar como favorito*.
+- **Centralizar** (botão da setinha, abaixo de Camadas): pega o GPS de novo e volta o mapa para você; fica azul quando você se afastou.
+- **Camadas** (canto superior direito): fundo do mapa, altura de voo, cor do mapa (vento, rajadas, chuva ou nuvens), modelo de previsão (Automático, ICON, GFS, ECMWF ou GEM) e o que mostrar (números, animação, sol, lua, aeródromos, favoritos).
+- **Dia e hora**: escolha nas faixas abaixo do mapa ou toque em ▶ para animar hora a hora.
 - **Bússola** (canto inferior esquerdo): desenha um cone saindo da sua posição na direção em que o celular aponta.
-- **Toque no mapa**: vento, chuva, nuvens e distância daquele ponto, com o botão *Salvar como favorito*.
 - A grade de previsão acompanha o zoom e o arraste; aeródromos aparecem a partir do nível de região e helipontos só bem de perto (nível de bairro), para não poluir o mapa.
 
 ## Privacidade
@@ -163,6 +164,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 02/12/2026 | Mapa no estilo Windy: mira com medidor, números no mapa, modelos de previsão, faixas de dia e hora e botão para centralizar no GPS. |
 | 02/12/2026 | Bússola também no Mapa: cone mostra para onde o celular aponta em relação às camadas. |
 | 01/12/2026 | Bússola do Clima segue a altura de voo escolhida (direção e velocidade a 10–120 m), com a direção no solo para comparar. |
 | 01/12/2026 | Bússola do Clima com as 8 direções e nomes por extenso; direção do vento em graus (para onde sopra e de onde vem). |
