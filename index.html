@@ -594,7 +594,7 @@ $("sAlt").addEventListener("change",e=>{cfg.alt=+e.target.value;saveCfg()});
 $("sUnit").addEventListener("change",e=>{cfg.unit=e.target.value;saveCfg();drawLog()});
 $("sWarn").addEventListener("change",e=>{cfg.warn=+e.target.value;saveCfg()});
 $("sNight").addEventListener("change",e=>{cfg.night=e.target.checked;saveCfg()});
-$("sAuto").addEventListener("change",e=>{cfg.auto=+e.target.value;saveCfg();toast(cfg.auto?`Atualização automática a cada ${cfg.auto} min`:"Atualização automática desligada")});
+$("sAuto").addEventListener("change",e=>{cfg.auto=+e.target.value;saveCfg();updLabel();toast(cfg.auto?`Atualização automática a cada ${cfg.auto} min`:"Atualização automática desligada")});
 $("sBats").addEventListener("change",e=>{cfg.bats=Math.min(8,Math.max(1,parseInt(e.target.value)||3));saveCfg()});
 $("sMin").addEventListener("change",e=>{cfg.min=Math.min(60,Math.max(5,parseInt(e.target.value)||25));saveCfg()});
 const ALTS=[10,20,30,40,50,60,80,100,120];
@@ -833,7 +833,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  const c=wx.current,h=wx.hourly,d=wx.daily,L=LIM();
  $("place").textContent=place;$("coords").textContent=`${(+lat).toFixed(3)}, ${(+lon).toFixed(3)}`;
  const age=Math.round((Date.now()-at)/6e4);
- $("upd").textContent="Atualizado às "+new Date(at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(age>60?` (há ${age>1440?Math.round(age/1440)+" d":Math.round(age/60)+" h"})`:"");
+ updLabel();
  const w120=h.wind_speed_120m[0],w80=h.wind_speed_80m[0],wa=atAlt(c.wind_speed_10m,w80,w120),vis=h.visibility[0],rainP=h.precipitation_probability[0]??0;
  const ev=evalHour(wa,c.wind_gusts_10m,rainP,c.precipitation,c.temperature_2m,vis,c.weather_code);
  const lv=[ev.lvl],reasons=[...ev.r];
@@ -963,7 +963,16 @@ async function autoRefresh(force){
   if(typeof M!=="undefined")M.favAt=0;
  }finally{autoBusy=false}
 }
-setInterval(()=>autoRefresh(false),30000);
+function updLabel(){
+ if(!lastWx)return;const at=lastWx.at,age=Math.round((Date.now()-at)/6e4);
+ let t="Atualizado às "+new Date(at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ if(age>60)t+=` (há ${age>1440?Math.round(age/1440)+" d":Math.round(age/60)+" h"})`;
+ const mins=cfg.auto??10;
+ if(mins){const left=Math.ceil((at+mins*6e4-Date.now())/6e4);t+=left>0?` · próxima em ${left} min`:" · atualizando…"}
+ else t+=" · automático desligado";
+ $("upd").textContent=t;
+}
+setInterval(()=>{autoRefresh(false);updLabel()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRefresh(false)});
 
 /* ---------- localização ---------- */

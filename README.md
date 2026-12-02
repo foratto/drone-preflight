@@ -165,7 +165,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 | Data | O que mudou |
 |---|---|
 | 02/12/2026 | Modo paisagem: no celular deitado as abas vão para a lateral e o mapa ocupa a tela; no tablet o mapa fica mais largo. |
-| 02/12/2026 | Atualização automática da previsão (padrão a cada 10 min, configurável em Ajustes) e ao voltar para o app. |
+| 02/12/2026 | Atualização automática da previsão (padrão a cada 10 min, configurável em Ajustes) e ao voltar para o app; o topo mostra quando será a próxima. |
 | 02/12/2026 | Mapa no estilo Windy: mira com medidor, números no mapa, modelos de previsão, faixas de dia e hora e botão para centralizar no GPS. |
 | 02/12/2026 | Bússola também no Mapa: cone mostra para onde o celular aponta em relação às camadas. |
 | 01/12/2026 | Bússola do Clima segue a altura de voo escolhida (direção e velocidade a 10–120 m), com a direção no solo para comparar. |
