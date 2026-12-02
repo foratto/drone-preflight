@@ -1112,7 +1112,7 @@ function drawNumbers(h,W,H,dpr){
  h.save();h.setTransform(dpr,0,0,dpr,0,0);h.font="700 13px Barlow,system-ui,sans-serif";h.textAlign="center";h.textBaseline="middle";h.lineJoin="round";
  const sx=118,sy=104,cx=W/2,cy=H/2;
  for(let y=sy/2+6,r=0;y<H-20;y+=sy,r++)for(let x=(r%2?sx:sx/2)+4;x<W-10;x+=sx){
-  if(Math.hypot(x-cx,y-cy)<80)continue;
+  if(Math.hypot(x-cx,y-cy)<80||y<86||(x<130&&y>H-90)||(x>W-70&&y>H-120))continue;
   const ll=M.map.containerPointToLatLng([x,y]),lv=layerVal(ll);if(!lv)continue;
   h.lineWidth=3;h.strokeStyle="rgba(15,23,42,.65)";h.strokeText(lv.t,x,y);h.fillStyle="#fff";h.fillText(lv.t,x,y)}
  h.restore();
