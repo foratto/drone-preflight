@@ -452,6 +452,7 @@ nav.tabs a{position:relative}
       <option value="60">Conservador — 60% do limite</option>
       <option value="75">Padrão — 75% do limite</option>
       <option value="90">Experiente — 90% do limite</option></select></label>
+    <label class="field full"><span>Atualizar a previsão automaticamente</span><select id="sAuto"><option value="0">Desligado</option><option value="5">A cada 5 min</option><option value="10">A cada 10 min</option><option value="15">A cada 15 min</option><option value="30">A cada 30 min</option></select></label>
     <label class="field full sw"><input type="checkbox" id="sNight"><span>Alertar sobre voo noturno<small>Desligado, as horas de noite também entram nas melhores janelas.</small></span></label>
   </div>
   <p class="note">A previsão tem vento a 10, 80 e 120 m; nas outras alturas o app estima entre esses níveis. Voando mais baixo, a avaliação fica menos pessimista. A altura também pode ser trocada direto nas abas Clima e Mapa.</p>
@@ -520,7 +521,7 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add(
 
 /* ---------- ajustes ---------- */
 let setupDone=store.get("pv_setup",false)||store.get("pv_cfg",null)!=null;let picked=setupDone;
-let cfg=Object.assign({drone:"lito-x1",w:10.7,tmin:-10,tmax:40,bats:3,min:36,alt:120,unit:"ms",warn:75,night:true},store.get("pv_cfg",{}));
+let cfg=Object.assign({drone:"lito-x1",w:10.7,tmin:-10,tmax:40,bats:3,min:36,alt:120,unit:"ms",warn:75,night:true,auto:10},store.get("pv_cfg",{}));
 if(![10,20,30,40,50,60,80,100,120].includes(cfg.alt))cfg.alt=[10,20,30,40,50,60,80,100,120].reduce((a,b)=>Math.abs(b-cfg.alt)<Math.abs(a-cfg.alt)?b:a);
 /* perfis de drone: cada um guarda modelo, apelido, limites e baterias; cfg guarda o perfil em uso + preferências */
 const DKEYS=["drone","w","tmin","tmax","bats","min"];
@@ -547,7 +548,7 @@ const LIM=()=>({wind:cfg.w,windWarn:Math.round(cfg.w*cfg.warn/100*10)/10,tmin:cf
 function drawCfg(){
  $("sDrone").innerHTML=(picked?"":'<option value="" selected disabled>Selecione o seu drone…</option>')+DRONES.map(d=>`<option value="${d.id}" ${picked&&d.id===cfg.drone?"selected":""}>${d.n}</option>`).join("");
  $("sWind").value=cfg.unit==="kmh"?Math.round(cfg.w*3.6):cfg.w;$("sWindLbl").textContent=`Vento máximo (${US()})`;$("sWind").step=cfg.unit==="kmh"?"1":"0.1";
- $("sAlt").value=String(cfg.alt);syncAlt();$("sUnit").value=cfg.unit;$("sWarn").value=String(cfg.warn);$("sNight").checked=!!cfg.night;$("prefsBlock").hidden=!setupDone;$("lgAlt").textContent=`Vento a ${cfg.alt} m`;$("sTmin").value=cfg.tmin;$("sTmax").value=cfg.tmax;$("sBats").value=cfg.bats;$("sMin").value=cfg.min;
+ $("sAlt").value=String(cfg.alt);syncAlt();$("sUnit").value=cfg.unit;$("sWarn").value=String(cfg.warn);$("sNight").checked=!!cfg.night;$("sAuto").value=String(cfg.auto??10);$("prefsBlock").hidden=!setupDone;$("lgAlt").textContent=`Vento a ${cfg.alt} m`;$("sTmin").value=cfg.tmin;$("sTmax").value=cfg.tmax;$("sBats").value=cfg.bats;$("sMin").value=cfg.min;
  const d=DRONES.find(x=>x.id===cfg.drone);
  $("specNote").hidden=!picked;$("contBtn").disabled=!picked;
  $("specNote").innerHTML=`<b>${esc(droneName())}</b>: ${esc(d?d.src:"")}. Não voar acima de <b>${fw(cfg.w)}</b> (${fwo(cfg.w)}); cautela a partir de ${fw(LIM().windWarn)}. Temperatura de ${cfg.tmin} °C a ${cfg.tmax} °C.`;
@@ -564,6 +565,7 @@ $("sAlt").addEventListener("change",e=>{cfg.alt=+e.target.value;saveCfg()});
 $("sUnit").addEventListener("change",e=>{cfg.unit=e.target.value;saveCfg();drawLog()});
 $("sWarn").addEventListener("change",e=>{cfg.warn=+e.target.value;saveCfg()});
 $("sNight").addEventListener("change",e=>{cfg.night=e.target.checked;saveCfg()});
+$("sAuto").addEventListener("change",e=>{cfg.auto=+e.target.value;saveCfg();toast(cfg.auto?`Atualização automática a cada ${cfg.auto} min`:"Atualização automática desligada")});
 $("sBats").addEventListener("change",e=>{cfg.bats=Math.min(8,Math.max(1,parseInt(e.target.value)||3));saveCfg()});
 $("sMin").addEventListener("change",e=>{cfg.min=Math.min(60,Math.max(5,parseInt(e.target.value)||25));saveCfg()});
 const ALTS=[10,20,30,40,50,60,80,100,120];
@@ -916,6 +918,24 @@ function drawCone(){
  segs();
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&CMP.on)stopCompass()});
+
+/* ---------- atualização automática ---------- */
+let autoBusy=false;
+async function autoRefresh(force){
+ if(autoBusy||!setupDone||!lastWx||document.hidden)return;
+ const mins=cfg.auto??10;if(!mins&&!force)return;
+ if(!force&&Date.now()-lastWx.at<mins*6e4)return;
+ autoBusy=true;
+ try{
+  const name=(last&&last.name)||lastWx.place;
+  await load((last&&last.lat)??lastWx.lat,(last&&last.lon)??lastWx.lon,name);
+  if(typeof M!=="undefined"&&M.map&&$("v-mapa").classList.contains("on")){const b=M.map.getBounds().pad(0.2);await loadGrid(b.getSouth(),b.getWest(),b.getNorth(),b.getEast())}
+  else if(typeof M!=="undefined")M.gridKey="";
+  if(typeof M!=="undefined")M.favAt=0;
+ }finally{autoBusy=false}
+}
+setInterval(()=>autoRefresh(false),30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRefresh(false)});
 
 /* ---------- localização ---------- */
 function locate(){

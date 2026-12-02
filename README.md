@@ -51,7 +51,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | 🛩️ **Vários drones** | Cadastre quantos drones quiser (seus ou de outras pessoas), com apelido, limites, baterias e manutenção próprios. Troque o drone em uso em Ajustes ou direto no Clima e na Manutenção; a caderneta filtra por drone. |
 | 🔋 **Controle de baterias** | Marque as baterias usadas no dia; a quantidade e o tempo por bateria são configuráveis. |
 | 📒 **Caderneta de voos** | Registre data, local, baterias, tempo e observações. Totais automáticos e exportação em CSV. |
-| ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno e backup. |
+| ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno, atualização automática da previsão (5, 10, 15 ou 30 min) e backup. |
 | 💾 **Backup completo** | Um único arquivo `.json` com tudo: drones, ajustes, checklist, manutenção e baterias, caderneta e favoritos. Backups antigos continuam sendo aceitos. |
 | 📱 **Instalável e offline** | Funciona como app na tela inicial; sem internet mostra os últimos dados salvos e o checklist continua disponível. |
 
@@ -164,6 +164,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 02/12/2026 | Atualização automática da previsão (padrão a cada 10 min, configurável em Ajustes) e ao voltar para o app. |
 | 02/12/2026 | Mapa no estilo Windy: mira com medidor, números no mapa, modelos de previsão, faixas de dia e hora e botão para centralizar no GPS. |
 | 02/12/2026 | Bússola também no Mapa: cone mostra para onde o celular aponta em relação às camadas. |
 | 01/12/2026 | Bússola do Clima segue a altura de voo escolhida (direção e velocidade a 10–120 m), com a direção no solo para comparar. |
