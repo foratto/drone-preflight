@@ -142,6 +142,11 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 @media(min-width:760px){.mapwrap{margin:0}#map{border-radius:14px}}
 .layersbtn{position:absolute;top:10px;right:10px;z-index:1100;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:#0e1420;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 .layersbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mapcmp{position:absolute;left:10px;bottom:14px;z-index:1100;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:#0e1420;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.mapcmp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mapcmp[aria-pressed=true]{background:#0b3d91;color:#fff}
+.cone{width:220px;height:220px;transition:transform .12s linear;pointer-events:none}
+.mapbadge small{display:block;font-weight:500;color:#0b3d91}
 .mapbadge{position:absolute;left:10px;top:10px;z-index:1100;background:rgba(255,255,255,.92);color:#0e1420;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none;max-width:calc(100% - 150px)}
 .sheet{position:absolute;top:58px;right:10px;z-index:1200;width:min(340px,calc(100% - 20px));max-height:calc(100% - 68px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
@@ -334,6 +339,7 @@ nav.tabs a{position:relative}
   <div class="mapwrap">
     <div id="map"><div class="mapmsg" id="mapMsg">Carregando mapa…</div></div>
     <div class="mapbadge" id="mapBadge"></div>
+    <button class="mapcmp" id="mapCompass" aria-pressed="false" aria-label="Bússola no mapa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Bússola</span></button>
     <div class="mappill" id="mapPill" hidden>Atualizando vento…</div>
     <button class="layersbtn" id="layersBtn" aria-expanded="false" aria-controls="layersSheet"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Camadas</button>
     <div class="sheet" id="layersSheet" hidden>
@@ -840,7 +846,7 @@ function onOrient(e){
  HEAD=CMP.sm;applyHeading();
 }
 function applyHeading(){
- drawDial(lastDial[0],lastDial[1]);
+ drawDial(lastDial[0],lastDial[1]);drawCone();
  for(const g of document.querySelectorAll(".gh .cmp"))g.setAttribute("transform",`rotate(${-(HEAD??0)} 28 28)`);
  const r=$("relWind");
  if(HEAD==null){r.hidden=true;return}
@@ -853,12 +859,23 @@ async function startCompass(){
  CMP.decl=0;try{if(window.WMM&&lastWx)CMP.decl=window.WMM.decl(lastWx.lat,lastWx.lon,new Date())}catch(e){}
  CMP.ev="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
  addEventListener(CMP.ev,onOrient);CMP.on=true;CMP.seen=false;CMP.sm=null;
- $("compassBtn").setAttribute("aria-pressed",true);$("compassBtn").querySelector("span").textContent="Bússola ligada";
+ for(const b of [$("compassBtn"),$("mapCompass")])b.setAttribute("aria-pressed",true);$("compassBtn").querySelector("span").textContent="Bússola ligada";
  setTimeout(()=>{if(CMP.on&&!CMP.seen){stopCompass();toast("Este aparelho não forneceu a direção da bússola")}},2500);
 }
 function stopCompass(){if(CMP.ev)removeEventListener(CMP.ev,onOrient);CMP.on=false;HEAD=null;CMP.sm=null;
- $("compassBtn").setAttribute("aria-pressed",false);$("compassBtn").querySelector("span").textContent="Ativar bússola";applyHeading()}
+ for(const b of [$("compassBtn"),$("mapCompass")])b.setAttribute("aria-pressed",false);$("compassBtn").querySelector("span").textContent="Ativar bússola";applyHeading()}
 $("compassBtn").addEventListener("click",()=>CMP.on?stopCompass():startCompass());
+$("mapCompass").addEventListener("click",()=>CMP.on?stopCompass():startCompass());
+const CONE_SVG=(()=>{const c=70,r=66,a=28*Math.PI/180,x1=c+r*Math.sin(-a),y1=c-r*Math.cos(-a),x2=c+r*Math.sin(a),y2=c-r*Math.cos(a);
+ return `<svg viewBox="0 0 140 140" width="220" height="220"><defs><radialGradient id="cg" cx="70" cy="70" r="66" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2563eb" stop-opacity=".95"/><stop offset=".7" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient></defs><path d="M${c} ${c} L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="url(#cg)"/><line x1="70" y1="70" x2="70" y2="10" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".9"/></svg>`})();
+function drawCone(){
+ if(typeof M==="undefined"||!M.map)return;
+ if(HEAD==null||!lastWx){if(M.cone){M.map.removeLayer(M.cone);M.cone=null}segs();return}
+ if(!M.cone){M.cone=L.marker([lastWx.lat,lastWx.lon],{icon:L.divIcon({className:"",html:`<div class="cone" id="coneEl">${CONE_SVG}</div>`,iconSize:[220,220],iconAnchor:[110,110]}),interactive:false,keyboard:false,zIndexOffset:-1000}).addTo(M.map)}
+ else M.cone.setLatLng([lastWx.lat,lastWx.lon]);
+ const el=document.getElementById("coneEl");if(el)el.style.transform=`rotate(${HEAD}deg)`;
+ segs();
+}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&CMP.on)stopCompass()});
 
 /* ---------- localização ---------- */
@@ -922,7 +939,8 @@ function segs(){for(const b of $("baseSeg").children)b.setAttribute("aria-presse
  $("lyWind").textContent="Vento";
  for(const b of $("ovlChips").children)b.setAttribute("aria-pressed",!!mp[b.dataset.o]);
  const ln={wind:`Vento a ${cfg.alt} m`,gust:"Rajadas",rain:"Chance de chuva",cloud:"Nuvens"}[mp.layer],bn={normal:"",topo:" · Topográfico",sat:" · Satélite"}[mp.base];
- $("mapBadge").textContent=ln+bn}
+ $("mapBadge").textContent=ln+bn;
+ if(HEAD!=null){const sm=document.createElement("small");sm.textContent=`Você aponta para ${DIRN[card(HEAD)]} · ${Math.round(HEAD)}°`;$("mapBadge").appendChild(sm)}}
 $("layersBtn").addEventListener("click",()=>{const o=$("layersSheet").hidden;$("layersSheet").hidden=!o;$("layersBtn").setAttribute("aria-expanded",o)});
 $("sheetClose").addEventListener("click",()=>{$("layersSheet").hidden=true;$("layersBtn").setAttribute("aria-expanded",false)});
 $("ovlChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;mp[o]=!mp[o];store.set("pv_map",mp);segs();
@@ -955,7 +973,7 @@ async function openMap(){
  }else{M.map.invalidateSize();M.marker.setLatLng([lat,lon])}
  const key=(+lat).toFixed(2)+","+(+lon).toFixed(2);
  if(M.gridKey!==key){M.gridKey=key;M.grid=null;M.map.setView([lat,lon],10);clearAero();await ensureGrid()}else{rebuild();ensureGrid()}
- drawSun();loadAero();loadFavWx();
+ drawSun();loadAero();loadFavWx();drawCone();
 }
 if(mp.aero)setTimeout(()=>{if(lastWx&&inBR(lastWx.lat,lastWx.lon))loadAD().catch(()=>{})},3000);
 /* garante que a grade de vento cobre a área visível (refaz ao afastar, aproximar ou arrastar) */
