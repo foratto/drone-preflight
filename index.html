@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
-<script>try{const g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t=g("pv_theme"),r=document.documentElement;if(t==="light"||t==="dark"){r.dataset.theme=t;r.style.colorScheme=t}if(g("pv_mapdark")==="off")r.dataset.mapdark="off"}catch(e){}</script>
+<script>try{const g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t=g("pv_theme"),r=document.documentElement;if(t==="light"||t==="dark"||t==="sun"){r.dataset.theme=t;r.style.colorScheme=t==="sun"?"light":t}if(g("pv_mapdark")==="off")r.dataset.mapdark="off"}catch(e){}</script>
 <meta name="description" content="Clima no local, melhor horário e checklist de pré-voo para drones DJI">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pré-voo">
@@ -157,8 +157,13 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .seg.g2 .full{grid-column:1/-1}
 body.nolayer .scale{display:none}
 .infocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+:root[data-theme=sun]{--bg:#ffffff;--card:#e9edf3;--line:#8b95a5;--ink:#000000;--mute:#1f2733;--blue:#00276b}
+:root[data-theme=sun] body{font-weight:500}
+:root[data-theme=sun] b,:root[data-theme=sun] strong,:root[data-theme=sun] h2,:root[data-theme=sun] h3{font-weight:700}
+:root[data-theme=sun] .view>:not(.mapwrap):not(.timedock){zoom:1.08}
+:root[data-theme=sun] .infobox,:root[data-theme=sun] .card,:root[data-theme=sun] .form{box-shadow:inset 0 0 0 1.5px var(--line)}
 :root[data-theme=dark]:not([data-mapdark=off]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-mapdark=off]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=sun]):not([data-mapdark=off]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 .timebar{display:flex;gap:10px;align-items:center;margin-top:12px}
 .timebar input{flex:1;accent-color:var(--blue);height:32px}
 .timebar b{font:600 18px "Barlow Condensed",sans-serif;min-width:96px;text-align:right;white-space:nowrap}
@@ -502,7 +507,7 @@ nav.tabs a{position:relative}
 
   <h3>Aparência</h3>
   <div class="form">
-    <label class="field full"><span>Tema</span><select id="sTheme"><option value="auto">Automático (igual ao aparelho)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+    <label class="field full"><span>Tema</span><select id="sTheme"><option value="auto">Automático (igual ao aparelho)</option><option value="light">Claro</option><option value="dark">Escuro</option><option value="sun">Sol forte (mais contraste, letra maior)</option></select></label>
     <label class="field full sw"><input type="checkbox" id="sMapDark"><span>Escurecer o mapa no tema escuro<small>Vale para o mapa normal. Desligado, o mapa fica sempre claro, mesmo com o app escuro. Satélite e topográfico não mudam.</small></span></label>
   </div>
 
@@ -615,7 +620,7 @@ $("sUnit").addEventListener("change",e=>{cfg.unit=e.target.value;saveCfg();drawL
 $("sWarn").addEventListener("change",e=>{cfg.warn=+e.target.value;saveCfg()});
 $("sNight").addEventListener("change",e=>{cfg.night=e.target.checked;saveCfg()});
 function applyTheme(){const r=document.documentElement;const t=store.get("pv_theme","auto"),md=store.get("pv_mapdark","on");
- if(t==="auto"){delete r.dataset.theme;r.style.colorScheme=""}else{r.dataset.theme=t;r.style.colorScheme=t}
+ if(t==="auto"){delete r.dataset.theme;r.style.colorScheme=""}else{r.dataset.theme=t;r.style.colorScheme=t==="sun"?"light":t}
  if(md==="off")r.dataset.mapdark="off";else delete r.dataset.mapdark;$("sTheme").value=t;$("sMapDark").checked=md!=="off"}
 $("sTheme").addEventListener("change",e=>{store.set("pv_theme",e.target.value);applyTheme()});
 $("sMapDark").addEventListener("change",e=>{store.set("pv_mapdark",e.target.checked?"on":"off");applyTheme()});
