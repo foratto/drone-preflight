@@ -246,9 +246,11 @@ nav.tabs a{position:relative}
 .wpadd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:0;background:#f59e0b;color:#111;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
 .wpadd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .wp{width:26px;height:26px;border-radius:50%;background:#f59e0b;border:2px solid #fff;color:#111;font:700 13px/22px Barlow,sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.losfig{display:block;width:100%;height:auto;margin:6px 0 2px;color:var(--ink)}
 .route ol{margin:6px 0 0;padding-left:22px;font-size:14px}.route li{margin:2px 0}
 .route .rt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.pickpill em{font-style:normal;font-size:12.5px;color:#bfdbfe;white-space:nowrap}
+.pickpill em{font-style:normal;font-size:12.5px;color:#bfdbfe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#pickLos{font-weight:600}
 .pickpill button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fde047;cursor:pointer;display:grid;place-items:center}
 .pickpill button svg{width:18px;height:18px;fill:currentColor}
 .picker{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;z-index:1050;pointer-events:none}
@@ -408,7 +410,7 @@ nav.tabs a{position:relative}
   <div class="mapwrap">
     <div id="map"><div class="mapmsg" id="mapMsg">Carregando mapa…</div></div>
     <div class="mapbadge" id="mapBadge" hidden></div>
-    <div class="pickpill" id="pickPill"><div><b id="pickCoord">—</b><span id="pickVal"></span><em id="pickDist" hidden></em></div><button id="pickFav" aria-label="Salvar este ponto como favorito"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
+    <div class="pickpill" id="pickPill"><div><b id="pickCoord">—</b><span id="pickVal"></span><em id="pickDist" hidden></em><em id="pickLos" hidden></em></div><button id="pickFav" aria-label="Salvar este ponto como favorito"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
     <button class="locbtn" id="locBtn" aria-label="Centralizar na minha posição (GPS)"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3 3 7.5z"/></svg></button>
     <button class="wpadd" id="wpAdd" aria-label="Marcar o ponto da mira na rota"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><path d="M12 8v5M9.5 10.5h5"/></svg>Ponto</button>
     <div class="picker" id="picker" aria-hidden="true"><svg id="pickGauge" viewBox="0 0 140 140" width="104" height="104"></svg><div class="pickbig" id="pickBig"></div></div>
@@ -445,6 +447,7 @@ nav.tabs a{position:relative}
   <div class="readout" id="mRead">Arraste o mapa ou toque num ponto: a mira no centro mostra o valor ali.</div>
   <form class="favform" id="favForm" hidden><input id="favName" maxlength="40" placeholder="Nome do local" aria-label="Nome do local favorito"><button class="btn solid">Salvar</button><button class="btn" type="button" id="favCancel">Cancelar</button></form>
   <div class="infocards">
+    <div class="infobox los" id="losInfo" hidden></div>
     <div class="infobox route" id="routeInfo" hidden></div>
     <div class="infobox" id="sunInfo" hidden></div>
     <div class="infobox" id="moonInfo" hidden></div>
@@ -631,7 +634,7 @@ $("sNick").addEventListener("change",e=>{curD().nick=e.target.value.trim().slice
 $("drDel").addEventListener("click",e=>{if(DR.length<2)return;if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para excluir "+droneName();return}
  e.target.dataset.c="";e.target.textContent="Excluir este drone";const gone=activeId,nm=droneName();DR=DR.filter(d=>d.id!==gone);delete BATS[gone];delete MNT[gone];store.set("pv_bat",BATS);store.set("pv_mnt",MNT);
  activeId=DR[0].id;Object.assign(cfg,pickD(curD()));bats=BATS[activeId]||[];saveCfg();toast(nm+" excluído (voos na caderneta foram mantidos)")});
-function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){segs();rebuild()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
+function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){segs();rebuild();runLos(M.map.getCenter());drawRoute()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
 
 /* ---------- checklist ---------- */
 const mkDefault=()=>DEFAULT_CK.map(([s,items])=>({id:uid(),s,items:items.map(t=>({id:uid(),t}))}));
@@ -1223,9 +1226,10 @@ function updatePicker(){
  if(none){const h0=homeElev(),e0=elevOf(c.lat,c.lng),dd=typeof h0==="number"&&typeof e0==="number"?Math.round(e0-h0):null;
   $("pickVal").textContent=dd==null?"Sem camada de previsão":Math.abs(dd)<3?"Terreno no seu nível":`Terreno ${Math.abs(dd)} m ${dd>0?"acima":"abaixo"} de você`}else $("pickVal").textContent=lv?(mp.layer==="wind"||mp.layer==="gust"?`${lbl}: ${fw(lv.v)} (${Math.round(lv.from)}°)`:`${lbl}: ${lv.t}`)+(HEAD!=null?` · você aponta ${card(HEAD)}`:""):"Fora da área calculada";
  if(lastWx){const d=distKm(lastWx.lat,lastWx.lon,c.lat,c.lng),bg=bearing(lastWx.lat,lastWx.lon,c.lat,c.lng);
-  if(d>0.03){$("pickDist").textContent=`A ${fmtKm(d)} de você · rumo ${card(bg)} ${Math.round(bg)}°`+(!none&&elevText(c)?" · "+elevText(c):"");$("pickDist").hidden=false;
-   if(!M.distL)M.distL=L.polyline([[lastWx.lat,lastWx.lon],c],{pane:"markerPane",interactive:false,color:"#fff",weight:2,dashArray:"4 6",opacity:.85}).addTo(M.map);else M.distL.setLatLngs([[lastWx.lat,lastWx.lon],c])}
-  else{$("pickDist").hidden=true;if(M.distL){M.map.removeLayer(M.distL);M.distL=null}}}
+  const lo=M.los&&M.los.k===ek(c.lat,c.lng)?M.los.L:null,lcol=lo?{go:"#22c55e",warn:"#f59e0b",no:"#ef4444"}[lo.lvl]:"#fff";
+  if(d>0.03){$("pickDist").textContent=`A ${fmtKm(d)} de você · rumo ${card(bg)} ${Math.round(bg)}°`+(!none&&elevText(c)?" · "+elevText(c):""); $("pickDist").hidden=false;$("pickLos").hidden=!lo;if(lo){$("pickLos").textContent=lo.agl<5?"⛔ Drone abaixo do terreno":lo.blocked?"⛔ Sinal bloqueado pelo relevo":lo.fz?"⚠ Sinal pode oscilar":"📶 Linha de visada livre";$("pickLos").style.color=lcol}
+   if(!M.distL)M.distL=L.polyline([[lastWx.lat,lastWx.lon],c],{pane:"markerPane",interactive:false,color:lcol,weight:lo?3:2,dashArray:"4 6",opacity:.95}).addTo(M.map);else{M.distL.setLatLngs([[lastWx.lat,lastWx.lon],c]);M.distL.setStyle({color:lcol,weight:lo?3:2})}}
+  else{$("pickDist").hidden=true;$("pickLos").hidden=true;if(M.distL){M.map.removeLayer(M.distL);M.distL=null}}}
  const R=50,c0=70,seg=30;let arc="";
  for(let i=0;i<seg;i++){const a0=Math.PI*(1-i/seg),a1=Math.PI*(1-(i+1)/seg),col=gaugeColor((i+.5)/seg);
   arc+=`<path d="M${c0+R*Math.cos(a0)} ${c0+R*Math.sin(a0)} A${R} ${R} 0 0 0 ${c0+R*Math.cos(a1)} ${c0+R*Math.sin(a1)}" stroke="rgb(${col})" stroke-width="10" fill="none"/>`}
@@ -1491,21 +1495,24 @@ $("favList").addEventListener("click",e=>{const b=e.target.closest("button");if(
  else if(b.dataset.wx){location.hash="#clima";load(f.lat,f.lon,f.name);$("useGps").hidden=false}
  else if(b.dataset.rm){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmar";return}FAV=FAV.filter(x=>x.id!==id);delete M.favWx[id];saveFavs();drawFavs()}});
 
-/* ---------- elevação do terreno (Copernicus 90 m via Open-Meteo) ---------- */
-const ELEV=new Map();const ek=(la,lo)=>la.toFixed(3)+","+lo.toFixed(3);
-try{const sv=JSON.parse(sessionStorage.getItem("pv_elev")||"[]");for(const [k,v] of sv)if(typeof v==="number")ELEV.set(k,v)}catch(e){}
-function saveElev(){try{sessionStorage.setItem("pv_elev",JSON.stringify([...ELEV].filter(x=>typeof x[1]==="number").slice(-400)))}catch(e){}}
-let ELEV_BLOCK=0;
+/* ---------- elevação do terreno: AWS Terrain Tiles (Terrarium, sem limite de consultas) ---------- */
+const ELEV=new Map();const ek=(la,lo)=>la.toFixed(4)+","+lo.toFixed(4);
+const TZ=13,TILES=new Map();
+function tileXY(lat,lon,z){const n=2**z,r=lat*Math.PI/180;return[(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]}
+function loadTile(z,x,y){const k=z+"/"+x+"/"+y;if(TILES.has(k))return TILES.get(k);
+ const pr=fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${k}.png`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{
+  const c=typeof OffscreenCanvas!=="undefined"?new OffscreenCanvas(256,256):Object.assign(document.createElement("canvas"),{width:256,height:256});
+  const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,256,256).data;const h=new Float32Array(65536);
+  for(let i=0;i<65536;i++)h[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;return h}).catch(e=>{TILES.delete(k);return null});
+ TILES.set(k,pr);if(TILES.size>120)TILES.delete(TILES.keys().next().value);return pr}
+async function elevAt(lat,lon){
+ const [fx,fy]=tileXY(lat,lon,TZ),px=fx*256-.5,py=fy*256-.5,x0=Math.floor(px),y0=Math.floor(py),ax=px-x0,ay=py-y0;
+ const get=async(X,Y)=>{const tx=Math.floor(X/256),ty=Math.floor(Y/256),h=await loadTile(TZ,tx,ty);return h?h[(Y-ty*256)*256+(X-tx*256)]:null};
+ const v=await Promise.all([get(x0,y0),get(x0+1,y0),get(x0,y0+1),get(x0+1,y0+1)]);
+ if(v.some(x=>x==null))return null;return(v[0]*(1-ax)+v[1]*ax)*(1-ay)+(v[2]*(1-ax)+v[3]*ax)*ay;
+}
 async function fetchElev(pts){
- if(Date.now()<ELEV_BLOCK||apiBlocked())return;
- const need=pts.filter(p=>!ELEV.has(ek(p[0],p[1])));if(!need.length)return;
- for(const p of need)ELEV.set(ek(p[0],p[1]),null);
- try{const res=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${need.map(p=>p[0].toFixed(3)).join(",")}&longitude=${need.map(p=>p[1].toFixed(3)).join(",")}`);
-  if(res.status===429){ELEV_BLOCK=Date.now()+10*6e4;throw 0}
-  if(!res.ok){ELEV_BLOCK=Date.now()+30000;throw 0}
-  const r=await res.json();
-  need.forEach((p,i)=>{const v=r.elevation?.[i];if(typeof v==="number")ELEV.set(ek(p[0],p[1]),v);else ELEV.delete(ek(p[0],p[1]))});saveElev();
- }catch(e){for(const p of need)if(ELEV.get(ek(p[0],p[1]))===null)ELEV.delete(ek(p[0],p[1]))}
+ await Promise.all(pts.filter(p=>typeof ELEV.get(ek(p[0],p[1]))!=="number").map(async p=>{const v=await elevAt(p[0],p[1]);if(typeof v==="number")ELEV.set(ek(p[0],p[1]),v)}));
 }
 const elevOf=(la,lo)=>ELEV.get(ek(la,lo));
 function homeElev(){return lastWx?elevOf(lastWx.lat,lastWx.lon):null}
@@ -1517,12 +1524,53 @@ function elevWarn(la,lo){const h=homeElev(),e=elevOf(la,lo);if(typeof h!=="numbe
  if(agl>120)return` ⚠ a ${cfg.alt} m da decolagem, ficaria a ${Math.round(agl)} m do chão (acima de 120 m)`;return""}
 let elevT=0;
 function schedElev(c){clearTimeout(elevT);elevT=setTimeout(async()=>{if(!lastWx)return;const k=ek(c.lat,c.lng);
- if(typeof ELEV.get(k)==="number"&&typeof homeElev()==="number")return;
- await fetchElev([[lastWx.lat,lastWx.lon],[c.lat,c.lng]]);if(M.map){const cc=M.map.getCenter();if(ek(cc.lat,cc.lng)===k)updatePicker()}},700)}
+ if(typeof ELEV.get(k)==="number"&&typeof homeElev()==="number"){if(M.map)runLos(M.map.getCenter());return}
+ await fetchElev([[lastWx.lat,lastWx.lon],[c.lat,c.lng]]);if(M.map){const cc=M.map.getCenter();if(ek(cc.lat,cc.lng)===k){updatePicker();runLos(cc)}}},500)}
+
+/* ---------- linha de visada do sinal (terreno + zona de Fresnel) ---------- */
+const FREQ=2.4e9,LAMBDA=3e8/FREQ,KR=4/3*6371000,PILOT_H=1.5;
+async function losAnalyze(A,B,alt){
+ const D=distKm(A.lat,A.lon,B.lat,B.lon)*1000;if(D<40)return null;
+ const N=Math.max(40,Math.min(260,Math.round(D/12)));const pts=[];
+ for(let i=0;i<=N;i++){const t=i/N;pts.push([A.lat+(B.lat-A.lat)*t,A.lon+(B.lon-A.lon)*t])}
+ const H=await Promise.all(pts.map(p=>elevAt(p[0],p[1])));if(H.some(v=>v==null))return null;
+ const h0=H[0],pa=h0+PILOT_H,pd=h0+alt,prof=[];let worst={c:Infinity},fz=false,blocked=false;
+ for(let i=0;i<=N;i++){const t=i/N,d1=D*t,d2=D-d1,bulge=d1*d2/(2*KR),los=pa+(pd-pa)*t,ter=H[i]+bulge,r=Math.sqrt(LAMBDA*d1*d2/D),c=los-ter;
+  prof.push({d:d1,ter:H[i]+bulge,los,r});
+  if(d1>15&&d2>15){if(c<0)blocked=true;if(c<0.6*r&&H[i]>Math.min(h0,H[N])+3)fz=true;const rel=c-0.6*r;if(rel<worst.c&&(c<0||H[i]>Math.min(h0,H[N])+3))worst={c:rel,clear:c,d:d1,h:H[i]+bulge,r}}}
+ const agl=pd-H[N];
+ return{D,prof,blocked,fz,worst,agl,h0,lvl:blocked||agl<5?"no":fz?"warn":"go"};
+}
+function losText(L){if(!L)return"";
+ if(L.agl<5)return"⛔ Drone ficaria abaixo ou rente ao terreno no destino";
+ if(L.blocked)return`⛔ Sinal bloqueado pelo terreno a ${fmtKm(L.worst.d/1000)} de você`;
+ if(L.fz)return`⚠ Sinal pode oscilar: relevo perto da linha a ${fmtKm(L.worst.d/1000)}`;
+ return"📶 Linha de visada livre"}
+let losSeq=0;
+async function runLos(c,force){
+ if(!lastWx||!M.map)return;const kk=ek(c.lat,c.lng)+"|"+cfg.alt+"|"+ek(lastWx.lat,lastWx.lon);if(!force&&M.losK===kk)return;M.losK=kk;const my=++losSeq;
+ if(distKm(lastWx.lat,lastWx.lon,c.lat,c.lng)<0.05){M.los=null;drawLos();return}
+ const L=await losAnalyze({lat:lastWx.lat,lon:lastWx.lon},{lat:c.lat,lon:c.lng},cfg.alt);if(my!==losSeq)return;
+ M.los=L?{k:ek(c.lat,c.lng),L}:null;drawLos();updatePicker();
+}
+function drawLos(){
+ const box=$("losInfo"),L=M.los&&M.los.L;if(!L){box.hidden=true;return}
+ const W=340,Hh=130,pad=4,TOP=20,maxD=L.D,ys=L.prof.flatMap(p=>[p.ter,p.los+p.r*.6,p.los-p.r*.6]),minY=Math.min(...ys)-5,maxY=Math.max(...ys)+8;
+ const X=d=>pad+(W-2*pad)*d/maxD,Y=v=>Hh-pad-(Hh-pad-TOP)*(v-minY)/(maxY-minY);
+ const terr=`M${X(0)} ${Hh} `+L.prof.map(p=>`L${X(p.d).toFixed(1)} ${Y(p.ter).toFixed(1)}`).join(" ")+` L${X(maxD)} ${Hh} Z`;
+ const los=L.prof.map((p,i)=>`${i?"L":"M"}${X(p.d).toFixed(1)} ${Y(p.los).toFixed(1)}`).join(" ");
+ const fz=L.prof.map((p,i)=>`${i?"L":"M"}${X(p.d).toFixed(1)} ${Y(p.los-p.r*.6).toFixed(1)}`).join(" ");
+ const col={go:"#16a34a",warn:"#d97706",no:"#dc2626"}[L.lvl];
+ const mk=L.worst.d!=null&&L.lvl!=="go"&&L.agl>=5?`<circle cx="${X(L.worst.d).toFixed(1)}" cy="${Y(L.worst.h).toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/>`:"";
+ box.innerHTML=`<b style="color:${col}">${esc(losText(L))}</b><svg viewBox="0 0 ${W} ${Hh}" class="losfig" role="img" aria-label="Perfil do terreno entre você e a mira"><path d="${terr}" fill="#a16207" fill-opacity=".45" stroke="#a16207" stroke-width="1.5"/><path d="${fz}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/><path d="${los}" fill="none" stroke="${col}" stroke-width="2.5"/>${mk}<text x="${pad+2}" y="12" font-size="10" fill="currentColor" opacity=".75">Você · ${Math.round(L.h0)} m</text><text x="${W-pad-2}" y="12" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">Drone a ${cfg.alt} m · ${fmtKm(L.D/1000)}</text></svg>
+ <small>Linha cheia: sinal entre o controle (1,5 m do chão) e o drone a ${cfg.alt} m da decolagem. Tracejada: folga mínima do sinal (60% da zona de Fresnel, 2,4 GHz). Marrom: relevo. Não considera prédios nem árvores.</small>`;
+ box.hidden=false;
+}
+
 
 /* ---------- rota com waypoints ---------- */
 let ROUTE=store.get("pv_route",[]);
-function saveRoute(){store.set("pv_route",ROUTE)}
+function saveRoute(){store.set("pv_route",ROUTE.map(({id,lat,lon})=>({id,lat,lon})))}
 function routeLegs(){if(!lastWx)return[];const pts=[{lat:lastWx.lat,lon:lastWx.lon},...ROUTE];const out=[];
  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];out.push({d:distKm(a.lat,a.lon,b.lat,b.lon),bg:bearing(a.lat,a.lon,b.lat,b.lon)})}return out}
 function drawRoute(){
@@ -1537,10 +1585,12 @@ function drawRoute(){
  M.routeL=g.addTo(M.map);
  const legs=routeLegs(),tot=legs.reduce((a,x)=>a+x.d,0),last=ROUTE[ROUTE.length-1],back=distKm(last.lat,last.lon,lastWx.lat,lastWx.lon),far=Math.max(...ROUTE.map(p=>distKm(lastWx.lat,lastWx.lon,p.lat,p.lon)));
  box.innerHTML=`<div class="rt"><b>Rota: ${ROUTE.length} ponto(s) · ${esc(fmtKm(tot))}</b><button class="btn sm dang" id="wpClear">Limpar rota</button></div>
-  <ol>${legs.map((l,i)=>{const p=ROUTE[i],et=elevText({lat:p.lat,lng:p.lon}),w=elevWarn(p.lat,p.lon);return `<li>${i===0?"Você":"Ponto "+i} → Ponto ${i+1}: ${esc(fmtKm(l.d))} · rumo ${card(l.bg)} ${Math.round(l.bg)}°${et?" · "+esc(et):""}${w?`<br><b style="color:var(--warn)">${esc(w)}</b>`:""}</li>`}).join("")}</ol>
+  <ol>${legs.map((l,i)=>{const p=ROUTE[i],et=elevText({lat:p.lat,lng:p.lon}),w=elevWarn(p.lat,p.lon),lt=p.los&&p.los.alt===cfg.alt&&p.los.hk===ek(lastWx.lat,lastWx.lon)?p.los.L:null;return `<li>${i===0?"Você":"Ponto "+i} → Ponto ${i+1}: ${esc(fmtKm(l.d))} · rumo ${card(l.bg)} ${Math.round(l.bg)}°${et?" · "+esc(et):""}${w?`<br><b style="color:var(--warn)">${esc(w)}</b>`:""}${lt?`<br><span style="color:${{go:"var(--go)",warn:"var(--warn)",no:"var(--no)"}[lt.lvl]};font-weight:600">${esc(losText(lt))}</span>`:""}</li>`}).join("")}</ol>
   <small>Volta do último ponto até você: ${esc(fmtKm(back))} · total ida e volta: ${esc(fmtKm(tot+back))} · ponto mais distante: ${esc(fmtKm(far))}. Arraste os números para ajustar; toque num número para remover. Elevação: modelo de terreno de 90 m (não inclui prédios e árvores).</small>`;
  box.hidden=false;
  const miss=[[lastWx.lat,lastWx.lon],...ROUTE.map(p=>[p.lat,p.lon])].filter(p=>!ELEV.has(ek(p[0],p[1])));
+ const lmiss=ROUTE.filter(p=>!(p.los&&p.los.alt===cfg.alt&&p.los.hk===ek(lastWx.lat,lastWx.lon))&&distKm(lastWx.lat,lastWx.lon,p.lat,p.lon)>0.05);
+ if(lmiss.length&&!M.rtLos){M.rtLos=true;Promise.all(lmiss.map(async p=>{const L=await losAnalyze({lat:lastWx.lat,lon:lastWx.lon},{lat:p.lat,lon:p.lon},cfg.alt);if(L)p.los={alt:cfg.alt,hk:ek(lastWx.lat,lastWx.lon),L}})).then(()=>{M.rtLos=false;if(lmiss.some(p=>p.los))drawRoute()})}
  if(miss.length&&!M.rtElev){M.rtElev=true;fetchElev(miss).then(()=>{M.rtElev=false;if(miss.some(p=>typeof ELEV.get(ek(p[0],p[1]))==="number"))drawRoute()})}
 }
 $("wpAdd").addEventListener("click",()=>{if(!M.map)return;const c=M.map.getCenter();ROUTE.push({id:uid(),lat:c.lat,lon:c.lng});saveRoute();drawRoute();toast(`Ponto ${ROUTE.length} marcado`)});
