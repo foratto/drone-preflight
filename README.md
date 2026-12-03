@@ -168,7 +168,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
-| 02/12/2026 | Gráfico do sinal mostra uma pessoinha onde você está e o drone na ponta da linha, com a altura de cada um. |
+| 02/12/2026 | Gráfico do sinal mostra uma pessoinha onde você está e o drone na ponta da linha, com rótulos claros: altitude do seu chão em relação ao mar e altura do drone acima de você. |
 | 02/12/2026 | Aviso de sinal: perfil do relevo entre você e a mira (e cada ponto da rota) mostra se o terreno bloqueia ou atrapalha o sinal do controle. Elevação agora vem da AWS Terrain Tiles, sem limite de consultas. |
 | 02/12/2026 | Mapa consulta bem menos a previsão (reaproveita áreas já buscadas e não busca nada sem camada); elevação volta sozinha após falha e o app avisa quando o limite gratuito da Open-Meteo é atingido. |
 | 02/12/2026 | Sem camada, a mira continua no mapa e mostra a distância até você, o rumo e a elevação do terreno. |
