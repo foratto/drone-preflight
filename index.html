@@ -1553,16 +1553,18 @@ async function runLos(c,force){
  const L=await losAnalyze({lat:lastWx.lat,lon:lastWx.lon},{lat:c.lat,lon:c.lng},cfg.alt);if(my!==losSeq)return;
  M.los=L?{k:ek(c.lat,c.lng),L}:null;drawLos();updatePicker();
 }
+function losPerson(x,y){const c="var(--blue)";return`<g stroke="${c}" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y-17}" r="3" fill="${c}"/><path d="M${x} ${y-13}v7M${x} ${y-6}l-3.5 6M${x} ${y-6}l3.5 6M${x} ${y-11}l4 3"/></g><rect x="${x+3}" y="${y-10}" width="5" height="3.5" rx="1" fill="${c}"/>`}
+function losDrone(x,y,col){return`<g stroke="currentColor" stroke-width="1.6"><path d="M${x-6} ${y-4}L${x+6} ${y+4}M${x-6} ${y+4}L${x+6} ${y-4}"/></g><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="${x-6}" cy="${y-4}" r="3"/><circle cx="${x+6}" cy="${y-4}" r="3"/><circle cx="${x-6}" cy="${y+4}" r="3"/><circle cx="${x+6}" cy="${y+4}" r="3"/></g><rect x="${x-2.5}" y="${y-2}" width="5" height="4" rx="1" fill="${col}"/>`}
 function drawLos(){
  const box=$("losInfo"),L=M.los&&M.los.L;if(!L){box.hidden=true;return}
- const W=340,Hh=130,pad=4,TOP=20,maxD=L.D,ys=L.prof.flatMap(p=>[p.ter,p.los+p.r*.6,p.los-p.r*.6]),minY=Math.min(...ys)-5,maxY=Math.max(...ys)+8;
- const X=d=>pad+(W-2*pad)*d/maxD,Y=v=>Hh-pad-(Hh-pad-TOP)*(v-minY)/(maxY-minY);
+ const W=340,Hh=130,pad=4,PL=16,PR=16,TOP=34,maxD=L.D,ys=L.prof.flatMap(p=>[p.ter,p.los+p.r*.6,p.los-p.r*.6]),minY=Math.min(...ys)-5,maxY=Math.max(...ys)+8;
+ const X=d=>PL+(W-PL-PR)*d/maxD,Y=v=>Hh-pad-(Hh-pad-TOP)*(v-minY)/(maxY-minY);
  const terr=`M${X(0)} ${Hh} `+L.prof.map(p=>`L${X(p.d).toFixed(1)} ${Y(p.ter).toFixed(1)}`).join(" ")+` L${X(maxD)} ${Hh} Z`;
  const los=L.prof.map((p,i)=>`${i?"L":"M"}${X(p.d).toFixed(1)} ${Y(p.los).toFixed(1)}`).join(" ");
  const fz=L.prof.map((p,i)=>`${i?"L":"M"}${X(p.d).toFixed(1)} ${Y(p.los-p.r*.6).toFixed(1)}`).join(" ");
  const col={go:"#16a34a",warn:"#d97706",no:"#dc2626"}[L.lvl];
  const mk=L.worst.d!=null&&L.lvl!=="go"&&L.agl>=5?`<circle cx="${X(L.worst.d).toFixed(1)}" cy="${Y(L.worst.h).toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/>`:"";
- box.innerHTML=`<b style="color:${col}">${esc(losText(L))}</b><svg viewBox="0 0 ${W} ${Hh}" class="losfig" role="img" aria-label="Perfil do terreno entre você e a mira"><path d="${terr}" fill="#a16207" fill-opacity=".45" stroke="#a16207" stroke-width="1.5"/><path d="${fz}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/><path d="${los}" fill="none" stroke="${col}" stroke-width="2.5"/>${mk}<text x="${pad+2}" y="12" font-size="10" fill="currentColor" opacity=".75">Você · ${Math.round(L.h0)} m</text><text x="${W-pad-2}" y="12" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">Drone a ${cfg.alt} m · ${fmtKm(L.D/1000)}</text></svg>
+ box.innerHTML=`<b style="color:${col}">${esc(losText(L))}</b><svg viewBox="0 0 ${W} ${Hh}" class="losfig" role="img" aria-label="Perfil do terreno entre você e a mira"><path d="${terr}" fill="#a16207" fill-opacity=".45" stroke="#a16207" stroke-width="1.5"/><path d="${fz}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/><path d="${los}" fill="none" stroke="${col}" stroke-width="2.5"/>${mk}${losPerson(X(0),Y(L.prof[0].ter))}${losDrone(X(maxD),Y(L.prof[L.prof.length-1].los),col)}<g font-size="10.5" font-weight="600" fill="currentColor" stroke="var(--card)" stroke-width="3" paint-order="stroke"><text x="${PL-6}" y="${(Y(L.prof[0].ter)-25).toFixed(1)}">Você · ${Math.round(L.h0)} m</text><text x="${W-2}" y="${(Y(L.prof[L.prof.length-1].los)-11).toFixed(1)}" text-anchor="end">Drone · ${cfg.alt} m</text><text x="${W-2}" y="11" text-anchor="end" font-weight="400" opacity=".7">distância ${fmtKm(L.D/1000)}</text></g></svg>
  <small>Linha cheia: sinal entre o controle (1,5 m do chão) e o drone a ${cfg.alt} m da decolagem. Tracejada: folga mínima do sinal (60% da zona de Fresnel, 2,4 GHz). Marrom: relevo. Não considera prédios nem árvores.</small>`;
  box.hidden=false;
 }

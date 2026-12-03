@@ -113,7 +113,7 @@ Toque em **Feito** ao concluir. Em **Editar itens** dá para remover, criar revi
 
 - **Mira no centro**: arraste o mapa (ou toque num ponto para levá-lo ao centro) e a mira mostra o valor ali, com um medidor colorido pelo limite do seu drone. A caixa no topo traz as coordenadas, o vento do ponto e a estrela para *salvar como favorito*.
 - **Distância e elevação**: a caixa do topo mostra a distância e o rumo de você até a mira e quanto o terreno ali está acima ou abaixo de você; uma linha tracejada liga os dois.
-- **Sinal (linha de visada)**: o app traça o perfil do relevo entre você e a mira e confere se o sinal do controle (1,5 m do chão) chega ao drone na altura escolhida, contando a curvatura da Terra e a zona de Fresnel em 2,4 GHz. A linha e a caixa ficam verdes (📶 livre), amarelas (⚠ relevo perto da linha, sinal pode oscilar) ou vermelhas (⛔ bloqueado pelo relevo ou drone abaixo do terreno). Abaixo do mapa aparece o gráfico do perfil com o ponto mais crítico. Não considera prédios nem árvores.
+- **Sinal (linha de visada)**: o app traça o perfil do relevo entre você e a mira e confere se o sinal do controle (1,5 m do chão) chega ao drone na altura escolhida, contando a curvatura da Terra e a zona de Fresnel em 2,4 GHz. A linha e a caixa ficam verdes (📶 livre), amarelas (⚠ relevo perto da linha, sinal pode oscilar) ou vermelhas (⛔ bloqueado pelo relevo ou drone abaixo do terreno). Abaixo do mapa aparece o gráfico do perfil, com uma pessoinha marcando você, o drone na ponta da linha e o ponto mais crítico. Não considera prédios nem árvores.
 - **Rota (botão + Ponto)**: marca o ponto da mira como waypoint numerado. A lista abaixo do mapa mostra cada trecho (distância, rumo, elevação), a volta até você e avisa se, na altura escolhida, o drone ficaria perto demais do terreno ou acima de 120 m do chão, e se o relevo bloqueia o sinal entre você e cada ponto. Arraste os números para ajustar; toque para remover.
 - **Centralizar** (botão da setinha, abaixo de Camadas): pega o GPS de novo e volta o mapa para você; fica azul quando você se afastou.
 - **Camadas** (canto superior direito): fundo do mapa, altura de voo, cor do mapa (vento, rajadas, chuva, nuvens ou nenhuma), modelo de previsão (Automático, ICON, GFS, ECMWF ou GEM) e o que mostrar (números, animação, sol, lua, aeródromos, favoritos).
@@ -168,6 +168,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 02/12/2026 | Gráfico do sinal mostra uma pessoinha onde você está e o drone na ponta da linha, com a altura de cada um. |
 | 02/12/2026 | Aviso de sinal: perfil do relevo entre você e a mira (e cada ponto da rota) mostra se o terreno bloqueia ou atrapalha o sinal do controle. Elevação agora vem da AWS Terrain Tiles, sem limite de consultas. |
 | 02/12/2026 | Mapa consulta bem menos a previsão (reaproveita áreas já buscadas e não busca nada sem camada); elevação volta sozinha após falha e o app avisa quando o limite gratuito da Open-Meteo é atingido. |
 | 02/12/2026 | Sem camada, a mira continua no mapa e mostra a distância até você, o rumo e a elevação do terreno. |
