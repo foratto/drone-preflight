@@ -167,6 +167,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 02/12/2026 | Mapa consulta bem menos a previsão (reaproveita áreas já buscadas e não busca nada sem camada); elevação volta sozinha após falha e o app avisa quando o limite gratuito da Open-Meteo é atingido. |
 | 02/12/2026 | Sem camada, a mira continua no mapa e mostra a distância até você, o rumo e a elevação do terreno. |
 | 02/12/2026 | Mapa: satélite híbrido com ruas, opção sem camada, distância e elevação até a mira, rota com waypoints e avisos de altura sobre o terreno. |
 | 02/12/2026 | Modo paisagem: no celular deitado as abas vão para a lateral e o mapa ocupa a tela; no tablet o mapa fica mais largo. |
