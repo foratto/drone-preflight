@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
+<script>try{const g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t=g("pv_theme"),r=document.documentElement;if(t==="light"||t==="dark"){r.dataset.theme=t;r.style.colorScheme=t}if(g("pv_mapdark")==="off")r.dataset.mapdark="off"}catch(e){}</script>
 <meta name="description" content="Clima no local, melhor horário e checklist de pré-voo para drones DJI">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pré-voo">
@@ -156,8 +157,8 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .seg.g2 .full{grid-column:1/-1}
 body.nolayer .scale{display:none}
 .infocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-:root[data-theme=dark] #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+:root[data-theme=dark]:not([data-mapdark=off]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-mapdark=off]) #map.normal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 .timebar{display:flex;gap:10px;align-items:center;margin-top:12px}
 .timebar input{flex:1;accent-color:var(--blue);height:32px}
 .timebar b{font:600 18px "Barlow Condensed",sans-serif;min-width:96px;text-align:right;white-space:nowrap}
@@ -499,6 +500,12 @@ nav.tabs a{position:relative}
   </div>
   <p class="note">A previsão tem vento a 10, 80 e 120 m; nas outras alturas o app estima entre esses níveis. Voando mais baixo, a avaliação fica menos pessimista. A altura também pode ser trocada direto nas abas Clima e Mapa.</p>
 
+  <h3>Aparência</h3>
+  <div class="form">
+    <label class="field full"><span>Tema</span><select id="sTheme"><option value="auto">Automático (igual ao aparelho)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+    <label class="field full sw"><input type="checkbox" id="sMapDark"><span>Escurecer o mapa no tema escuro<small>Vale para o mapa normal. Desligado, o mapa fica sempre claro, mesmo com o app escuro. Satélite e topográfico não mudam.</small></span></label>
+  </div>
+
   <h3 id="bkH">Backup completo</h3>
   <p class="note" style="margin-top:0">Um único arquivo com tudo: drones e seus limites, preferências, checklist, manutenção e baterias, caderneta de voos e locais favoritos. Use para trocar de celular ou se for limpar o navegador.</p>
   <div class="row">
@@ -607,6 +614,12 @@ $("sAlt").addEventListener("change",e=>{cfg.alt=+e.target.value;saveCfg()});
 $("sUnit").addEventListener("change",e=>{cfg.unit=e.target.value;saveCfg();drawLog()});
 $("sWarn").addEventListener("change",e=>{cfg.warn=+e.target.value;saveCfg()});
 $("sNight").addEventListener("change",e=>{cfg.night=e.target.checked;saveCfg()});
+function applyTheme(){const r=document.documentElement;const t=store.get("pv_theme","auto"),md=store.get("pv_mapdark","on");
+ if(t==="auto"){delete r.dataset.theme;r.style.colorScheme=""}else{r.dataset.theme=t;r.style.colorScheme=t}
+ if(md==="off")r.dataset.mapdark="off";else delete r.dataset.mapdark;$("sTheme").value=t;$("sMapDark").checked=md!=="off"}
+$("sTheme").addEventListener("change",e=>{store.set("pv_theme",e.target.value);applyTheme()});
+$("sMapDark").addEventListener("change",e=>{store.set("pv_mapdark",e.target.checked?"on":"off");applyTheme()});
+applyTheme();
 $("sAuto").addEventListener("change",e=>{cfg.auto=+e.target.value;saveCfg();updLabel();toast(cfg.auto?`Atualização automática a cada ${cfg.auto} min`:"Atualização automática desligada")});
 $("sBats").addEventListener("change",e=>{cfg.bats=Math.min(8,Math.max(1,parseInt(e.target.value)||3));saveCfg()});
 $("sMin").addEventListener("change",e=>{cfg.min=Math.min(60,Math.max(5,parseInt(e.target.value)||25));saveCfg()});
@@ -1008,7 +1021,7 @@ $("sform").addEventListener("submit",async e=>{e.preventDefault();const q=$("q")
  }catch(err){$("err").textContent="Falha na busca de local."}});
 
 /* ---------- backup ---------- */
-const BK_KEYS=["pv_cfg","pv_drones","pv_active","pv_cl","pv_ck","pv_bat","pv_mnt","pv_log","pv_fav","pv_map","pv_route"];
+const BK_KEYS=["pv_theme","pv_mapdark","pv_cfg","pv_drones","pv_active","pv_cl","pv_ck","pv_bat","pv_mnt","pv_log","pv_fav","pv_map","pv_route"];
 const bkData=()=>{saveDrones();const data={};for(const k of BK_KEYS)data[k]=store.get(k,null);return {app:"pre-voo",v:2,exported:new Date().toISOString(),data}};
 $("bkExport").addEventListener("click",()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(bkData(),null,1)],{type:"application/json"}));
  a.download="pre-voo-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup exportado")}catch(e){toast("Não deu para baixar; use Copiar")}});

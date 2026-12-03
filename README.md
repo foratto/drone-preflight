@@ -51,7 +51,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 | 🛩️ **Vários drones** | Cadastre quantos drones quiser (seus ou de outras pessoas), com apelido, limites, baterias e manutenção próprios. Troque o drone em uso em Ajustes ou direto no Clima e na Manutenção; a caderneta filtra por drone. |
 | 🔋 **Controle de baterias** | Marque as baterias usadas no dia; a quantidade e o tempo por bateria são configuráveis. |
 | 📒 **Caderneta de voos** | Registre data, local, baterias, tempo e observações. Totais automáticos e exportação em CSV. |
-| ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno, atualização automática da previsão (5, 10, 15 ou 30 min) e backup. |
+| ⚙️ **Ajustes** | Meus drones (modelo, apelido e limites), altura de voo, unidade (m/s ou km/h), rigor do alerta de cautela, alerta de voo noturno, atualização automática da previsão (5, 10, 15 ou 30 min), tema (automático, claro ou escuro), opção de manter o mapa claro no tema escuro e backup. |
 | 💾 **Backup completo** | Um único arquivo `.json` com tudo: drones, ajustes, checklist, manutenção e baterias, caderneta e favoritos. Backups antigos continuam sendo aceitos. |
 | 📱 **Instalável e offline** | Funciona como app na tela inicial, em pé ou deitado (no modo paisagem o mapa ocupa a tela toda); sem internet mostra os últimos dados salvos e o checklist continua disponível. |
 
@@ -169,6 +169,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 03/12/2026 | Tema claro, escuro ou automático em Ajustes, e opção de não escurecer o mapa no tema escuro. |
 | 03/12/2026 | Mapa abre com zoom de bairro, perto de você, em vez da visão regional. |
 | 02/12/2026 | Gráfico do sinal mostra uma pessoinha onde você está e o drone na ponta da linha, com rótulos claros: altitude do seu chão em relação ao mar e altura do drone acima de você. |
 | 02/12/2026 | Aviso de sinal: perfil do relevo entre você e a mira (e cada ponto da rota) mostra se o terreno bloqueia ou atrapalha o sinal do controle. Elevação agora vem da AWS Terrain Tiles, sem limite de consultas. |
