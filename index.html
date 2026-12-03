@@ -1071,7 +1071,7 @@ async function openMap(){
  const {lat,lon}=lastWx;
  $("windyLink").href=`https://www.windy.com/?wind,${(+lat).toFixed(3)},${(+lon).toFixed(3)},10`;
  if(!M.map){
-  M.map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:5}).setView([lat,lon],10);
+  M.map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:5}).setView([lat,lon],15);
   M.map.attributionControl.setPrefix(false);L.control.zoom({position:"bottomright"}).addTo(M.map);
   M.map.on("click",()=>{if(!$("layersSheet").hidden){$("layersSheet").hidden=true;$("layersBtn").setAttribute("aria-expanded",false)}});
   M.pane=M.map.createPane("wind");M.pane.style.zIndex=450;M.pane.style.pointerEvents="none";
@@ -1090,7 +1090,7 @@ async function openMap(){
   setBase();
  }else{M.map.invalidateSize();M.marker.setLatLng([lat,lon])}
  const key=(+lat).toFixed(2)+","+(+lon).toFixed(2);
- if(M.gridKey!==key){M.gridKey=key;M.grid=null;M.map.setView([lat,lon],10);clearAero();await ensureGrid()}else{rebuild();ensureGrid()}
+ if(M.gridKey!==key){M.gridKey=key;M.grid=null;M.map.setView([lat,lon],15);clearAero();await ensureGrid()}else{rebuild();ensureGrid()}
  drawSun();loadAero();loadFavWx();drawCone();drawRoute();
 }
 if(mp.aero)setTimeout(()=>{if(lastWx&&inBR(lastWx.lat,lastWx.lon))loadAD().catch(()=>{})},3000);
@@ -1250,7 +1250,7 @@ function updatePicker(){
 }
 function checkAway(){if(!M.map||!lastWx)return;const c=M.map.getCenter(),far=distKm(c.lat,c.lng,lastWx.lat,lastWx.lon)>0.3;$("locBtn").classList.toggle("away",far)}
 $("locBtn").addEventListener("click",()=>{
- if(!M.map)return;const go=(la,lo)=>{M.map.setView([la,lo],Math.max(M.map.getZoom(),11));if(M.marker)M.marker.setLatLng([la,lo]);checkAway()};
+ if(!M.map)return;const go=(la,lo)=>{M.map.setView([la,lo],Math.max(M.map.getZoom(),15));if(M.marker)M.marker.setLatLng([la,lo]);checkAway()};
  if(!navigator.geolocation||!window.isSecureContext){if(lastWx)go(lastWx.lat,lastWx.lon);return}
  $("locBtn").classList.add("busy");
  navigator.geolocation.getCurrentPosition(p=>{$("locBtn").classList.remove("busy");const la=p.coords.latitude,lo=p.coords.longitude;

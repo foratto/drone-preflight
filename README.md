@@ -119,6 +119,7 @@ Toque em **Feito** ao concluir. Em **Editar itens** dá para remover, criar revi
 - **Camadas** (canto superior direito): fundo do mapa, altura de voo, cor do mapa (vento, rajadas, chuva, nuvens ou nenhuma), modelo de previsão (Automático, ICON, GFS, ECMWF ou GEM) e o que mostrar (números, animação, sol, lua, aeródromos, favoritos).
 - **Dia e hora**: escolha nas faixas abaixo do mapa ou toque em ▶ para animar hora a hora.
 - **Bússola** (canto inferior esquerdo): desenha um cone saindo da sua posição na direção em que o celular aponta.
+- O mapa abre bem perto de você (nível de bairro, cerca de 1,5 km de largura no celular), na escala de um voo; o botão de GPS também volta para esse zoom.
 - A grade de previsão acompanha o zoom e o arraste; aeródromos aparecem a partir do nível de região e helipontos só bem de perto (nível de bairro), para não poluir o mapa.
 
 ## Privacidade
@@ -168,6 +169,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 03/12/2026 | Mapa abre com zoom de bairro, perto de você, em vez da visão regional. |
 | 02/12/2026 | Gráfico do sinal mostra uma pessoinha onde você está e o drone na ponta da linha, com rótulos claros: altitude do seu chão em relação ao mar e altura do drone acima de você. |
 | 02/12/2026 | Aviso de sinal: perfil do relevo entre você e a mira (e cada ponto da rota) mostra se o terreno bloqueia ou atrapalha o sinal do controle. Elevação agora vem da AWS Terrain Tiles, sem limite de consultas. |
 | 02/12/2026 | Mapa consulta bem menos a previsão (reaproveita áreas já buscadas e não busca nada sem camada); elevação volta sozinha após falha e o app avisa quando o limite gratuito da Open-Meteo é atingido. |
