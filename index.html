@@ -1541,7 +1541,7 @@ function elevWarn(la,lo){const h=homeElev(),e=elevOf(la,lo);if(typeof h!=="numbe
  if(agl<30)return` ⚠ a ${cfg.alt} m da decolagem, ficaria só ${Math.max(0,Math.round(agl))} m acima do terreno`;
  if(agl>120)return` ⚠ a ${cfg.alt} m da decolagem, ficaria a ${Math.round(agl)} m do chão (acima de 120 m)`;return""}
 let elevT=0;
-function schedElev(c){clearTimeout(elevT);elevT=setTimeout(async()=>{if(!lastWx)return;const k=ek(c.lat,c.lng);
+function schedElev(c0){clearTimeout(elevT);elevT=setTimeout(async()=>{if(!lastWx)return;const c=M.map?M.map.getCenter():c0,k=ek(c.lat,c.lng);
  if(typeof ELEV.get(k)==="number"&&typeof homeElev()==="number"){if(M.map)runLos(M.map.getCenter());return}
  await fetchElev([[lastWx.lat,lastWx.lon],[c.lat,c.lng]]);if(M.map){updatePicker();runLos(M.map.getCenter())}},400)}
 
