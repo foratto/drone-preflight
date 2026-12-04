@@ -2,9 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
-<script>try{const g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t=g("pv_theme"),r=document.documentElement;if(t==="light"||t==="dark"||t==="sun"){r.dataset.theme=t;r.style.colorScheme=t==="sun"?"light":t}if(g("pv_mapdark")==="off")r.dataset.mapdark="off"}catch(e){}</script>
+<script>/* bloqueia o zoom da página (pinça e toque duplo); o mapa continua com o zoom dele */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("#map")))e.preventDefault()},{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest("#map")))e.preventDefault()},{passive:false});
+try{const g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t=g("pv_theme"),r=document.documentElement;if(t==="light"||t==="dark"||t==="sun"){r.dataset.theme=t;r.style.colorScheme=t==="sun"?"light":t}if(g("pv_mapdark")==="off")r.dataset.mapdark="off"}catch(e){}</script>
 <meta name="description" content="Clima no local, melhor horário e checklist de pré-voo para drones DJI">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pré-voo">
@@ -17,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b111c);--card:light-dark(#f3f5f8,#141c2a);--line:light-dark(#dde2ea,#243044);
 --ink:light-dark(#0e1420,#eef2f8);--mute:light-dark(#5a6475,#9aa6b8);--blue:light-dark(#0b3d91,#6ea0ff);
