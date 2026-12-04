@@ -1101,7 +1101,7 @@ async function openMap(){
   M.map.on("moveend zoomend resize",()=>{M.pane.style.opacity=1;rebuild();clearTimeout(M.ensT);M.ensT=setTimeout(()=>{ensureGrid();loadAero()},350)});
   M.map.on("zoomend",()=>drawSun());
   M.map.on("click",e=>M.map.panTo(e.latlng));
-  M.map.on("move",()=>{if(!M.pkRaf)M.pkRaf=requestAnimationFrame(()=>{M.pkRaf=0;updatePicker();checkAway()})});
+  M.map.on("move",()=>{if(!M.pkRaf)M.pkRaf=requestAnimationFrame(()=>{M.pkRaf=0;updatePicker();checkAway()})});M.map.on("moveend zoomend",()=>updatePicker());
   M.map.on("popupopen",e=>{const el=e.popup.getElement();const b=el?.querySelector("[data-act=fav]");if(b)b.addEventListener("click",askFav);
    const r=el?.querySelector("[data-rm-wp]");if(r)r.addEventListener("click",()=>{ROUTE=ROUTE.filter(p=>p.id!==r.dataset.rmWp);saveRoute();M.map.closePopup();drawRoute()})});
   M.marker=L.circleMarker([lat,lon],{pane:"markerPane",radius:8,color:"#fff",weight:3,fillColor:"#0b3d91",fillOpacity:1}).addTo(M.map).bindTooltip("Você está aqui");
@@ -1244,7 +1244,7 @@ function updatePicker(){
  if(none){const h0=homeElev(),e0=elevOf(c.lat,c.lng),dd=typeof h0==="number"&&typeof e0==="number"?Math.round(e0-h0):null;
   $("pickVal").textContent=dd==null?"Sem camada de previsão":Math.abs(dd)<3?"Terreno no seu nível":`Terreno ${Math.abs(dd)} m ${dd>0?"acima":"abaixo"} de você`}else $("pickVal").textContent=lv?(mp.layer==="wind"||mp.layer==="gust"?`${lbl}: ${fw(lv.v)} (${Math.round(lv.from)}°)`:`${lbl}: ${lv.t}`)+(HEAD!=null?` · você aponta ${card(HEAD)}`:""):"Fora da área calculada";
  if(lastWx){const d=distKm(lastWx.lat,lastWx.lon,c.lat,c.lng),bg=bearing(lastWx.lat,lastWx.lon,c.lat,c.lng);
-  const lo=M.los&&M.los.k===ek(c.lat,c.lng)?M.los.L:null,lcol=lo?{go:"#22c55e",warn:"#f59e0b",no:"#ef4444"}[lo.lvl]:"#fff";
+  const lo=M.los&&distKm(M.los.lat,M.los.lng,c.lat,c.lng)<Math.max(0.02,d*0.01)?M.los.L:null,lcol=lo?{go:"#22c55e",warn:"#f59e0b",no:"#ef4444"}[lo.lvl]:"#fff";
   if(d>0.03){$("pickDist").textContent=`A ${fmtKm(d)} de você · rumo ${card(bg)} ${Math.round(bg)}°`+(!none&&elevText(c)?" · "+elevText(c):""); $("pickDist").hidden=false;$("pickLos").hidden=!lo;if(lo){$("pickLos").textContent=lo.agl<5?"⛔ Drone abaixo do terreno":lo.blocked?"⛔ Sinal bloqueado pelo relevo":lo.fz?"⚠ Sinal pode oscilar":"📶 Linha de visada livre";$("pickLos").style.color=lcol}
    if(!M.distL)M.distL=L.polyline([[lastWx.lat,lastWx.lon],c],{pane:"markerPane",interactive:false,color:lcol,weight:lo?3:2,dashArray:"4 6",opacity:.95}).addTo(M.map);else{M.distL.setLatLngs([[lastWx.lat,lastWx.lon],c]);M.distL.setStyle({color:lcol,weight:lo?3:2})}}
   else{$("pickDist").hidden=true;$("pickLos").hidden=true;if(M.distL){M.map.removeLayer(M.distL);M.distL=null}}}
@@ -1543,7 +1543,7 @@ function elevWarn(la,lo){const h=homeElev(),e=elevOf(la,lo);if(typeof h!=="numbe
 let elevT=0;
 function schedElev(c){clearTimeout(elevT);elevT=setTimeout(async()=>{if(!lastWx)return;const k=ek(c.lat,c.lng);
  if(typeof ELEV.get(k)==="number"&&typeof homeElev()==="number"){if(M.map)runLos(M.map.getCenter());return}
- await fetchElev([[lastWx.lat,lastWx.lon],[c.lat,c.lng]]);if(M.map){const cc=M.map.getCenter();if(ek(cc.lat,cc.lng)===k){updatePicker();runLos(cc)}}},500)}
+ await fetchElev([[lastWx.lat,lastWx.lon],[c.lat,c.lng]]);if(M.map){updatePicker();runLos(M.map.getCenter())}},400)}
 
 /* ---------- linha de visada do sinal (terreno + zona de Fresnel) ---------- */
 const FREQ=2.4e9,LAMBDA=3e8/FREQ,KR=4/3*6371000,PILOT_H=1.5;
@@ -1569,7 +1569,7 @@ async function runLos(c,force){
  if(!lastWx||!M.map)return;const kk=ek(c.lat,c.lng)+"|"+cfg.alt+"|"+ek(lastWx.lat,lastWx.lon);if(!force&&M.losK===kk)return;M.losK=kk;const my=++losSeq;
  if(distKm(lastWx.lat,lastWx.lon,c.lat,c.lng)<0.05){M.los=null;drawLos();return}
  const L=await losAnalyze({lat:lastWx.lat,lon:lastWx.lon},{lat:c.lat,lon:c.lng},cfg.alt);if(my!==losSeq)return;
- M.los=L?{k:ek(c.lat,c.lng),L}:null;drawLos();updatePicker();
+ M.los=L?{k:ek(c.lat,c.lng),lat:c.lat,lng:c.lng,L}:null;drawLos();updatePicker();
 }
 function losPerson(x,y){const c="var(--blue)";return`<g stroke="${c}" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y-17}" r="3" fill="${c}"/><path d="M${x} ${y-13}v7M${x} ${y-6}l-3.5 6M${x} ${y-6}l3.5 6M${x} ${y-11}l4 3"/></g><rect x="${x+3}" y="${y-10}" width="5" height="3.5" rx="1" fill="${c}"/>`}
 function losDrone(x,y,col){return`<g stroke="currentColor" stroke-width="1.6"><path d="M${x-6} ${y-4}L${x+6} ${y+4}M${x-6} ${y+4}L${x+6} ${y-4}"/></g><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="${x-6}" cy="${y-4}" r="3"/><circle cx="${x+6}" cy="${y-4}" r="3"/><circle cx="${x-6}" cy="${y+4}" r="3"/><circle cx="${x+6}" cy="${y+4}" r="3"/></g><rect x="${x-2.5}" y="${y-2}" width="5" height="4" rx="1" fill="${col}"/>`}
