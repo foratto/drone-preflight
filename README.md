@@ -169,7 +169,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
-| 03/12/2026 | Correção: distância, elevação e aviso de sinal na mira do mapa agora aparecem assim que o relevo carrega, sem precisar rolar a página. |
+| 03/12/2026 | Correção: distância, elevação e aviso de sinal na mira do mapa agora aparecem assim que o relevo carrega, sem precisar rolar a página; a caixa da mira quebra linha em vez de cortar o texto. |
 | 03/12/2026 | Tema “Sol forte”: fundo branco, texto preto, contornos marcados e letra maior para ler na rua. |
 | 03/12/2026 | Tema claro, escuro ou automático em Ajustes, e opção de não escurecer o mapa no tema escuro. |
 | 03/12/2026 | Mapa abre com zoom de bairro, perto de você, em vez da visão regional. |
