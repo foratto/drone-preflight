@@ -291,6 +291,49 @@ nav.tabs a{position:relative}
 .toast.on{opacity:1}
 @media(max-width:480px){.dialwrap{justify-self:center}.favs .acts{grid-row:auto;grid-column:2/-1;justify-content:flex-start;margin-top:4px}.verdict{grid-template-columns:1fr}.dial{justify-self:center}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.prog div,.toast{transition:none}}
+/* ---------- tutorial guiado ---------- */
+#tour{position:fixed;inset:0;z-index:5000}
+#tour[hidden]{display:none}
+.t-catch{position:absolute;inset:0}
+.t-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(2,8,23,.72);pointer-events:none;transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
+.t-hole::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2.5px solid #60a5fa;animation:tPulse 1.8s ease-out infinite}
+.t-hole.none::after{display:none}
+@keyframes tPulse{0%{box-shadow:0 0 0 0 rgba(96,165,250,.7);opacity:1}100%{box-shadow:0 0 0 14px rgba(96,165,250,0);opacity:.9}}
+.t-card{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:top .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1),opacity .25s,transform .25s}
+.t-card.swap{opacity:0;transform:translateY(8px) scale(.98)}
+.t-card.center{width:min(380px,calc(100vw - 32px));text-align:center;padding:22px 20px 16px}
+.t-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.t-ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.t-step{font:600 12px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.t-card h3{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:2px 0 0}
+.t-card.center h3{font-size:27px;margin:6px 0 4px}
+.t-card p{margin:6px 0 12px;font-size:15px;line-height:1.45;color:var(--ink)}
+.t-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}
+.t-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 12px}
+.t-bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:4px;transition:width .45s}
+.t-nav{display:flex;gap:8px;align-items:center}
+.t-nav .btn{min-height:42px}
+.t-nav .t-next{flex:1}
+.t-skip{background:none;border:0;color:var(--mute);font-size:14px;padding:8px 4px;cursor:pointer;text-decoration:underline}
+.t-drone{display:block;margin:2px auto 0;width:170px;height:120px;color:var(--ink)}
+.t-drone .bob{animation:tBob 2.6s ease-in-out infinite;transform-origin:center}
+.t-drone .rot{animation:tSpin .12s linear infinite;transform-box:fill-box;transform-origin:center}
+.t-drone .shadow{animation:tShadow 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.t-drone.away .bob{animation:tAway 1.6s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes tBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes tSpin{0%{transform:scaleX(1)}50%{transform:scaleX(.25)}100%{transform:scaleX(1)}}
+@keyframes tShadow{0%,100%{transform:scaleX(1);opacity:.25}50%{transform:scaleX(.8);opacity:.15}}
+@keyframes tAway{0%{transform:translate(0,0)}25%{transform:translate(0,6px)}100%{transform:translate(150px,-160px) scale(.4);opacity:0}}
+.t-feats{display:flex;justify-content:center;gap:14px;margin:4px 0 14px;font-size:13px;color:var(--mute)}
+.t-feats span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.t-feats b{font-size:22px}
+.t-conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.t-conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:tFall linear forwards}
+@keyframes tFall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+nav.tabs a.t-glow{position:relative}
+nav.tabs a.t-glow::before{content:"";position:absolute;inset:4px 10%;border-radius:12px;background:color-mix(in srgb,#3b82f6 22%,transparent);animation:tPulse 1.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.t-hole,.t-card,.t-bar i{transition:none}.t-hole::after,.t-drone .bob,.t-drone .rot,.t-drone .shadow,nav.tabs a.t-glow::before{animation:none}.t-conf{display:none}}
+
 
 /* ---------- paisagem: celular deitado ---------- */
 @media (orientation:landscape) and (max-height:560px){
@@ -508,6 +551,10 @@ nav.tabs a{position:relative}
     <label class="field full sw"><input type="checkbox" id="sNight"><span>Alertar sobre voo noturno<small>Desligado, as horas de noite também entram nas melhores janelas.</small></span></label>
   </div>
   <p class="note">A previsão tem vento a 10, 80 e 120 m; nas outras alturas o app estima entre esses níveis. Voando mais baixo, a avaliação fica menos pessimista. A altura também pode ser trocada direto nas abas Clima e Mapa.</p>
+
+  <h3>Ajuda</h3>
+  <div class="row"><button class="btn" id="tourBtn">▶ Ver o tutorial do app</button></div>
+  <p class="note">Um passeio rápido pelas telas, mostrando o que cada parte faz.</p>
 
   <h3>Aparência</h3>
   <div class="form">
@@ -1048,7 +1095,7 @@ $("bkApply").addEventListener("click",()=>{if(!pendingBk)return;
 
 /* ---------- primeiro acesso ---------- */
 function finishSetup(){if(setupDone)return;setupDone=true;picked=true;store.set("pv_setup",true);store.set("pv_cfg",cfg);saveDrones();
- $("welcome").hidden=true;$("contRow").hidden=true;drawCfg();drawBats();locate()}
+ $("welcome").hidden=true;$("contRow").hidden=true;drawCfg();drawBats();locate();if(!store.get("pv_tour",false))setTimeout(startTour,700)}
 $("contBtn").addEventListener("click",()=>{finishSetup();location.hash="#clima"});
 
 /* ---------- mapa de vento ---------- */
@@ -1637,6 +1684,91 @@ if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.
 
 if(!setupDone){$("welcome").hidden=false;$("contRow").hidden=false}
 setCk("voo");drawCfg();drawCheck();drawBats();drawLog();drawDial(null,0);route();
+/* ---------- tutorial guiado (primeiro acesso e Ajustes) ---------- */
+const TOUR=[
+ {c:1,ico:"👋",h:"Bem-vindo ao Pré-voo!",p:"Em um minuto você conhece tudo que o app faz para o seu voo ser seguro e tranquilo.",intro:1},
+ {v:"clima",t:"#verdict",ico:"🚦",h:"O veredito do voo",p:"O app junta vento, rajadas, chuva, temperatura e visibilidade e responde: pode voar, voe com cautela ou não voe. Os motivos aparecem logo abaixo, e a bússola mostra para onde o vento sopra."},
+ {v:"clima",t:"#v-clima .altctl",ico:"📏",h:"Altura de voo",p:"Lá em cima venta mais que no chão. Escolha a altura em que pretende voar e o app recalcula o vento para ela."},
+ {v:"clima",t:"#wins",ico:"🗓️",h:"Melhores horários",p:"As janelas boas para voar nas próximas 48 horas. Ótimo para planejar a saída com antecedência."},
+ {v:"clima",t:"#fig",ico:"📈",h:"Hora a hora",p:"O gráfico mostra o vento na sua altura, as rajadas e o limite do seu drone. Toque nele para ver cada hora."},
+ {v:"mapa",t:"#v-mapa .mapwrap",ico:"🗺️",h:"Mapa de vento",p:"Arraste o mapa: a mira no centro mostra a distância até você, a elevação do terreno e se o relevo bloqueia o sinal do controle."},
+ {v:"mapa",t:"#layersBtn",ico:"🧭",h:"Camadas",p:"Troque o fundo (normal, satélite ou topográfico) e pinte o mapa com vento, rajadas, chuva ou nuvens. Aeródromos por perto também aparecem."},
+ {v:"mapa",t:"#wpAdd",ico:"📍",h:"Monte uma rota",p:"Marque o ponto da mira para montar o trajeto. O app soma a distância e avisa em cada ponto se o terreno atrapalha o sinal."},
+ {v:"mapa",t:"#locBtn",ico:"🎯",h:"Voltar para você",p:"Perdeu-se no mapa? Este botão volta para a sua posição pelo GPS."},
+ {v:"checklist",t:"#check",ico:"✅",h:"Checklist antes de decolar",p:"Marque cada item: hélices, baterias, cartão, área livre… Na aba Manutenção ficam os cuidados periódicos do drone."},
+ {v:"caderneta",t:"#logForm",ico:"📒",h:"Caderneta de voos",p:"Registre cada voo com local, baterias e tempo. O app soma suas horas de voo e exporta tudo para planilha."},
+ {v:"ajustes",t:"#v-ajustes .form",ico:"⚙️",h:"Seu drone e preferências",p:"Troque de drone, ajuste os limites de vento e temperatura, escolha o tema e faça backup. Este tutorial também fica aqui, se quiser rever."},
+ {c:1,ico:"🎉",h:"Tudo pronto!",p:"Antes de cada voo, confira o veredito, o vento na sua altura e o checklist. Bons voos!",fin:1}
+];
+const TDRONE=`<svg class="t-drone" viewBox="0 0 170 120" aria-hidden="true"><ellipse class="shadow" cx="85" cy="112" rx="44" ry="5" fill="currentColor"/><g class="bob" stroke="currentColor" stroke-linecap="round">
+<path d="M58 52L30 38M112 52L140 38M58 66L30 80M112 66L140 80" stroke-width="6"/><rect x="56" y="46" width="58" height="26" rx="11" fill="var(--blue)" stroke="none"/><rect x="70" y="72" width="30" height="12" rx="5" fill="currentColor" stroke="none"/><circle cx="85" cy="80" r="4.5" fill="#60a5fa" stroke="none"/>
+<circle cx="78" cy="57" r="2.5" fill="#22c55e" stroke="none"/><circle cx="92" cy="57" r="2.5" fill="#ef4444" stroke="none"/>
+${[[30,34],[140,34],[30,76],[140,76]].map(([x,y])=>`<circle cx="${x}" cy="${y+4}" r="4" fill="currentColor" stroke="none"/><ellipse class="rot" cx="${x}" cy="${y}" rx="22" ry="3.2" fill="currentColor" stroke="none" opacity=".55"/>`).join("")}</g></svg>`;
+const TR={i:0,el:null,raf:0};
+function tourBuild(){
+ if($("tour"))return;
+ const d=document.createElement("div");d.id="tour";d.hidden=true;
+ d.innerHTML=`<div class="t-catch"></div><div class="t-hole none"></div><div class="t-card" role="dialog" aria-modal="true" aria-labelledby="tTitle" aria-live="polite"></div><div class="t-conf"></div>`;
+ document.body.appendChild(d);
+ d.querySelector(".t-catch").addEventListener("click",()=>{if(!TOUR[TR.i].c)tourGo(TR.i+1)});
+ const card=d.querySelector(".t-card");let sx=0,sy=0;
+ card.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)tourGo(TR.i+(dx<0?1:-1))});
+ card.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(a==="next")tourGo(TR.i+1);else if(a==="back")tourGo(TR.i-1);else if(a==="skip"||a==="x")tourEnd(false);else if(a==="done")tourEnd(true)});
+ addEventListener("keydown",e=>{if($("tour").hidden)return;if(e.key==="ArrowRight")tourGo(TR.i+1);else if(e.key==="ArrowLeft")tourGo(TR.i-1);else if(e.key==="Escape")tourEnd(false)});
+}
+function startTour(){tourBuild();const T=$("tour");T.hidden=false;document.body.style.overflow="";TR.i=-1;tourGo(0);
+ cancelAnimationFrame(TR.raf);const loop=()=>{if(T.hidden)return;tourPlace();TR.raf=requestAnimationFrame(loop)};TR.raf=requestAnimationFrame(loop)}
+function tourEnd(fin){const T=$("tour");if(!T)return;store.set("pv_tour",true);
+ const card=T.querySelector(".t-card"),dr=card.querySelector(".t-drone");
+ const close=()=>{T.hidden=true;cancelAnimationFrame(TR.raf);document.querySelectorAll("nav.tabs a.t-glow").forEach(a=>a.classList.remove("t-glow"));T.querySelector(".t-conf").innerHTML="";if(location.hash!=="#clima")location.hash="#clima";else window.scrollTo(0,0)};
+ if(fin&&dr&&!reduceMotion){dr.classList.add("away");setTimeout(close,1100)}else close()}
+function tourConfetti(){if(reduceMotion)return;const box=$("tour").querySelector(".t-conf"),cols=["#3b82f6","#22c55e","#f59e0b","#ef4444","#a855f7","#06b6d4"];let h="";
+ for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};--dx:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;animation-duration:${(2.2+Math.random()*1.8).toFixed(2)}s;animation-delay:${(Math.random()*.6).toFixed(2)}s"></i>`;
+ box.innerHTML=h;setTimeout(()=>{box.innerHTML=""},4800)}
+function tourGo(n){
+ if(n<0||n>=TOUR.length||n===TR.i)return;const s=TOUR[n],T=$("tour"),card=T.querySelector(".t-card");TR.i=n;
+ const steps=TOUR.length-2,k=Math.min(Math.max(n,1),steps);
+ document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("t-glow",!!s.v&&a.dataset.v===s.v));
+ const show=()=>{
+  TR.el=null;
+  if(s.v){if(location.hash!=="#"+s.v){location.hash="#"+s.v}
+   setTimeout(()=>{TR.el=document.querySelector(s.t);if(TR.el&&s.v!=="mapa")tourScroll(TR.el);else window.scrollTo(0,0)},s.v===location.hash.slice(1)?0:320)}
+  card.classList.toggle("center",!!s.c);
+  card.innerHTML=s.c?`<button class="t-x" data-a="x" aria-label="Fechar tutorial">×</button>${TDRONE}<h3 id="tTitle">${s.h}</h3><p>${s.p}</p>`+
+   (s.intro?`<div class="t-feats"><span><b>🚦</b>Veredito</span><span><b>🗺️</b>Mapa</span><span><b>✅</b>Checklist</span><span><b>📒</b>Caderneta</span></div><div class="t-nav"><button class="t-skip" data-a="skip">Agora não</button><button class="btn solid t-next" data-a="next">Começar o tour →</button></div>`
+   :`<div class="t-nav"><button class="btn" data-a="back">← Voltar</button><button class="btn solid t-next" data-a="done">Começar a usar</button></div>`)
+   :`<button class="t-x" data-a="x" aria-label="Fechar tutorial">×</button><div class="t-top"><div class="t-ico">${s.ico}</div><div><div class="t-step">Passo ${k} de ${steps}</div><h3 id="tTitle">${s.h}</h3></div></div><p>${s.p}</p>
+   <div class="t-bar"><i style="width:${(k/steps*100).toFixed(1)}%"></i></div><div class="t-nav"><button class="btn" data-a="back">←</button><button class="btn solid t-next" data-a="next">${n===TOUR.length-2?"Concluir":"Próximo →"}</button></div>`;
+  card.classList.remove("swap");if(s.fin)tourConfetti();
+  setTimeout(()=>{const b=card.querySelector(".t-next");if(b)b.focus({preventScroll:true})},50)};
+ if(card.innerHTML&&!reduceMotion){card.classList.add("swap");setTimeout(show,200)}else show();
+}
+function tourLims(){const H=innerHeight,nav=document.querySelector("nav.tabs").getBoundingClientRect(),side=nav.height>H*.6,hd=document.querySelector("header").getBoundingClientRect();
+ return{W:innerWidth,H,side,botLim:side?H:nav.top,leftLim:side?nav.right:0,topLim:Math.max(0,hd.bottom)}}
+function tourScroll(el){const{botLim,topLim}=tourLims(),ch=$("tour").querySelector(".t-card").offsetHeight||220,r=el.getBoundingClientRect(),avail=botLim-topLim;
+ const off=Math.max(12,(avail-r.height-ch-30)/2);window.scrollTo({top:Math.max(0,r.top+scrollY-topLim-off),behavior:reduceMotion?"auto":"smooth"})}
+function tourPlace(){
+ const T=$("tour"),hole=T.querySelector(".t-hole"),card=T.querySelector(".t-card"),s=TOUR[TR.i];if(!s)return;
+ const{W,H,botLim,leftLim,topLim}=tourLims();
+ const ch=card.offsetHeight,cw=card.offsetWidth;
+ if(s.c||!TR.el){hole.classList.add("none");Object.assign(hole.style,{left:W/2+"px",top:H/2+"px",width:"0px",height:"0px"});
+  card.style.left=Math.max(8,(leftLim+W-cw)/2)+"px";card.style.top=Math.max(8,(botLim-ch)/2)+"px";return}
+ hole.classList.remove("none");
+ const r=TR.el.getBoundingClientRect(),pad=6,inMap=TOUR[TR.i].v==="mapa",tl=inMap?4:topLim+4,x=Math.max(leftLim+4,r.left-pad),y=Math.max(tl,r.top-pad),x2=Math.min(W-4,r.right+pad);
+ let y2=Math.min(botLim-4,r.bottom+pad);const gap=14,cx=(x+x2)/2;let top,left=Math.min(W-cw-12,Math.max(leftLim+12,cx-cw/2));
+ const midY=y2-y;if(botLim-y2>=ch+gap*2)top=y2+gap;else if(y-tl>=ch+gap*2)top=y-gap-ch;
+ else if(W-x2>=cw+gap+8){left=x2+gap;top=Math.min(botLim-ch-8,Math.max(tl,(y+y2)/2-ch/2))}
+ else if(x-leftLim>=cw+gap+8){left=x-gap-cw;top=Math.min(botLim-ch-8,Math.max(tl,(y+y2)/2-ch/2))}
+ else if(W>H){left=W-cw-12;top=botLim-ch-12}
+ else{if(!inMap&&midY>botLim-tl-ch-30)y2=Math.max(y+60,botLim-ch-30);top=botLim-ch-12}
+ Object.assign(hole.style,{left:x+"px",top:y+"px",width:Math.max(0,x2-x)+"px",height:Math.max(0,y2-y)+"px",borderRadius:(r.width<70?"50%":"16px")});
+ card.style.left=left+"px";card.style.top=Math.max(8,top)+"px";
+}
+$("tourBtn").addEventListener("click",startTour);
+if(setupDone&&!store.get("pv_tour",false))setTimeout(()=>{if(!store.get("pv_tour",false))startTour()},1200);
+
 if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at);
 if(setupDone)locate();
 }

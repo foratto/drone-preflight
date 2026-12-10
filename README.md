@@ -36,6 +36,7 @@ O Pré-voo responde em um segundo a pergunta que todo piloto faz antes de sair d
 
 | Recurso | O que faz |
 |---|---|
+| 🎓 **Tutorial guiado** | Passeio de 11 passos no primeiro acesso: destaca cada parte das telas (veredito, altura, horários, mapa, camadas, rota, checklist, caderneta e ajustes) com explicação curta. Avance pelos botões, deslizando o card ou pelas setas do teclado. Dá para rever em Ajustes → Ajuda. |
 | 🟢 **Veredito na hora** | *Bom para voar*, *Voe com cautela* ou *Não voe agora*, com os motivos (vento, chuva, temperatura, visibilidade, noite, atividade geomagnética). |
 | 🧭 **Bússola de verdade** | Toque em *Ativar bússola* na aba Clima: a rosa dos ventos gira com o celular e o app diz de onde o vento vem em relação a você (de frente, pela direita, pelas costas…). As bússolas da hora dourada também giram, e no Mapa um cone mostra para onde você aponta em relação às camadas. O norte magnético é corrigido para o geográfico com o World Magnetic Model 2025. |
 | 🌬️ **Vento na sua altura** | Vento no solo, rajadas e vento na altura em que você vai voar, com a direção em graus na bússola na altura escolhida (para onde sopra e de onde vem) e a direção no solo para comparar (10, 20, 30, 40, 50, 60, 80, 100 ou 120 m), escolhida num controle deslizante direto no Clima e no Mapa, com bússola de direção. |
@@ -76,7 +77,7 @@ Seu drone não está na lista? Escolha **Personalizado** e informe os limites, o
 
 ## Como instalar
 
-Abra **[foratto.github.io/drone-preflight](https://foratto.github.io/drone-preflight)** no celular e permita o acesso à localização. No primeiro acesso o app pede o modelo do seu drone.
+Abra **[foratto.github.io/drone-preflight](https://foratto.github.io/drone-preflight)** no celular e permita o acesso à localização. No primeiro acesso o app pede o modelo do seu drone e, em seguida, abre um tutorial guiado pelas telas (dá para rever em **Ajustes → Ajuda**).
 
 - **iPhone (Safari):** Compartilhar → *Adicionar à Tela de Início*.
 - **Android (Chrome):** menu ⋮ → *Instalar app* (ou o botão *Instalar app* em Ajustes).
@@ -169,6 +170,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 09/12/2026 | Tutorial guiado no primeiro acesso, com destaque em cada parte das telas, e botão para rever em Ajustes → Ajuda. |
 | 04/12/2026 | Zoom da página bloqueado (pinça e toque duplo) para o app não “escorregar” na mão; o mapa continua com zoom normal. |
 | 03/12/2026 | Correção: distância, elevação e aviso de sinal na mira do mapa agora aparecem assim que o relevo carrega, sem precisar rolar a página; a caixa da mira quebra linha em vez de cortar o texto. |
 | 03/12/2026 | Tema “Sol forte”: fundo branco, texto preto, contornos marcados e letra maior para ler na rua. |
