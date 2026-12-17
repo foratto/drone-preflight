@@ -716,8 +716,7 @@ $("sNick").addEventListener("change",e=>{curD().nick=e.target.value.trim().slice
 $("drDel").addEventListener("click",e=>{if(DR.length<2)return;if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para excluir "+droneName();return}
  e.target.dataset.c="";e.target.textContent="Excluir este drone";const gone=activeId,nm=droneName();DR=DR.filter(d=>d.id!==gone);delete BATS[gone];delete MNT[gone];store.set("pv_bat",BATS);store.set("pv_mnt",MNT);
  activeId=DR[0].id;Object.assign(cfg,pickD(curD()));bats=BATS[activeId]||[];saveCfg();toast(nm+" excluído (voos na caderneta foram mantidos)")});
-function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){if(cfg.alt>120&&M.grid&&!M.grid.hi)ensureGrid();segs();rebuild();runLos(M.map.getCenter());drawRoute()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at);
- if(cfg.alt>120&&lastWx&&lastWx.wx.hourly&&!("geopotential_height_950hPa" in lastWx.wx.hourly)&&!saveCfg.hiBusy){saveCfg.hiBusy=1;load(lastWx.lat,lastWx.lon,lastWx.place).finally(()=>saveCfg.hiBusy=0)}}
+function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){if(cfg.alt>120&&M.grid&&!M.grid.hi)ensureGrid();segs();rebuild();runLos(M.map.getCenter());drawRoute()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
 
 /* ---------- checklist ---------- */
 const mkDefault=()=>DEFAULT_CK.map(([s,items])=>({id:uid(),s,items:items.map(t=>({id:uid(),t}))}));
@@ -927,6 +926,7 @@ async function load(lat,lon,name){
 
 function render(wx,kpRaw,place,lat,lon,at){
  const c=wx.current,h=wx.hourly,d=wx.daily,L=LIM();
+ if(cfg.alt>120&&!("geopotential_height_950hPa" in h)&&render.hiTry!==at&&navigator.onLine){render.hiTry=at;setTimeout(()=>load(lat,lon,place),0)}
  $("place").textContent=place;$("coords").textContent=`${(+lat).toFixed(3)}, ${(+lon).toFixed(3)}`;
  const age=Math.round((Date.now()-at)/6e4);
  updLabel();
