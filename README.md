@@ -108,7 +108,7 @@ Toque em **Feito** ao concluir. Em **Editar itens** dá para remover, criar revi
 | Índice Kp | ≥ 5 (GPS pode oscilar) | — |
 | Noite | sim (desativável) | — |
 
-<sub>* 60%, 75% ou 90%, conforme o rigor escolhido em Ajustes. A previsão traz vento a 10, 80 e 120 m; nas demais alturas o app interpola entre esses níveis (o cartão mostra “estimado”).</sub>
+<sub>* 60%, 75% ou 90%, conforme o rigor escolhido em Ajustes. A previsão traz vento a 10, 80, 120 e 180 m; acima disso o app usa os níveis de pressão da atmosfera (1000 a 850 hPa), convertendo a altura de cada um para metros acima do seu terreno. Entre um nível e outro o app interpola (o cartão mostra “estimado”). Altura de voo vai de 10 a 500 m; acima de 120 m o app avisa que é preciso autorização (DECEA/ANAC). As rajadas continuam sendo as previstas a 10 m.</sub>
 
 ## Como usar o mapa
 
@@ -170,6 +170,7 @@ O Pré-voo é uma ferramenta de apoio. A decisão de voar é sempre do piloto: c
 
 | Data | O que mudou |
 |---|---|
+| 17/12/2026 | Altura de voo até 500 m (10 a 120 m e depois 150, 200, 250, 300, 400 e 500 m). Vento acima de 120 m vem dos níveis de 180 m e de pressão da previsão, no Clima, no mapa e nos favoritos; aviso de autorização acima de 120 m. |
 | 09/12/2026 | Tutorial guiado no primeiro acesso, com destaque em cada parte das telas, e botão para rever em Ajustes → Ajuda. |
 | 04/12/2026 | Zoom da página bloqueado (pinça e toque duplo) para o app não “escorregar” na mão; o mapa continua com zoom normal. |
 | 03/12/2026 | Correção: distância, elevação e aviso de sinal na mira do mapa agora aparecem assim que o relevo carrega, sem precisar rolar a página; a caixa da mira quebra linha em vez de cortar o texto. |

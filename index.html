@@ -122,7 +122,9 @@ legend{font-weight:600;color:var(--blue);margin-bottom:4px}
 .altctl input{width:100%;accent-color:var(--blue);height:32px;margin:0}
 .altticks{position:relative;height:16px;font-size:11px;color:var(--mute)}
 .altticks span{position:absolute;transform:translateX(-50%)}
-.altticks span:nth-child(1){left:2%;transform:none}.altticks span:nth-child(2){left:25%}.altticks span:nth-child(3){left:62.5%}.altticks span:nth-child(4){right:0;transform:none}
+.altticks span:nth-child(1){left:2%;transform:none}.altticks span:nth-child(2){left:35.7%}.altticks span:nth-child(3){left:57.1%}.altticks span:nth-child(4){left:78.6%}.altticks span:nth-child(5){right:0;transform:none}
+.altticks .leg{color:var(--ink);font-weight:700}.altticks .leg::before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:7px;background:#dc2626;border-radius:1px}
+.altlegal{margin:6px 0 0;font-size:12.5px;line-height:1.35;color:#b45309;font-weight:600}
 .golden{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .gh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;background:linear-gradient(135deg,light-dark(#fff7e6,#2a1f0b),var(--card));border-radius:12px;padding:12px;border-left:5px solid #f59e0b}
 .gh svg{grid-row:1/span 3;width:56px;height:56px}
@@ -378,7 +380,7 @@ nav.tabs a.t-glow::before{content:"";position:absolute;inset:4px 10%;border-radi
     <div><h2 id="vt">Obtendo dados…</h2><ul id="vr"><li>Permita o acesso à localização</li></ul><div class="dr" id="vdrone"></div><div class="rel" id="relWind" hidden></div><button class="cbtn" id="compassBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Ativar bússola</span></button></div>
     <div class="dialwrap"><svg class="dial" id="dial" viewBox="0 0 132 132" aria-label="Direção do vento"></svg><div class="dialcap" id="dialCap"></div></div>
   </section>
-<div class="altctl"><label for="altClima">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altClima" class="altr" min="0" max="8" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>30</span><span>60</span><span>120 m</span></div></div>
+<div class="altctl"><label for="altClima">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altClima" class="altr" min="0" max="14" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>60</span><span class="leg">120</span><span>250</span><span>500 m</span></div><p class="altlegal" hidden>⚠ Acima de 120 m do solo: fora do limite padrão para drones (DECEA/ANAC). Só voe assim com autorização.</p></div>
   <div class="loc"><b id="place">—</b><span id="coords"></span>
     <button class="btn sm" id="other">Outro local</button><button class="btn sm" id="useGps" hidden>Usar GPS</button></div>
   <form class="search" id="sform"><input id="q" placeholder="Cidade (ex.: Florianópolis)" autocomplete="off" aria-label="Buscar cidade"><button class="btn">Buscar</button></form>
@@ -475,7 +477,7 @@ nav.tabs a.t-glow::before{content:"";position:absolute;inset:4px 10%;border-radi
       <div class="sh-h"><b>Camadas do mapa</b><button class="x" id="sheetClose" aria-label="Fechar">×</button></div>
       <span class="sh-l">Fundo</span>
       <div class="seg g2" id="baseSeg" role="group" aria-label="Tipo de mapa"><button data-b="normal">Normal</button><button data-b="topo">Topográfico</button><button data-b="sat">Satélite</button><button data-b="hyb">Híbrido</button></div>
-      <div class="altctl"><label for="altMap">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altMap" class="altr" min="0" max="8" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>30</span><span>60</span><span>120 m</span></div></div>
+      <div class="altctl"><label for="altMap">Altura de voo <b class="altv">120 m</b></label><input type="range" id="altMap" class="altr" min="0" max="14" step="1" value="8" aria-label="Altura de voo"><div class="altticks"><span>10</span><span>60</span><span class="leg">120</span><span>250</span><span>500 m</span></div><p class="altlegal" hidden>⚠ Acima de 120 m do solo: fora do limite padrão para drones (DECEA/ANAC). Só voe assim com autorização.</p></div>
       <span class="sh-l">Cor do mapa</span>
       <div class="seg g2" id="layerSeg" role="group" aria-label="Camada"><button data-l="wind" id="lyWind">Vento</button><button data-l="gust">Rajadas</button><button data-l="rain">Chuva</button><button data-l="cloud">Nuvens</button><button data-l="none" class="full">Nenhuma (só o mapa)</button></div>
       <span class="sh-l">Modelo de previsão</span>
@@ -541,7 +543,7 @@ nav.tabs a.t-glow::before{content:"";position:absolute;inset:4px 10%;border-radi
   <div id="prefsBlock">
   <h3>Preferências de voo</h3>
   <div class="form">
-    <label class="field"><span>Altura em que você costuma voar</span><select id="sAlt"><option value="10">Perto do solo (10 m)</option><option value="20">Até 20 m</option><option value="30">Até 30 m</option><option value="40">Até 40 m</option><option value="50">Até 50 m</option><option value="60">Até 60 m</option><option value="80">Até 80 m</option><option value="100">Até 100 m</option><option value="120">Até 120 m (teto legal)</option></select></label>
+    <label class="field"><span>Altura em que você costuma voar</span><select id="sAlt"><option value="10">Perto do solo (10 m)</option><option value="20">Até 20 m</option><option value="30">Até 30 m</option><option value="40">Até 40 m</option><option value="50">Até 50 m</option><option value="60">Até 60 m</option><option value="80">Até 80 m</option><option value="100">Até 100 m</option><option value="120">Até 120 m (teto legal)</option><option value="150">150 m (com autorização)</option><option value="200">200 m (com autorização)</option><option value="250">250 m (com autorização)</option><option value="300">300 m (com autorização)</option><option value="400">400 m (com autorização)</option><option value="500">500 m (com autorização)</option></select></label>
     <label class="field"><span>Unidade de vento</span><select id="sUnit"><option value="ms">m/s</option><option value="kmh">km/h</option></select></label>
     <label class="field full"><span>Alerta de cautela começa em</span><select id="sWarn">
       <option value="60">Conservador — 60% do limite</option>
@@ -627,7 +629,8 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add(
 /* ---------- ajustes ---------- */
 let setupDone=store.get("pv_setup",false)||store.get("pv_cfg",null)!=null;let picked=setupDone;
 let cfg=Object.assign({drone:"lito-x1",w:10.7,tmin:-10,tmax:40,bats:3,min:36,alt:120,unit:"ms",warn:75,night:true,auto:10},store.get("pv_cfg",{}));
-if(![10,20,30,40,50,60,80,100,120].includes(cfg.alt))cfg.alt=[10,20,30,40,50,60,80,100,120].reduce((a,b)=>Math.abs(b-cfg.alt)<Math.abs(a-cfg.alt)?b:a);
+const ALTS=[10,20,30,40,50,60,80,100,120,150,200,250,300,400,500];
+if(!ALTS.includes(cfg.alt))cfg.alt=ALTS.reduce((a,b)=>Math.abs(b-cfg.alt)<Math.abs(a-cfg.alt)?b:a);
 /* perfis de drone: cada um guarda modelo, apelido, limites e baterias; cfg guarda o perfil em uso + preferências */
 const DKEYS=["drone","w","tmin","tmax","bats","min"];
 const pickD=o=>{const r={};for(const k of DKEYS)r[k]=o[k];return r};
@@ -642,12 +645,23 @@ const nameOf=d=>d?(d.nick||modelOf(d)):"—";
 const UK=()=>cfg.unit==="kmh"?3.6:1,US=()=>cfg.unit==="kmh"?"km/h":"m/s";
 const cv=v=>v==null||isNaN(v)?null:v*UK();
 const fw=v=>{const x=cv(v);return x==null?"—":(cfg.unit==="kmh"?Math.round(x).toLocaleString("pt-BR"):f1(x))+" "+US()};
-const vecAlt=(s10,d10,s80,d80,s120,d120)=>{const uv=(s,d)=>{const a=(d??0)*Math.PI/180;s=s??0;return[-s*Math.sin(a),-s*Math.cos(a)]};
- const A=uv(s10,d10),B=d80==null?A:uv(s80,d80),C=d120==null?B:uv(s120,d120),a=cfg.alt,mix=(P,Q,f)=>[P[0]+(Q[0]-P[0])*f,P[1]+(Q[1]-P[1])*f];
- const v=a<=10?A:a<=80?mix(A,B,(a-10)/70):mix(B,C,(a-80)/40);return{dir:(Math.atan2(-v[0],-v[1])*180/Math.PI+360)%360}};
+/* perfil de vento por altura: 10/80/120/180 m + níveis de pressão (altura real = geopotencial − terreno) */
+const PLV=[1000,975,950,925,900,850];
+const HI_VARS="wind_speed_180m,wind_direction_180m,"+PLV.map(p=>`wind_speed_${p}hPa,wind_direction_${p}hPa,geopotential_height_${p}hPa`).join(",");
+function levelsOf(h,i,el,cur){const L=[],add=(z,sp,d)=>{if(sp!=null&&!isNaN(sp))L.push([z,sp,d??(L.length?L[L.length-1][2]:0)])};
+ add(10,cur?cur.s:h.wind_speed_10m?.[i],cur?cur.d:h.wind_direction_10m?.[i]);
+ for(const z of[80,120,180])add(z,h[`wind_speed_${z}m`]?.[i],h[`wind_direction_${z}m`]?.[i]);
+ if(el!=null&&L.length){for(const p of PLV){const g=h[`geopotential_height_${p}hPa`]?.[i];if(g==null)continue;const z=g-el;if(z>L[L.length-1][0]+20&&z<2000)add(z,h[`wind_speed_${p}hPa`]?.[i],h[`wind_direction_${p}hPa`]?.[i])}}
+ return L}
+const uvW=(sp,d)=>{const r=(d??0)*Math.PI/180;sp=sp??0;return[-sp*Math.sin(r),-sp*Math.cos(r)]};
+function windAt(L,a){a=a??cfg.alt;if(!L.length)return{spd:0,dir:0,exact:false,top:0};
+ const top=L[L.length-1][0],j=L.findIndex(x=>x[0]>=a);let sp,v,exact=false;
+ if(j===0||L.length===1){sp=L[0][1];v=uvW(L[0][1],L[0][2]);exact=L[0][0]===a}
+ else if(j<0){const t=L[L.length-1];sp=t[1];v=uvW(t[1],t[2])}
+ else{const P=L[j-1],Q=L[j],f=(a-P[0])/(Q[0]-P[0]),A=uvW(P[1],P[2]),B=uvW(Q[1],Q[2]);sp=P[1]+(Q[1]-P[1])*f;v=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];exact=Q[0]===a&&[10,80,120,180].includes(a)}
+ return{spd:sp,dir:(Math.atan2(-v[0],-v[1])*180/Math.PI+360)%360,exact,top}}
 let DIRALT=null;
 const fwo=v=>v==null||isNaN(v)?"":cfg.unit==="kmh"?f1(v)+" m/s":Math.round(v*3.6)+" km/h";
-const atAlt=(w10,w80,w120)=>{const a=cfg.alt;w10=w10??0;w80=w80??w10;w120=w120??w80;return a<=10?w10:a<=80?w10+(w80-w10)*(a-10)/70:w80+(w120-w80)*(a-80)/40};
 const droneName=()=>nameOf(Object.assign({},curD(),pickD(cfg)));
 const LIM=()=>({wind:cfg.w,windWarn:Math.round(cfg.w*cfg.warn/100*10)/10,tmin:cfg.tmin,tmax:cfg.tmax,cold:5,vis:1000,visWarn:3000,rain:40,kp:5});
 function drawCfg(){
@@ -679,10 +693,9 @@ applyTheme();
 $("sAuto").addEventListener("change",e=>{cfg.auto=+e.target.value;saveCfg();updLabel();toast(cfg.auto?`Atualização automática a cada ${cfg.auto} min`:"Atualização automática desligada")});
 $("sBats").addEventListener("change",e=>{cfg.bats=Math.min(8,Math.max(1,parseInt(e.target.value)||3));saveCfg()});
 $("sMin").addEventListener("change",e=>{cfg.min=Math.min(60,Math.max(5,parseInt(e.target.value)||25));saveCfg()});
-const ALTS=[10,20,30,40,50,60,80,100,120];
-function syncAlt(){const i=Math.max(0,ALTS.indexOf(cfg.alt));for(const r of document.querySelectorAll(".altr")){r.value=i;r.closest(".altctl").querySelector(".altv").textContent=cfg.alt+" m"}}
+function syncAlt(){const i=Math.max(0,ALTS.indexOf(cfg.alt));for(const r of document.querySelectorAll(".altr")){r.value=i;const c=r.closest(".altctl");c.querySelector(".altv").textContent=cfg.alt+" m";const lg=c.querySelector(".altlegal");if(lg)lg.hidden=cfg.alt<=120}}
 for(const r of document.querySelectorAll(".altr")){
- r.addEventListener("input",e=>{const a=ALTS[+e.target.value];for(const v of document.querySelectorAll(".altv"))v.textContent=a+" m"});
+ r.addEventListener("input",e=>{const a=ALTS[+e.target.value];for(const v of document.querySelectorAll(".altv"))v.textContent=a+" m";for(const l of document.querySelectorAll(".altlegal"))l.hidden=a<=120});
  r.addEventListener("change",e=>{cfg.alt=ALTS[+e.target.value];saveCfg()})}
 const DSVG='<svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>';
 function droneSel(cls){return DR.length<2?`<b>${esc(droneName())}</b>`:`<select class="${cls}" data-dsel aria-label="Drone">${DR.map(d=>`<option value="${d.id}" ${d.id===activeId?"selected":""}>${esc(d.id===activeId?droneName():nameOf(d))}</option>`).join("")}</select>`}
@@ -703,7 +716,8 @@ $("sNick").addEventListener("change",e=>{curD().nick=e.target.value.trim().slice
 $("drDel").addEventListener("click",e=>{if(DR.length<2)return;if(e.target.dataset.c!=="1"){e.target.dataset.c="1";e.target.textContent="Toque de novo para excluir "+droneName();return}
  e.target.dataset.c="";e.target.textContent="Excluir este drone";const gone=activeId,nm=droneName();DR=DR.filter(d=>d.id!==gone);delete BATS[gone];delete MNT[gone];store.set("pv_bat",BATS);store.set("pv_mnt",MNT);
  activeId=DR[0].id;Object.assign(cfg,pickD(curD()));bats=BATS[activeId]||[];saveCfg();toast(nm+" excluído (voos na caderneta foram mantidos)")});
-function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){segs();rebuild();runLos(M.map.getCenter());drawRoute()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at)}
+function saveCfg(){store.set("pv_cfg",cfg);if(setupDone)saveDrones();if(typeof M!=="undefined"&&M.map){if(cfg.alt>120&&M.grid&&!M.grid.hi)ensureGrid();segs();rebuild();runLos(M.map.getCenter());drawRoute()}drawCfg();drawBats();if(lastWx)render(lastWx.wx,lastWx.kp,lastWx.place,lastWx.lat,lastWx.lon,lastWx.at);
+ if(cfg.alt>120&&lastWx&&lastWx.wx.hourly&&!("geopotential_height_950hPa" in lastWx.wx.hourly)&&!saveCfg.hiBusy){saveCfg.hiBusy=1;load(lastWx.lat,lastWx.lon,lastWx.place).finally(()=>saveCfg.hiBusy=0)}}
 
 /* ---------- checklist ---------- */
 const mkDefault=()=>DEFAULT_CK.map(([s,items])=>({id:uid(),s,items:items.map(t=>({id:uid(),t}))}));
@@ -893,7 +907,7 @@ async function load(lat,lon,name){
  $("err").textContent="";$("vt").textContent="Carregando…";
  const p=new URLSearchParams({latitude:lat,longitude:lon,timezone:"auto",wind_speed_unit:"ms",forecast_hours:"49",forecast_days:"3",
   current:"temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day",
-  hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,visibility,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_direction_10m,wind_direction_80m,wind_direction_120m,wind_gusts_10m,is_day",
+  hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,visibility,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_direction_10m,wind_direction_80m,wind_direction_120m,wind_gusts_10m,is_day"+(cfg.alt>120?","+HI_VARS:""),
   daily:"sunrise,sunset"});
  try{
   const [wx,kp,geo]=await Promise.all([
@@ -916,7 +930,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  $("place").textContent=place;$("coords").textContent=`${(+lat).toFixed(3)}, ${(+lon).toFixed(3)}`;
  const age=Math.round((Date.now()-at)/6e4);
  updLabel();
- const w120=h.wind_speed_120m[0],w80=h.wind_speed_80m[0],wa=atAlt(c.wind_speed_10m,w80,w120),vis=h.visibility[0],rainP=h.precipitation_probability[0]??0;
+ const w120=h.wind_speed_120m[0],w80=h.wind_speed_80m[0],WA0=windAt(levelsOf(h,0,wx.elevation,{s:c.wind_speed_10m,d:c.wind_direction_10m})),wa=WA0.spd,vis=h.visibility[0],rainP=h.precipitation_probability[0]??0;
  const ev=evalHour(wa,c.wind_gusts_10m,rainP,c.precipitation,c.temperature_2m,vis,c.weather_code);
  const lv=[ev.lvl],reasons=[...ev.r];
  let kp=null;
@@ -928,7 +942,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  $("vt").textContent={go:"Bom para voar",warn:"Voe com cautela",no:"Não voe agora"}[V];
  $("vr").innerHTML=(reasons.length?reasons:["Vento, chuva, temperatura e visibilidade dentro dos limites"]).map(x=>`<li>${esc(x)}</li>`).join("");
  $("vdrone").innerHTML="Avaliado para: "+(DR.length<2?esc(droneName()):droneSel("qsel"));
- const da=vecAlt(c.wind_speed_10m,c.wind_direction_10m,w80,h.wind_direction_80m?.[0],w120,h.wind_direction_120m?.[0]).dir;
+ const da=WA0.dir;
  DIRALT={dir:da,spd:wa,g10:c.wind_direction_10m,alt:cfg.alt,has:!!h.wind_direction_80m};
  drawDial(da,wa);
  const lw=v=>v>L.wind?"no":v>L.windWarn?"warn":"go";
@@ -936,7 +950,7 @@ function render(wx,kpRaw,place,lat,lon,at){
  const M=[
   ["Vento solo (10 m)",fw(c.wind_speed_10m),"para "+card((c.wind_direction_10m+180)%360)+" "+Math.round((c.wind_direction_10m+180)%360)+"° · "+fwo(c.wind_speed_10m),lw(c.wind_speed_10m)],
   ["Rajadas",fw(c.wind_gusts_10m),fwo(c.wind_gusts_10m),lw(c.wind_gusts_10m)],
-  [`Vento a ${cfg.alt} m`,fw(wa),"para "+card((da+180)%360)+" "+Math.round((da+180)%360)+"°"+([10,80,120].includes(cfg.alt)?"":" (estimado)"),lw(wa)],
+  [`Vento a ${cfg.alt} m`,fw(wa),"para "+card((da+180)%360)+" "+Math.round((da+180)%360)+"°"+(WA0.exact?"":cfg.alt>WA0.top?" (acima dos dados)":" (estimado)"),lw(wa)],
   [cfg.alt===120?"Vento a 80 m":"Vento a 120 m",fw(cfg.alt===120?w80:w120),cfg.alt===120?"referência":"teto legal",cfg.alt===120?"":lw(w120)],
   ["Temperatura",f1(c.temperature_2m)+" °C","sensação "+f1(c.apparent_temperature)+" °C",c.temperature_2m<L.tmin||c.temperature_2m>L.tmax?"no":c.temperature_2m<L.cold?"warn":"go"],
   ["Tempo",WC[c.weather_code]||"Código "+c.weather_code,"nuvens "+c.cloud_cover+"%",c.weather_code>=51?"no":"go"],
@@ -949,7 +963,7 @@ function render(wx,kpRaw,place,lat,lon,at){
   ["Lua",moonText(nowD,lat).name,moonText(nowD,lat).pct+"% iluminada"+(ASTRO.moon(nowD,lat,lon).alt>0?" · no céu":""),"","moon"]
  ];
  $("metrics").innerHTML=M.map(([a,b,c2,l,x])=>`<div class="m ${l}"><span>${a}${x==="moon"?`<span class="mi">${moonSVG(moonText(nowD,lat).il.fr,moonText(nowD,lat).il.phase,lat<0,22)}</span>`:""}</span><b class="${b.length>10?"t":""}">${esc(b)}</b>${c2?`<i>${esc(c2)}</i>`:""}</div>`).join("");
- H=h.time.slice(0,49).map((t,i)=>{const wa=atAlt(h.wind_speed_10m[i],h.wind_speed_80m[i],h.wind_speed_120m[i]);const e=evalHour(wa,h.wind_gusts_10m[i],h.precipitation_probability[i]??0,h.precipitation[i],h.temperature_2m[i],h.visibility[i],h.weather_code[i]);
+ H=h.time.slice(0,49).map((t,i)=>{const wa=windAt(levelsOf(h,i,wx.elevation)).spd;const e=evalHour(wa,h.wind_gusts_10m[i],h.precipitation_probability[i]??0,h.precipitation[i],h.temperature_2m[i],h.visibility[i],h.weather_code[i]);
   return {t,lvl:e.lvl,r:e.r,wa,gust:h.wind_gusts_10m[i]??0,rp:h.precipitation_probability[i]??0,day:h.is_day?h.is_day[i]===1:true}});
  const W=windows();
  $("wins").innerHTML=W.length?W.map(w=>`<div class="win"><b>${esc(dayLabel(H[w.a].t))} ${hm(H[w.a].t)}–${hm(H[w.b].t)}</b><span>${w.b-w.a+1} h boas${cfg.night?" de dia":""} · vento até ${fw(w.mx)}</span></div>`).join("")
@@ -1175,8 +1189,9 @@ async function ensureGrid(force){
  if(!M.map||!$("v-mapa").classList.contains("on"))return;
  if(mp.layer==="none"&&!force)return;
  const b=M.map.getBounds().pad(0.08),S=b.getSouth(),N=b.getNorth(),W=b.getWest(),E=b.getEast();
- if(M.grid&&!force&&gridFits(M.grid,S,W,N,E))return;
- const fresh=GCACHE.find(c=>c.model===(mp.model||"best_match")&&Date.now()-c.at<15*6e4&&gridFits(c.g,S,W,N,E));
+ const hiOk=g=>cfg.alt<=120||g.hi;
+ if(M.grid&&!force&&hiOk(M.grid)&&gridFits(M.grid,S,W,N,E))return;
+ const fresh=GCACHE.find(c=>c.model===(mp.model||"best_match")&&Date.now()-c.at<15*6e4&&hiOk(c.g)&&gridFits(c.g,S,W,N,E));
  if(fresh&&!force){M.grid=fresh.g;rebuild();return}
  if(apiBlocked())return;
  const bb=M.map.getBounds().pad(0.6);
@@ -1191,13 +1206,13 @@ async function loadGrid(S,W,N,E){
  const my=++M.seq;
  if(M.grid)$("mapPill").hidden=false;else mapMsg("Buscando vento na região…");M.loading=true;
  try{
-  const p=new URLSearchParams({latitude:la.join(","),longitude:lo.join(","),hourly:"wind_speed_10m,wind_direction_10m,wind_speed_80m,wind_direction_80m,wind_speed_120m,wind_direction_120m,wind_gusts_10m,precipitation_probability,cloud_cover",wind_speed_unit:"ms",timezone:"auto",forecast_hours:"49"});
+  const p=new URLSearchParams({latitude:la.join(","),longitude:lo.join(","),hourly:"wind_speed_10m,wind_direction_10m,wind_speed_80m,wind_direction_80m,wind_speed_120m,wind_direction_120m,wind_gusts_10m,precipitation_probability,cloud_cover"+(cfg.alt>120?","+HI_VARS:""),wind_speed_unit:"ms",timezone:"auto",forecast_hours:"49"});
   if(mp.model&&mp.model!=="best_match")p.set("models",mp.model);
   let r=await fetch("https://api.open-meteo.com/v1/forecast?"+p).then(r=>{if(r.status===429){apiLimited();throw Object.assign(new Error("429"),{limit:true})}if(!r.ok)throw new Error(r.status);return r.json()});
   if(!Array.isArray(r))r=[r];
   const uv=(sp,dr)=>{const a=(dr??0)*Math.PI/180;sp=sp??0;return[-sp*Math.sin(a),-sp*Math.cos(a)]};
   if(my!==M.seq)return;M.gridFails=0;
-  M.grid={n,lat0,lon0,dlat,dlon,times:r[0].hourly.time,pts:r.map(o=>{const h=o.hourly;return h.time.map((_,t)=>({w10:uv(h.wind_speed_10m[t],h.wind_direction_10m[t]),w80:uv(h.wind_speed_80m[t],h.wind_direction_80m[t]),w120:uv(h.wind_speed_120m[t],h.wind_direction_120m[t]),g:h.wind_gusts_10m[t]??0,rp:h.precipitation_probability?.[t]??0,cc:h.cloud_cover?.[t]??0}))})};
+  M.grid={n,lat0,lon0,dlat,dlon,hi:cfg.alt>120,times:r[0].hourly.time,pts:r.map(o=>{const h=o.hourly;return h.time.map((_,t)=>({L:levelsOf(h,t,o.elevation).map(([z,sp,d])=>[z,...uv(sp,d)]),g:h.wind_gusts_10m[t]??0,rp:h.precipitation_probability?.[t]??0,cc:h.cloud_cover?.[t]??0}))})};
   GCACHE.unshift({model:mp.model||"best_match",at:Date.now(),g:M.grid});GCACHE.length=Math.min(GCACHE.length,6);
   $("mTime").max=M.grid.times.length-1;M.t=Math.min(M.t,M.grid.times.length-1);mapMsg("");rebuild();
  }catch(e){if(my!==M.seq)return;
@@ -1209,10 +1224,10 @@ async function loadGrid(S,W,N,E){
 }
 /* vetor (m/s) num ponto da grade k, hora t, na camada atual */
 function gridVec(k,t){
- const p=M.grid.pts[k][t],a=cfg.alt;let u,v;
- const mix=(A,B,f)=>[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];
- const w=a<=10?p.w10:a<=80?mix(p.w10,p.w80,(a-10)/70):mix(p.w80,p.w120,(a-80)/40);
- if(mp.layer==="gust"){const s0=Math.hypot(p.w10[0],p.w10[1])||1;u=p.w10[0]/s0*p.g;v=p.w10[1]/s0*p.g}else{u=w[0];v=w[1]}
+ const p=M.grid.pts[k][t],a=cfg.alt,L=p.L;let u,v,w;
+ const j=L.findIndex(x=>x[0]>=a);
+ if(j<=0)w=L[j<0?L.length-1:0].slice(1);else{const P=L[j-1],Q=L[j],f=(a-P[0])/(Q[0]-P[0]);w=[P[1]+(Q[1]-P[1])*f,P[2]+(Q[2]-P[2])*f]}
+ if(mp.layer==="gust"){const s0=Math.hypot(L[0][1],L[0][2])||1;u=L[0][1]/s0*p.g;v=L[0][2]/s0*p.g}else{u=w[0];v=w[1]}
  return[u,v];
 }
 function vecAt(lat,lng,t){
@@ -1542,9 +1557,9 @@ async function loadFavWx(force){
  if(!force&&Date.now()-M.favAt<10*6e4&&FAV.every(f=>M.favWx[f.id]))return drawFavs();
  try{
   const p=new URLSearchParams({latitude:FAV.map(f=>f.lat.toFixed(4)).join(","),longitude:FAV.map(f=>f.lon.toFixed(4)).join(","),wind_speed_unit:"ms",timezone:"auto",forecast_hours:"1",
-   current:"temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day",hourly:"wind_speed_80m,wind_speed_120m,precipitation_probability,visibility"});
+   current:"temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day",hourly:"wind_speed_10m,wind_direction_10m,wind_speed_80m,wind_direction_80m,wind_speed_120m,wind_direction_120m,precipitation_probability,visibility"+(cfg.alt>120?","+HI_VARS:"")});
   let r=await fetch("https://api.open-meteo.com/v1/forecast?"+p).then(r=>{if(!r.ok)throw 0;return r.json()});if(!Array.isArray(r))r=[r];
-  FAV.forEach((f,i)=>{const o=r[i];if(!o)return;const c=o.current,h=o.hourly,wa=atAlt(c.wind_speed_10m,h.wind_speed_80m[0],h.wind_speed_120m[0]);
+  FAV.forEach((f,i)=>{const o=r[i];if(!o)return;const c=o.current,h=o.hourly,wa=windAt(levelsOf(h,0,o.elevation,{s:c.wind_speed_10m,d:h.wind_direction_10m?.[0]})).spd;
    const e=evalHour(wa,c.wind_gusts_10m,h.precipitation_probability[0]??0,c.precipitation,c.temperature_2m,h.visibility[0],c.weather_code);
    M.favWx[f.id]={lvl:e.lvl,wa,g:c.wind_gusts_10m}});
   M.favAt=Date.now();
